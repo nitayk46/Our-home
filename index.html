@@ -662,6 +662,9 @@
       pregnancyTriFilter: 'all',
       gcalEmbedMode: 'MONTH',
       gcalEnabledIds: ['family', 'partner1', 'partner2', 'holidays'],
+      googleSyncedEvents: [],
+      googleSyncStatus: '',
+      googleSyncLastAt: 0,
       calYear: now.getFullYear(),
       calMonth: now.getMonth(),
       calSelectedDate: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`,
@@ -691,6 +694,7 @@
         categoryBudgets: Object.assign({}, DEFAULT_BUDGETS),
         googleCalendarEmbedUrl: '',
         googleCalendarEmail: 'family06855025174300963554@group.calendar.google.com',
+        googleCalendarScriptUrl: '',
         firebaseConfigText: '',
         darkMode: false,
         themeColor: 'teal',
@@ -2065,10 +2069,10 @@
       const gregFull = `יום ${dayOfWeek.label}, ${todayDate.getDate()} ב${HEBREW_MONTHS[todayDate.getMonth()]} ${todayDate.getFullYear()}`;
 
       // Data slices for Today
-      const todayEvents = getData('calendarEvents')
+      const todayEvents = getAllCalendarEvents()
         .filter(e => e.date === todayIso)
         .sort((a, b) => (a.startTime || '').localeCompare(b.startTime || ''));
-      const upcomingEvents = getData('calendarEvents')
+      const upcomingEvents = getAllCalendarEvents()
         .filter(e => e.date > todayIso && getDaysUntil(e.date) <= 7)
         .sort((a, b) => a.date.localeCompare(b.date))
         .slice(0, 3);
@@ -6677,7 +6681,7 @@
 
     function getCalendarItemsForDate(iso) {
       const items = [];
-      getData('calendarEvents').filter(e => e.date === iso).forEach(ev => {
+      getAllCalendarEvents().filter(e => e.date === iso).forEach(ev => {
         items.push({ kind: 'event', id: ev.id, title: ev.title, time: ev.allDay ? 'כל היום' : (ev.startTime || ''), cat: getCalCat(ev.category), colorObj: getEventColorObj(ev.color, ev.category), raw: ev });
       });
       if (state.calShowOverlays) {
@@ -6751,9 +6755,15 @@
                   <button type="button" onclick="setCalViewMode('agenda')" class="px-3 py-1.5 rounded-xl transition ${state.calViewMode === 'agenda' ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-200 hover:text-white'}">ציר זמן</button>
                   <button type="button" onclick="setCalViewMode('google')" class="px-3 py-1.5 rounded-xl transition ${state.calViewMode === 'google' ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-200 hover:text-white'}">Google משותף</button>
                 </div>
+                ${state.householdMeta.googleCalendarScriptUrl ? `
+                  <button type="button" onclick="syncGoogleCalendarLive(true)" title="רענן אירועים מ-Google Calendar עכשיו" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-2xl bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-300/30 text-emerald-100 text-xs font-bold transition">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5 ${state.googleSyncStatus === 'loading' ? 'animate-spin' : ''}"></i>
+                    <span>סנכרן</span>
+                  </button>
+                ` : ''}
                 <button type="button" onclick="openGoogleCalendarSyncModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition">
-                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-teal-200"></i>
-                  <span>${googleEmail ? 'Google מחובר ✓' : 'סנכרון Google'}</span>
+                  <i data-lucide="calendar-sync" class="w-3.5 h-3.5 text-teal-200"></i>
+                  <span>${state.householdMeta.googleCalendarScriptUrl ? 'סנכרון חי פעיל ✓' : 'חבר סנכרון חי'}</span>
                 </button>
                 <button type="button" onclick="openCalendarEventModal('${esc(selDate)}')" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-2xl bg-teal-500 hover:bg-teal-400 text-stone-950 text-xs font-black transition shadow-sm">
                   <i data-lucide="plus" class="w-4 h-4"></i> אירוע
@@ -7015,9 +7025,15 @@
       state.calSelectedDate = date;
       const openGoogle = fd.get('alsoOpenGoogle') === 'on';
       closeModal();
-      showToast(editId ? 'האירוע עודכן' : 'האירוע נוסף ליומן');
-      if (openGoogle) {
-        window.open(buildCalendarEventGoogleUrl(evData), '_blank', 'noopener,noreferrer');
+      const scriptUrl = (state.householdMeta.googleCalendarScriptUrl || '').trim();
+      if (!editId && scriptUrl) {
+        showToast('האירוע נוסף ונשלח ליומן Google המשותף ✓');
+        pushEventToGoogleCalendarLive(evData);
+      } else {
+        showToast(editId ? 'האירוע עודכן' : 'האירוע נוסף ליומן');
+        if (openGoogle) {
+          window.open(buildCalendarEventGoogleUrl(evData), '_blank', 'noopener,noreferrer');
+        }
       }
     }
 
@@ -7132,47 +7148,248 @@
       `;
     }
 
+    function getAllCalendarEvents() {
+      const localEvs = getData('calendarEvents');
+      const gEvs = Array.isArray(state.googleSyncedEvents) ? state.googleSyncedEvents : [];
+      if (!gEvs.length) return localEvs;
+      const seen = new Set(localEvs.map(e => `${(e.date || '')}|${(e.title || '').trim().toLowerCase()}|${e.allDay ? 'all' : (e.startTime || '')}`));
+      const merged = localEvs.slice();
+      gEvs.forEach(ge => {
+        const key = `${(ge.date || '')}|${(ge.title || '').trim().toLowerCase()}|${ge.allDay ? 'all' : (ge.startTime || '')}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          merged.push(ge);
+        }
+      });
+      return merged;
+    }
+
+    function loadCachedGoogleEvents() {
+      try {
+        const raw = localStorage.getItem('our_home_gcal_cache');
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.events)) {
+          state.googleSyncedEvents = parsed.events;
+          state.googleSyncLastAt = parsed.ts || 0;
+        }
+      } catch (e) {}
+    }
+
+    async function syncGoogleCalendarLive(manual = false) {
+      const url = (state.householdMeta.googleCalendarScriptUrl || '').trim();
+      if (!url) return;
+      state.googleSyncStatus = 'loading';
+      if (manual) renderActiveTab();
+      try {
+        const sep = url.includes('?') ? '&' : '?';
+        const res = await fetch(`${url}${sep}daysBack=30&daysForward=120`, { method: 'GET' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (!data || !Array.isArray(data.events)) throw new Error('Invalid JSON');
+        state.googleSyncedEvents = data.events.map(ev => ({
+          id: 'gcal_' + (ev.id || Math.random().toString(36).slice(2)),
+          title: ev.title || '(ללא כותרת)',
+          date: ev.date || '',
+          startTime: ev.startTime || '',
+          endTime: ev.endTime || '',
+          allDay: !!ev.allDay,
+          category: ev.calendarKey === 'family' ? 'family' : 'other',
+          color: ev.calendarKey === 'family' ? 'rose' : (ev.calendarKey === 'partner2' ? 'violet' : 'teal'),
+          assignee: ev.calendarKey === 'partner1' ? 'partner1' : (ev.calendarKey === 'partner2' ? 'partner2' : 'both'),
+          location: ev.location || '',
+          notes: (ev.calendarName ? `[Google · ${ev.calendarName}] ` : '[Google] ') + (ev.notes || ''),
+          isGoogleSynced: true
+        }));
+        state.googleSyncStatus = 'ok';
+        state.googleSyncLastAt = Date.now();
+        try {
+          localStorage.setItem('our_home_gcal_cache', JSON.stringify({ ts: state.googleSyncLastAt, events: state.googleSyncedEvents }));
+        } catch (e) {}
+        renderActiveTab();
+        if (manual) showToast(`סונכרנו ${state.googleSyncedEvents.length} אירועים מ-Google Calendar! ✓`);
+      } catch (err) {
+        state.googleSyncStatus = 'error';
+        if (manual) {
+          showToast('לא הצלחנו לסנכרן מ-Google. בדוק שהכתובת פתוחה לגישה ("כולם").', 'rose');
+          renderActiveTab();
+        }
+      }
+    }
+
+    async function pushEventToGoogleCalendarLive(evData) {
+      const url = (state.householdMeta.googleCalendarScriptUrl || '').trim();
+      if (!url) return;
+      try {
+        await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'create',
+            title: evData.title,
+            date: evData.date,
+            startTime: evData.startTime,
+            endTime: evData.endTime,
+            allDay: !!evData.allDay,
+            location: evData.location || '',
+            notes: evData.notes || ''
+          })
+        });
+        setTimeout(() => syncGoogleCalendarLive(false), 1200);
+      } catch (e) {}
+    }
+
+    function getGoogleAppsScriptTemplate() {
+      return [
+        "const CALENDARS = [",
+        "  { key: 'family', name: 'משפחה', id: 'family06855025174300963554@group.calendar.google.com' },",
+        "  { key: 'partner1', name: 'ניתאי', id: 'nitay355@gmail.com' },",
+        "  { key: 'partner2', name: 'הודיה', id: 'hodayalc12@gmail.com' }",
+        "];",
+        "",
+        "function doGet(e) {",
+        "  const daysBack = Number((e && e.parameter && e.parameter.daysBack) || 30);",
+        "  const daysForward = Number((e && e.parameter && e.parameter.daysForward) || 120);",
+        "  const now = new Date();",
+        "  const start = new Date(now.getTime() - daysBack * 86400000);",
+        "  const end = new Date(now.getTime() + daysForward * 86400000);",
+        "  const tz = Session.getScriptTimeZone() || 'Asia/Jerusalem';",
+        "  const out = [];",
+        "  CALENDARS.forEach(cfg => {",
+        "    try {",
+        "      const cal = CalendarApp.getCalendarById(cfg.id);",
+        "      if (!cal) return;",
+        "      cal.getEvents(start, end).forEach(ev => {",
+        "        const s = ev.getStartTime();",
+        "        const en = ev.getEndTime();",
+        "        out.push({",
+        "          id: ev.getId(),",
+        "          calendarKey: cfg.key,",
+        "          calendarName: cfg.name,",
+        "          title: ev.getTitle(),",
+        "          date: Utilities.formatDate(s, tz, 'yyyy-MM-dd'),",
+        "          startTime: ev.isAllDayEvent() ? '' : Utilities.formatDate(s, tz, 'HH:mm'),",
+        "          endTime: ev.isAllDayEvent() ? '' : Utilities.formatDate(en, tz, 'HH:mm'),",
+        "          allDay: ev.isAllDayEvent(),",
+        "          location: ev.getLocation() || '',",
+        "          notes: ev.getDescription() || ''",
+        "        });",
+        "      });",
+        "    } catch (err) {}",
+        "  });",
+        "  return ContentService.createTextOutput(JSON.stringify({ ok: true, events: out })).setMimeType(ContentService.MimeType.JSON);",
+        "}",
+        "",
+        "function doPost(e) {",
+        "  try {",
+        "    const body = JSON.parse((e && e.postData && e.postData.contents) || '{}');",
+        "    const cal = CalendarApp.getCalendarById(CALENDARS[0].id) || CalendarApp.getDefaultCalendar();",
+        "    const p = (body.date || '').split('-').map(Number);",
+        "    if (body.allDay) {",
+        "      cal.createAllDayEvent(body.title || 'אירוע', new Date(p[0], p[1] - 1, p[2]), { location: body.location || '', description: body.notes || '' });",
+        "    } else {",
+        "      const sp = (body.startTime || '18:00').split(':').map(Number);",
+        "      const ep = (body.endTime || '19:00').split(':').map(Number);",
+        "      const st = new Date(p[0], p[1] - 1, p[2], sp[0], sp[1] || 0);",
+        "      const en = new Date(p[0], p[1] - 1, p[2], ep[0], ep[1] || 0);",
+        "      cal.createEvent(body.title || 'אירוע', st, en, { location: body.location || '', description: body.notes || '' });",
+        "    }",
+        "    return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);",
+        "  } catch (err) {",
+        "    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: String(err) })).setMimeType(ContentService.MimeType.JSON);",
+        "  }",
+        "}"
+      ].join('\n');
+    }
+
+    function copyGoogleAppsScriptCode() {
+      const code = getGoogleAppsScriptTemplate();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => showToast('קוד החיבור הועתק! הדבק אותו ב-script.google.com ✓'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = code;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast('קוד החיבור הועתק! ✓');
+      }
+    }
+
     function openGoogleCalendarSyncModal() {
-      const savedEmail = state.householdMeta.googleCalendarEmail || '';
+      const savedScriptUrl = state.householdMeta.googleCalendarScriptUrl || '';
+      const syncedCount = Array.isArray(state.googleSyncedEvents) ? state.googleSyncedEvents.length : 0;
       openModal(`
         <div class="p-6 space-y-5">
           <div class="flex items-center justify-between">
-            <h3 class="text-lg font-extrabold text-stone-900">סנכרון היומן עם Google Calendar</h3>
+            <h3 class="text-lg font-black text-stone-900 flex items-center gap-2">
+              <span>🔄</span>
+              <span>סנכרון חי עם Google Calendar</span>
+            </h3>
             <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-xl bg-stone-100 hover:bg-stone-200 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
           </div>
-          <p class="text-xs text-stone-600 leading-relaxed">כל האירועים מנוהלים ביומן אחד מאוחד (עם תאריך עברי, לועזי וחגים) ומסתנכרנים עם Google Calendar בלי כפילות של שני יומנים:</p>
 
-          <div class="space-y-2.5 bg-stone-50 p-4 rounded-2xl border border-stone-200/80">
-            <p class="text-xs font-extrabold text-stone-800">ייבוא וייצוא אירועים מול Google Calendar</p>
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" onclick="document.getElementById('import-ics-input').click()" class="py-2.5 px-3 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
-                <i data-lucide="upload" class="w-4 h-4"></i> ייבא מ-Google (.ics)
-              </button>
-              <button type="button" onclick="exportCalendarIcs()" class="py-2.5 px-3 rounded-xl bg-white hover:bg-stone-100 border border-stone-200 text-stone-800 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-                <i data-lucide="download" class="w-4 h-4"></i> ייצא ל-Google (.ics)
-              </button>
-            </div>
-            <p class="text-[11px] text-stone-500">בנוסף, בכל פעם שמוסיפים כאן אירוע חדש — הוא נפתח אוטומטית לשמירה גם ביומן Google שלך בלחיצה אחת.</p>
-          </div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            כדי שהאירועים מ־Google Calendar (יומן <strong>משפחה</strong> + היומנים האישיים) יופיעו אוטומטית במסך <strong>היום</strong> וב<strong>לוח החודשי</strong> — וגם שכל אירוע חדש שמוסיפים כאן יישמר ישירות ב־Google — מדביקים כאן פעם אחת קישור Google Apps Script אישי שלכם:
+          </p>
 
-          <form onsubmit="saveGoogleCalendarAccount(event)" class="space-y-2.5 pt-2 border-t border-stone-100">
-            <label class="block text-xs font-bold text-stone-700">כתובת הג׳ימייל של היומן (לפתיחה מהירה של היומן שלך)</label>
-            <input type="email" name="gEmail" value="${esc(savedEmail)}" placeholder="name@gmail.com" class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-xs" dir="ltr" />
-            <div class="flex gap-2">
-              <button type="submit" class="flex-1 py-2.5 rounded-2xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold transition">שמור חיבור</button>
-              <a href="https://calendar.google.com/calendar/u/0/r" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-2xl bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs font-bold flex items-center gap-1 transition">פתח Google ↗</a>
+          <form onsubmit="saveGoogleCalendarAccount(event)" class="space-y-3 bg-emerald-50/70 p-4 rounded-2xl border border-emerald-200/80">
+            <label class="block text-xs font-extrabold text-emerald-950">קישור סנכרון חי (Google Apps Script Web App URL)</label>
+            <input type="url" name="scriptUrl" value="${esc(savedScriptUrl)}" placeholder="https://script.google.com/macros/s/.../exec"
+              class="w-full px-3.5 py-2.5 rounded-2xl border border-emerald-200 bg-white text-xs font-mono" dir="ltr" />
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="submit" class="flex-1 py-2.5 px-4 rounded-2xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-extrabold transition shadow-xs">שמור וסנכרן עכשיו ✓</button>
+              ${savedScriptUrl ? `<button type="button" onclick="syncGoogleCalendarLive(true)" class="px-3.5 py-2.5 rounded-2xl bg-white border border-emerald-200 text-emerald-900 text-xs font-bold hover:bg-emerald-50">רענן (${syncedCount})</button>` : ''}
             </div>
           </form>
+
+          <div class="space-y-2.5 bg-violet-50/70 p-4 rounded-2xl border border-violet-200/80">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs font-black text-violet-950">הגדרה חד־פעמית (לוקחת דקה):</p>
+              <button type="button" onclick="copyGoogleAppsScriptCode()"
+                class="px-3 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-[11px] font-extrabold shadow-xs transition">
+                📋 העתק קוד חיבור
+              </button>
+            </div>
+            <ol class="text-xs text-stone-700 space-y-1 list-decimal list-inside leading-relaxed">
+              <li>נכנסים ל־<a href="https://script.google.com/home/start" target="_blank" rel="noopener noreferrer" class="text-violet-700 font-extrabold underline">script.google.com</a> ולוחצים <strong>פרויקט חדש</strong>.</li>
+              <li>מוחקים את מה שכתוב, לוחצים למעלה <strong>העתק קוד חיבור</strong> ומדביקים שם.</li>
+              <li>לוחצים למעלה <strong>פריסה (Deploy)</strong> ← <strong>פריסה חדשה</strong> ← בוחרים <strong>אפליקציית אינטרנט (Web app)</strong> ← ב"למי יש גישה" בוחרים <strong>כולם (Anyone)</strong> ← <strong>פריסה</strong> ומאשרים הרשאות ליומן.</li>
+              <li>מעתיקים את הקישור שמתקבל (<span dir="ltr" class="font-mono text-[11px]">.../exec</span>) ומדביקים בתיבה למעלה — זה מסתנכרן אוטומטית גם לטלפון של אשתך!</li>
+            </ol>
+          </div>
+
+          <div class="space-y-2 pt-2 border-t border-stone-100">
+            <p class="text-[11px] font-extrabold text-stone-500">אפשרות ידנית (ייבוא/ייצוא קובץ):</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="document.getElementById('import-ics-input').click()" class="py-2 px-3 rounded-xl bg-stone-100 hover:bg-stone-200/80 text-stone-800 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i> ייבא .ics
+              </button>
+              <button type="button" onclick="exportCalendarIcs()" class="py-2 px-3 rounded-xl bg-stone-100 hover:bg-stone-200/80 text-stone-800 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> ייצא .ics
+              </button>
+            </div>
+          </div>
         </div>
-      `);
+      `, 'max-w-lg');
     }
 
     function saveGoogleCalendarAccount(e) {
       e.preventDefault();
       const fd = new FormData(e.target);
-      updateMeta({ googleCalendarEmail: (fd.get('gEmail') || '').trim() });
+      const scriptUrl = (fd.get('scriptUrl') || '').trim();
+      updateMeta({ googleCalendarScriptUrl: scriptUrl });
       closeModal();
-      showToast('פרטי חיבור Google Calendar נשמרו');
+      if (scriptUrl) {
+        showToast('הקישור נשמר! מסנכרן עכשיו אירועים מ-Google...');
+        syncGoogleCalendarLive(true);
+      } else {
+        state.googleSyncedEvents = [];
+        try { localStorage.removeItem('our_home_gcal_cache'); } catch (err) {}
+        renderActiveTab();
+        showToast('הסנכרון החי נותק');
+      }
     }
 
     function exportCalendarIcs() {
@@ -8071,11 +8288,14 @@
       const savedFbCfg = magic ? magic.cfg : loadSavedFirebaseConfig();
       if (savedFbCfg) {
         connectCloudSync(savedFbCfg, !magic).then(ok => {
+          if (ok) setTimeout(() => syncGoogleCalendarLive(false), 1000);
           if (ok && magic) triggerCelebration('🎉 חוברת אוטומטית לסנכרון החי של הבית!');
         });
       }
       refreshIcons();
       if (reminderIntervalId) clearInterval(reminderIntervalId);
+      loadCachedGoogleEvents();
+      syncGoogleCalendarLive(false);
       fetchHarBrakhaWeather(false);
       fetchHarBrakhaShabbatTimes(false);
       checkDueReminders();
