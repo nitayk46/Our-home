@@ -43,12 +43,36 @@
     }
     body {
       font-family: 'Heebo', sans-serif;
-      background-color: #F7F6F2;
-      color: #1C1917;
+      background-color: #FCF9F7;
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(255, 224, 236, 0.72) 0%, transparent 36%),
+        radial-gradient(circle at 90% 10%, rgba(217, 247, 238, 0.72) 0%, transparent 38%),
+        radial-gradient(circle at 82% 85%, rgba(235, 227, 255, 0.65) 0%, transparent 42%),
+        radial-gradient(circle at 14% 88%, rgba(255, 240, 214, 0.65) 0%, transparent 40%);
+      background-attachment: fixed;
+      color: #1F2430;
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: none;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
+    body:not(.dark-mode) header {
+      background: rgba(255, 255, 255, 0.86) !important;
+      border-bottom-color: rgba(251, 207, 232, 0.7) !important;
+      box-shadow: 0 6px 24px -14px rgba(244, 114, 182, 0.22);
+    }
+    body:not(.dark-mode) nav.fixed {
+      background: rgba(255, 255, 255, 0.9) !important;
+      backdrop-filter: blur(16px);
+      border-top-color: rgba(233, 213, 255, 0.8) !important;
+      box-shadow: 0 -6px 24px -14px rgba(139, 92, 246, 0.18);
+    }
+    body:not(.dark-mode) #tab-content .rounded-3xl.bg-white,
+    body:not(.dark-mode) #tab-content .rounded-2xl.bg-white {
+      background-color: rgba(255, 255, 255, 0.92);
+      border-color: rgba(236, 226, 240, 0.9);
+      box-shadow: 0 10px 26px -18px rgba(139, 92, 246, 0.2), 0 2px 10px -6px rgba(244, 114, 182, 0.14);
+    }
+    body.dark-mode { background-image: none !important; }
     /* Dynamic Accent Overrides */
     .bg-\[\#0F766E\] { background-color: var(--brand) !important; }
     .hover\:bg-\[\#115E59\]:hover { background-color: var(--brand-dark) !important; }
@@ -110,7 +134,7 @@
     <div class="max-w-5xl mx-auto px-3.5 sm:px-5 h-16 flex items-center justify-between gap-2">
       <!-- Brand Logo & Subtitle -->
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#0F766E] to-[#115E59] text-white flex items-center justify-center shadow-sm shrink-0">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-400 via-fuchsia-400 to-teal-400 text-white flex items-center justify-center shadow-sm shrink-0">
           <i data-lucide="home" class="w-5 h-5"></i>
         </div>
         <div class="min-w-0">
@@ -128,7 +152,7 @@
       </div>
 
       <!-- Desktop 5-Tab Navigation -->
-      <nav class="hidden lg:flex items-center gap-1 bg-stone-100/90 p-1 rounded-2xl border border-stone-200/70">
+      <nav class="hidden lg:flex items-center gap-1 bg-gradient-to-l from-rose-50/90 via-purple-50/80 to-teal-50/90 p-1 rounded-2xl border border-rose-100/90">
         <button type="button" data-desktop-tab="today" onclick="switchTab('today')" class="desktop-nav-btn whitespace-nowrap flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-bold transition">
           <i data-lucide="sun" class="w-4 h-4"></i><span>היום</span>
         </button>
@@ -145,7 +169,7 @@
           <span class="desktop-badge-home hidden px-1.5 py-0.5 rounded-full bg-amber-600 text-white text-[10px] tabular-nums">0</span>
         </button>
         <button type="button" data-desktop-tab="planning" onclick="switchTab('planning')" class="desktop-nav-btn whitespace-nowrap flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-bold transition">
-          <i data-lucide="calendar" class="w-4 h-4"></i><span>יומן ותכנון</span>
+          <i data-lucide="calendar" class="w-4 h-4"></i><span>יומן ומתכונים</span>
         </button>
       </nav>
 
@@ -156,16 +180,26 @@
           <i data-lucide="plus" class="w-4 h-4"></i>
           <span>הוספה מהירה</span>
         </button>
+        <button type="button" id="header-pregnancy-btn" onclick="openPregnancyPage()" aria-label="מעקב הריון שבועי ובדיקות" title="מעקב שבועות הריון ובדיקות (מכבי)"
+          class="h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-full bg-gradient-to-l from-rose-100/90 to-pink-100/90 hover:from-rose-200/80 hover:to-pink-200/80 border border-rose-200/90 text-rose-900 shadow-xs flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold transition shrink-0 whitespace-nowrap">
+          <span class="text-sm leading-none" aria-hidden="true">🤰</span>
+          <span id="header-pregnancy-label">הריון</span>
+        </button>
+        <button type="button" onclick="openSpotifyPlayerModal()" aria-label="מוזיקה ופלייליסטים" title="פלייליסטים ומוזיקה ב-Spotify"
+          class="h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-full bg-gradient-to-l from-emerald-100/85 to-teal-100/85 hover:from-emerald-200/80 hover:to-teal-200/80 border border-emerald-200/90 text-emerald-900 shadow-xs flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold transition shrink-0 whitespace-nowrap">
+          <svg viewBox="0 0 24 24" class="w-4 h-4 fill-[#1DB954] shrink-0" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.622.622 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.623.623 0 0 1-.277-1.215c3.809-.87 7.076-.496 9.712 1.115.293.179.386.563.207.857zm1.224-2.723a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 0 1-.452-1.492c3.632-1.102 8.147-.568 11.233 1.329a.78.78 0 0 1 .256 1.072zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.935.935 0 1 1-.542-1.79c3.532-1.072 9.404-.865 13.115 1.338a.936.936 0 0 1-.955 1.608z"/></svg>
+          <span>מוזיקה</span>
+        </button>
         <button type="button" onclick="openGlobalSearchModal()" aria-label="חיפוש מהיר" title="חיפוש מהיר בכל האפליקציה"
-          class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-stone-100 hover:bg-stone-200/80 text-stone-700 flex items-center justify-center transition">
+          class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-violet-100/80 hover:bg-violet-200/70 text-violet-700 border border-violet-200/70 flex items-center justify-center transition">
           <i data-lucide="search" class="w-4 h-4 sm:w-5 sm:h-5"></i>
         </button>
         <button type="button" id="dark-mode-btn" onclick="toggleDarkMode()" aria-label="מצב כהה" title="מצב כהה / בהיר"
-          class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-stone-100 hover:bg-stone-200/80 text-stone-700 flex items-center justify-center transition">
+          class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-amber-100/80 hover:bg-amber-200/70 text-amber-700 border border-amber-200/70 flex items-center justify-center transition">
           <i data-lucide="moon" class="w-4 h-4 sm:w-5 sm:h-5"></i>
         </button>
         <button type="button" onclick="openSettingsModal()" aria-label="הגדרות"
-          class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-stone-100 hover:bg-stone-200/80 text-stone-700 flex items-center justify-center transition">
+          class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-sky-100/80 hover:bg-sky-200/70 text-sky-700 border border-sky-200/70 flex items-center justify-center transition">
           <i data-lucide="settings" class="w-4 h-4 sm:w-5 sm:h-5"></i>
         </button>
       </div>
@@ -233,7 +267,7 @@
       </button>
       <button type="button" data-tab="planning" onclick="switchTab('planning')" class="nav-btn flex flex-col items-center justify-center gap-1 rounded-2xl my-1.5 mx-0.5 transition">
         <i data-lucide="calendar" class="w-5 h-5"></i>
-        <span class="text-[10px] font-bold">יומן ותכנון</span>
+        <span class="text-[10px] font-bold">יומן ומתכונים</span>
       </button>
     </div>
   </nav>
@@ -322,6 +356,20 @@
       { name: 'אחסון ענן (Google/iCloud)', dueDay: 15, defaultAmount: 12 },
       { name: 'מעשר / תרומה קבועה', dueDay: 2, defaultAmount: 500 },
       { name: 'חיסכון חודשי קבוע', dueDay: 2, defaultAmount: 1000 }
+    ];
+
+    const ISRAELI_BANKS = [
+      'בנק הפועלים (12)',
+      'בנק לאומי (10)',
+      'בנק דיסקונט (11)',
+      'בנק מזרחי טפחות (20)',
+      'הבנק הבינלאומי (31)',
+      'בנק יהב (04)',
+      'בנק מרכנתיל (17)',
+      'בנק ירושלים (54)',
+      'וואן זירו (18)',
+      'בנק הדואר (09)',
+      'בנק אחר'
     ];
 
     const SHOPPING_STORES = [
@@ -540,10 +588,41 @@
 
     const PACKAGE_STORES = ['שיין (SHEIN)', 'עליאקספרס', 'אמזון', 'KSP', 'אייבורי', 'דואר ישראל', 'אחר'];
 
+    const WARDROBE_CATEGORIES = [
+      { id: 'tops', label: 'חולצות וסריגים', emoji: '👚' },
+      { id: 'bottoms', label: 'חצאיות', emoji: '🪡' },
+      { id: 'dresses', label: 'שמלות יומיום', emoji: '👗' },
+      { id: 'shabbat_dresses', label: 'שמלות שבת', emoji: '✨' },
+      { id: 'headwear', label: 'מטפחות', emoji: '🧣' },
+      { id: 'outerwear', label: 'ג׳קטים ומעילים', emoji: '🧥' },
+      { id: 'shoes', label: 'נעליים', emoji: '👟' },
+      { id: 'accessories', label: 'תיקים ותכשיטים', emoji: '👜' }
+    ];
+
+    const WARDROBE_COLORS = [
+      { id: 'white', label: 'לבן / שמנת', css: '#F5F5F0', border: '#D6D3D1' },
+      { id: 'black', label: 'שחור', css: '#1C1917', border: '#1C1917' },
+      { id: 'beige', label: 'בז׳ / קאמל', css: '#D6B892', border: '#B8956A' },
+      { id: 'brown', label: 'חום', css: '#784A2D', border: '#784A2D' },
+      { id: 'blue', label: 'כחול / ג׳ינס', css: '#2563EB', border: '#2563EB' },
+      { id: 'green', label: 'ירוק / זית', css: '#4D7C0F', border: '#4D7C0F' },
+      { id: 'pink', label: 'ורוד / בורדו', css: '#DB2777', border: '#DB2777' },
+      { id: 'red', label: 'אדום', css: '#DC2626', border: '#DC2626' },
+      { id: 'purple', label: 'סגול', css: '#7C3AED', border: '#7C3AED' },
+      { id: 'multi', label: 'צבעוני / הדפס', css: 'linear-gradient(135deg,#F43F5E,#F59E0B,#10B981,#3B82F6)', border: '#A8A29E' }
+    ];
+
+    const WARDROBE_SEASONS = [
+      { id: 'all_year', label: 'כל השנה' },
+      { id: 'winter', label: 'חורף / קר' },
+      { id: 'summer', label: 'קיץ / חם' },
+      { id: 'shabbat', label: 'שבת וחג' }
+    ];
+
     const ALL_COLLECTIONS = [
       'transactions', 'bills', 'shopping', 'shoppingReminders', 'packages',
-      'chores', 'repairs', 'designPins',
-      'recipeBooks', 'recipes', 'mealPlans', 'ideas', 'calendarEvents', 'spotifyLinks'
+      'chores', 'repairs', 'designPins', 'wardrobe', 'savedLooks',
+      'recipeBooks', 'recipes', 'calendarEvents', 'spotifyLinks'
     ];
 
     // =========================================================================
@@ -560,6 +639,11 @@
       shoppingView: 'list',
       shopSupermarketMode: false,
       designRoomFilter: 'all',
+      wardrobeView: 'items',
+      wardrobeCatFilter: 'all',
+      wardrobeColorFilter: 'all',
+      wardrobeSeasonFilter: 'all',
+      wardrobeGroupByColor: false,
       shopStoreFilter: 'all',
       shopGroupBy: 'dept',
       shopSearch: '',
@@ -573,6 +657,9 @@
       repairRoomFilter: 'all',
 
       planningSubTab: 'calendar',
+      pregnancyViewWeek: null,
+      pregnancyEditingDates: false,
+      pregnancyTriFilter: 'all',
       calYear: now.getFullYear(),
       calMonth: now.getMonth(),
       calSelectedDate: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`,
@@ -581,9 +668,9 @@
 
       selectedBookId: 'all',
       recipeSearch: '',
-      ideaFilter: 'all',
       spotifyOpen: false,
       activeSpotifyId: '',
+      weatherDay: 'today',
       weather: { loading: true, error: false, harBrakha: null, ariel: null },
       shabbatTimes: { loading: true, error: false, candles: '', havdalah: '', fridayDate: '' },
 
@@ -606,13 +693,29 @@
         themeColor: 'teal',
         dailyNoteText: 'תודה על הכל! בא לי פסטה טעימה היום בערב ❤️',
         dailyNoteBy: 'partner2',
-        shabbatLocation: 'בבית 🏡'
+        shabbatLocation: 'בבית 🏡',
+        bankDetails: { bankName: '', branch: '', accountNumber: '', ownerNames: '', note: '' },
+        notifyDailyWeather: true,
+        notifyWeatherTime: '07:30',
+        notifyFridayShabbat: true,
+        notifyReadyPackages: true,
+        notifyMishnatClose: true,
+        notifyMishnatDay: 2,
+        notifyMishnatTime: '19:00',
+        notifyOpenChores: true,
+        notifyChoresTime: '19:30',
+        pinnedLookId: '',
+        pregnancyLmp: '',
+        pregnancyEdd: '',
+        pregnancyDoneTests: {},
+        pregnancyCustomTasks: [],
+        pregnancyTestOverrides: {}
       },
 
       raw: {
         transactions: [], bills: [], shopping: [], shoppingReminders: [], packages: [],
-        chores: [], repairs: [], designPins: [],
-        recipeBooks: [], recipes: [], mealPlans: [], ideas: [], calendarEvents: [], spotifyLinks: []
+        chores: [], repairs: [], designPins: [], wardrobe: [], savedLooks: [],
+        recipeBooks: [], recipes: [], calendarEvents: [], spotifyLinks: []
       }
     };
 
@@ -1113,8 +1216,19 @@
           if (!data || data.writerId === CLIENT_SESSION_ID) return;
           if (data.meta) state.householdMeta = Object.assign({}, state.householdMeta, data.meta);
           if (data.raw) {
+            const localWardrobeMap = new Map((state.raw.wardrobe || []).map(x => [x.id, x]));
+            const localDesignImgMap = new Map((state.raw.designPins || []).map(x => [x.id, x.imageData || '']));
             ALL_COLLECTIONS.forEach(c => {
-              state.raw[c] = Array.isArray(data.raw[c]) ? data.raw[c] : [];
+              if (c === 'wardrobe') {
+                // Keep local wardrobe photos intact on this device (avoids Firestore 1MB doc limit)
+                return;
+              }
+              const incoming = Array.isArray(data.raw[c]) ? data.raw[c] : [];
+              if (c === 'designPins') {
+                state.raw[c] = incoming.map(pin => Object.assign({}, pin, { imageData: pin.imageData || localDesignImgMap.get(pin.id) || '' }));
+              } else {
+                state.raw[c] = incoming;
+              }
             });
           }
           try {
@@ -1144,11 +1258,23 @@
       if (!cloudSyncState.enabled || !cloudSyncState.db || !cloudSyncState.setDocFn) return;
       try {
         const hhRef = cloudSyncState.docFn(cloudSyncState.db, 'households', state.householdId);
+        const safeRaw = {};
+        ALL_COLLECTIONS.forEach(c => {
+          if (c === 'wardrobe') {
+            // Wardrobe photos stay local on device to stay well under Firestore 1MB limit
+            return;
+          }
+          if (c === 'designPins') {
+            safeRaw[c] = (state.raw[c] || []).map(pin => Object.assign({}, pin, { imageData: '' }));
+          } else {
+            safeRaw[c] = state.raw[c] || [];
+          }
+        });
         await cloudSyncState.setDocFn(hhRef, {
           writerId: CLIENT_SESSION_ID,
           updatedAt: Date.now(),
           meta: state.householdMeta,
-          raw: state.raw
+          raw: safeRaw
         });
       } catch (e) {
         updateSyncStatusBadge('error', 'שגיאת שמירה');
@@ -1451,6 +1577,125 @@
       if (typeof fn === 'function') fn();
     }
 
+
+    function buildShabbatGoogleCalendarUrl() {
+      const sh = state.shabbatTimes;
+      if (!sh || !sh.fridayDate || !sh.candles) return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('🕯️ הדלקת נרות — הר ברכה');
+      const dClean = sh.fridayDate.replace(/-/g, '');
+      const [hh, mm] = sh.candles.split(':').map(n => parseInt(n, 10) || 0);
+      const startDt = new Date(`${sh.fridayDate}T${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}:00`);
+      const endDt = new Date(startDt.getTime() + 30 * 60000);
+      const pad = n => String(n).padStart(2, '0');
+      const fmt = d => `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+      const details = `הדלקת נרות בהר ברכה: ${sh.candles}${sh.havdalah ? '\nיציאת שבת: ' + sh.havdalah : ''}\nאנחנו השבת ב: ${state.householdMeta.shabbatLocation || 'בבית'}`;
+      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('🕯️ הדלקת נרות — הר ברכה')}&dates=${encodeURIComponent(`${fmt(startDt)}/${fmt(endDt)}`)}&details=${encodeURIComponent(details)}`;
+    }
+
+    function sendBrowserOrAppNotification(title, body) {
+      showToast(`${title}: ${body}`, 'amber');
+      try {
+        if ('Notification' in window && Notification.permission === 'granted') {
+          new Notification(title, { body, dir: 'rtl', lang: 'he' });
+        }
+      } catch (e) { /* Ignore sandbox/mobile restriction */ }
+    }
+
+    async function enableBrowserNotificationsAndTest() {
+      try {
+        if (!('Notification' in window)) {
+          showToast('הדפדפן הזה לא תומך בהתראות מערכת — יוצגו התראות בתוך האפליקציה', 'amber');
+          return;
+        }
+        const perm = await Notification.requestPermission();
+        if (perm === 'granted') {
+          sendBrowserOrAppNotification('הבית שלנו 🔔', 'ההתראות הופעלו! תקבלו תזכורת למזג האוויר ולכניסת שבת כשהאפליקציה פתוחה.');
+          openSettingsModal();
+        } else {
+          showToast('הרשאת ההתראות לא אושרה בדפדפן', 'amber');
+        }
+      } catch (e) {
+        showToast('התראות פנימיות פעילות באפליקציה', 'info');
+      }
+    }
+
+    function checkSmartDailyNotifications() {
+      const m = state.householdMeta;
+      const nowD = new Date();
+      const todayKey = getTodayISO();
+      const hhmm = `${String(nowD.getHours()).padStart(2, '0')}:${String(nowD.getMinutes()).padStart(2, '0')}`;
+
+      // 1. Daily Weather Notification (once per day after configured time)
+      if (m.notifyDailyWeather && state.weather && state.weather.harBrakha && state.weather.harBrakha.today) {
+        const targetTime = m.notifyWeatherTime || '07:30';
+        let lastSent = '';
+        try { lastSent = localStorage.getItem('our_home_last_weather_notif') || ''; } catch (e) {}
+        if (lastSent !== todayKey && hhmm >= targetTime) {
+          try { localStorage.setItem('our_home_last_weather_notif', todayKey); } catch (e) {}
+          const hb = state.weather.harBrakha.today;
+          const ar = state.weather.ariel && state.weather.ariel.today;
+          const cloth = getClothingRecommendation(hb, 'הר ברכה');
+          const msg = `הר ברכה ${hb.temp}°${ar ? ` · אריאל ${ar.temp}°` : ''} — ${cloth}`;
+          sendBrowserOrAppNotification('בוקר טוב ☀️ מזג האוויר להיום', msg);
+        }
+      }
+
+      // 2. Friday Shabbat Candle-Lighting Notification (once on Friday)
+      if (m.notifyFridayShabbat && nowD.getDay() === 5 && state.shabbatTimes && state.shabbatTimes.candles) {
+        let lastShab = '';
+        try { lastShab = localStorage.getItem('our_home_last_shabbat_notif') || ''; } catch (e) {}
+        if (lastShab !== todayKey) {
+          try { localStorage.setItem('our_home_last_shabbat_notif', todayKey); } catch (e) {}
+          sendBrowserOrAppNotification('שבת שלום 🕯️ הר ברכה', `הדלקת נרות היום ב-${state.shabbatTimes.candles} · אנחנו השבת ב: ${m.shabbatLocation || 'בבית'}`);
+        }
+      }
+
+      // 3. Ready Packages Waiting for Pickup Notification (once per day)
+      if (m.notifyReadyPackages !== false) {
+        const readyPkgs = getData('packages').filter(p => p.status === 'ready');
+        if (readyPkgs.length > 0) {
+          let lastPkg = '';
+          try { lastPkg = localStorage.getItem('our_home_last_pkg_notif') || ''; } catch (e) {}
+          if (lastPkg !== todayKey) {
+            try { localStorage.setItem('our_home_last_pkg_notif', todayKey); } catch (e) {}
+            const first = readyPkgs[0];
+            const extra = readyPkgs.length > 1 ? ` ועוד ${readyPkgs.length - 1}` : '';
+            sendBrowserOrAppNotification('📦 חבילה מחכה לאיסוף!', `${first.title}${first.pickupPoint ? ' (' + first.pickupPoint + ')' : ''}${extra}`);
+          }
+        }
+      }
+
+      // 4. Mishnat Yosef Weekly Order Closing Reminder
+      if (m.notifyMishnatClose !== false) {
+        const targetDay = m.notifyMishnatDay !== undefined ? Number(m.notifyMishnatDay) : 2;
+        const targetTime = m.notifyMishnatTime || '19:00';
+        if (nowD.getDay() === targetDay && hhmm >= targetTime) {
+          let lastMish = '';
+          try { lastMish = localStorage.getItem('our_home_last_mishnat_notif') || ''; } catch (e) {}
+          if (lastMish !== todayKey) {
+            try { localStorage.setItem('our_home_last_mishnat_notif', todayKey); } catch (e) {}
+            const mishCount = getData('shopping').filter(i => !i.checked && i.store === 'mishnat').length;
+            const detail = mishCount > 0 ? `יש ${mishCount} פריטים ברשימה עבור משנת יוסף — לחצו לסגירת הזמנה.` : 'זמן לסגור את ההזמנה השבועית במשנת יוסף.';
+            sendBrowserOrAppNotification('🛒 תזכורת משנת יוסף', detail);
+          }
+        }
+      }
+
+      // 5. Undone Household Chores Reminder (once per day after configured time)
+      if (m.notifyOpenChores !== false) {
+        const choresTime = m.notifyChoresTime || '19:30';
+        const openChores = getData('chores').filter(c => !c.done);
+        if (openChores.length > 0 && hhmm >= choresTime) {
+          let lastCh = '';
+          try { lastCh = localStorage.getItem('our_home_last_chores_notif') || ''; } catch (e) {}
+          if (lastCh !== todayKey) {
+            try { localStorage.setItem('our_home_last_chores_notif', todayKey); } catch (e) {}
+            const preview = openChores.slice(0, 2).map(c => c.title).join(', ');
+            sendBrowserOrAppNotification(`🏠 נשארו ${openChores.length} מטלות בית פתוחות`, `${preview}${openChores.length > 2 ? '...' : ''}`);
+          }
+        }
+      }
+    }
+
     function checkDueReminders() {
       const nowMs = Date.now();
       const list = getData('shoppingReminders').filter(r => !r.completed && r.notifyEnabled && r.date);
@@ -1607,18 +1852,6 @@
             createdAt: Date.now() - 4000
           }
         ],
-        mealPlans: [
-          { id: `mp_${hhId}_sun`, householdId: hhId, dayId: 'sun', lunch: 'עוף בתנור עם תפוחי אדמה ובטטה', lunchRecipeId: rChicken, dinner: 'שקשוקה ביתית של ערב', dinnerRecipeId: rShakshuka },
-          { id: `mp_${hhId}_mon`, householdId: hhId, dayId: 'mon', lunch: 'פסטה ברוטב רוזה קרמי', lunchRecipeId: rPasta, dinner: 'סלט קצוץ + טוסט גבינה', dinnerRecipeId: '' },
-          { id: `mp_${hhId}_fri`, householdId: hhId, dayId: 'fri', lunch: 'קליל לפני שבת', lunchRecipeId: '', dinner: 'פילה סלמון בתנור עם עשבי תיבול ולימון', dinnerRecipeId: rSalmon }
-        ],
-        ideas: [
-          { id: genId('id'), householdId: hhId, title: 'פיקניק שקיעה בטיילת עם גבינות ויין', category: 'dates', estCost: 120, note: 'להביא שמיכה ורמקול קטן', done: false, createdAt: Date.now() - 6000 },
-          { id: genId('id'), householdId: hhId, title: 'טיול בוקר לנחל השופט וקפה בשטח', category: 'trips', estCost: 80, note: 'מתאים לשבת שמשית', done: false, createdAt: Date.now() - 5500 },
-          { id: genId('id'), householdId: hhId, title: 'לצפות בעונה החדשה של The Bear', category: 'shows', estCost: 0, note: 'עם פופקורן ביתי', done: false, createdAt: Date.now() - 5000 },
-          { id: genId('id'), householdId: hhId, title: 'פינת צמחי תבלין במרפסת', category: 'home', estCost: 220, note: 'נענע, בזיליקום, רוזמרין ואדנית עץ', done: false, createdAt: Date.now() - 4500 },
-          { id: genId('id'), householdId: hhId, title: 'סדנת אפיית פיצות ביתית', category: 'dates', estCost: 90, note: 'להכין בצק יום לפני', done: true, createdAt: Date.now() - 7000 }
-        ],
         spotifyLinks: [
           { id: genId('sp'), householdId: hhId, title: 'מוזיקה ישראלית לבישולים לשישי 🍳', url: 'https://open.spotify.com/playlist/37i9dQZF1DX2PQDq3PdrHQ', createdAt: Date.now() - 4000 },
           { id: genId('sp'), householdId: hhId, title: 'שירים שקטים לערב בבית 🌙', url: 'https://open.spotify.com/playlist/37i9dQZF1DX4WYpdgoIcn6', createdAt: Date.now() - 3000 }
@@ -1649,8 +1882,8 @@
         if (p && ['today', 'finance', 'shopping', 'home', 'planning'].includes(p.activeTab)) state.activeTab = p.activeTab;
         if (p && ['overview', 'bills'].includes(p.financeSubTab)) state.financeSubTab = p.financeSubTab;
         if (p && ['list', 'packages'].includes(p.shoppingView)) state.shoppingView = p.shoppingView;
-        if (p && ['chores', 'repairs', 'design'].includes(p.homeSubTab)) state.homeSubTab = p.homeSubTab;
-        if (p && ['calendar', 'recipes', 'weekly', 'ideas'].includes(p.planningSubTab)) state.planningSubTab = p.planningSubTab;
+        if (p && ['chores', 'repairs', 'design', 'wardrobe'].includes(p.homeSubTab)) state.homeSubTab = p.homeSubTab;
+        if (p && ['calendar', 'recipes'].includes(p.planningSubTab)) state.planningSubTab = p.planningSubTab;
       } catch (e) {}
     }
 
@@ -1675,6 +1908,7 @@
       const todayHeb = getHebrewDateInfo(new Date());
       document.getElementById('header-subtitle').textContent = `${p1} ו${p2} · ${todayHeb.short || HEBREW_MONTHS[now.getMonth()]}`;
       document.getElementById('sync-code-short').textContent = state.householdId || '';
+      if (typeof updatePregnancyHeaderPill === 'function') updatePregnancyHeaderPill();
 
       const demoBanner = document.getElementById('demo-banner');
       if (state.householdMeta.isDemo) demoBanner.classList.remove('hidden');
@@ -1688,14 +1922,28 @@
       setBadge('badge-shopping', '.desktop-badge-shopping', openShopping);
       setBadge('badge-home', '.desktop-badge-home', openHome);
 
+      const tabPastelMap = {
+        today:    { mobile: 'bg-amber-100/90 text-amber-900 shadow-xs', desktop: 'bg-amber-100/95 text-amber-950 shadow-sm border border-amber-200/80' },
+        finance:  { mobile: 'bg-emerald-100/90 text-emerald-900 shadow-xs', desktop: 'bg-emerald-100/95 text-emerald-950 shadow-sm border border-emerald-200/80' },
+        shopping: { mobile: 'bg-sky-100/90 text-sky-900 shadow-xs', desktop: 'bg-sky-100/95 text-sky-950 shadow-sm border border-sky-200/80' },
+        home:     { mobile: 'bg-violet-100/90 text-violet-900 shadow-xs', desktop: 'bg-violet-100/95 text-violet-950 shadow-sm border border-violet-200/80' },
+        planning: { mobile: 'bg-rose-100/90 text-rose-900 shadow-xs', desktop: 'bg-rose-100/95 text-rose-950 shadow-sm border border-rose-200/80' }
+      };
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const isActive = btn.dataset.tab === state.activeTab;
-        btn.className = `nav-btn flex flex-col items-center justify-center gap-1 rounded-2xl my-1.5 mx-0.5 transition ${isActive ? 'bg-teal-50 text-[#0F766E]' : 'text-stone-500 hover:text-stone-800'}`;
+        const p = tabPastelMap[btn.dataset.tab] || tabPastelMap.today;
+        btn.className = `nav-btn flex flex-col items-center justify-center gap-1 rounded-2xl my-1.5 mx-0.5 transition ${isActive ? p.mobile : 'text-stone-500 hover:text-stone-800'}`;
       });
       document.querySelectorAll('.desktop-nav-btn').forEach(btn => {
         const isActive = btn.dataset.desktopTab === state.activeTab;
-        btn.className = `desktop-nav-btn whitespace-nowrap flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-bold transition ${isActive ? 'bg-white text-[#0F766E] shadow-sm' : 'text-stone-600 hover:text-stone-900'}`;
+        const p = tabPastelMap[btn.dataset.desktopTab] || tabPastelMap.today;
+        btn.className = `desktop-nav-btn whitespace-nowrap flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-bold transition ${isActive ? p.desktop : 'text-stone-600 hover:text-stone-900 hover:bg-white/60'}`;
       });
+      const pregBtn = document.getElementById('header-pregnancy-btn');
+      if (pregBtn) {
+        if (state.activeTab === 'pregnancy') pregBtn.classList.add('ring-2', 'ring-rose-400', 'shadow-sm');
+        else pregBtn.classList.remove('ring-2', 'ring-rose-400', 'shadow-sm');
+      }
     }
 
     function setBadge(mobileId, desktopSelector, count) {
@@ -1726,6 +1974,7 @@
       else if (state.activeTab === 'shopping') container.innerHTML = renderShoppingTab();
       else if (state.activeTab === 'home') container.innerHTML = renderHomeTab();
       else if (state.activeTab === 'planning') container.innerHTML = renderPlanningTab();
+      else if (state.activeTab === 'pregnancy') container.innerHTML = renderPregnancyTab();
 
       refreshIcons(container);
 
@@ -1737,6 +1986,73 @@
     // =========================================================================
     // 8. TAB 0: TODAY AT HOME DASHBOARD ("היום בבית")
     // =========================================================================
+    function renderTodayPregnancyBanner() {
+      const info = getPregnancyStatus();
+      if (!info) {
+        return `
+          <section class="p-4 rounded-3xl bg-gradient-to-l from-rose-100/80 via-pink-50/90 to-violet-50/80 border border-rose-200/80 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-2xl bg-white/90 border border-rose-200 flex items-center justify-center text-lg shrink-0">🤰</div>
+              <div class="min-w-0">
+                <p class="text-sm font-black text-rose-950">מעקב ההריון שלנו</p>
+                <p class="text-xs text-rose-900/80 font-medium">הזיני תאריך כדי לראות כאן בכל יום את השבוע הנוכחי, פירוט קצר והבדיקות הקרובות.</p>
+              </div>
+            </div>
+            <button type="button" onclick="openPregnancyPage(null, true)"
+              class="px-3.5 py-2 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-extrabold shadow-xs transition shrink-0">
+              הגדרת תאריך ←
+            </button>
+          </section>`;
+      }
+
+      const w = info.clampedWeek;
+      const weekData = MACCABI_PREGNANCY_WEEKS[w] || MACCABI_PREGNANCY_WEEKS[8];
+      const doneMap = state.householdMeta.pregnancyDoneTests || {};
+      const allTasks = getMergedPregnancyTasks();
+      const openWeekTests = allTasks.filter(t => t.fromWeek > 0 && w >= t.fromWeek && w <= t.toWeek && !doneMap[t.id]);
+
+      return `
+        <section onclick="openPregnancyPage()" role="button" tabindex="0"
+          class="cursor-pointer p-4 sm:p-5 rounded-3xl bg-gradient-to-l from-rose-100/85 via-pink-50/90 to-violet-100/75 border border-rose-200/85 hover:border-rose-300 shadow-xs transition space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-lg leading-none">🤰</span>
+              <h3 class="text-base sm:text-lg font-black text-rose-950">שבוע ${info.week >= 0 ? info.week : 0}${info.week >= 0 ? ` + ${info.days}` : ''}</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/90 border border-rose-200 text-[11px] font-extrabold text-rose-700">${esc(info.trimesterLabel)}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-100/90 border border-amber-200 text-[11px] font-extrabold text-amber-900">${esc(weekData.size)}</span>
+            </div>
+            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/90 border border-rose-200 text-rose-800 text-[11px] font-extrabold shrink-0">
+              <span>לדף ההריון</span>
+              <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+            <strong class="text-stone-900">השבוע:</strong> ${esc(weekData.baby)}
+          </p>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${openWeekTests.length ? `
+                <span class="px-2.5 py-1 rounded-xl bg-emerald-100/85 border border-emerald-200/80 text-emerald-950 text-[11px] font-extrabold">
+                  🩺 בטווח השבוע: ${esc(openWeekTests.slice(0, 2).map(t => t.title).join(' · '))}${openWeekTests.length > 2 ? ` (+${openWeekTests.length - 2})` : ''}
+                </span>
+              ` : `
+                <span class="px-2.5 py-1 rounded-xl bg-white/80 border border-rose-200/70 text-stone-700 text-[11px] font-bold">
+                  ${info.daysLeft > 0 ? `עוד ${info.daysLeft} ימים לתל"מ (${esc(info.eddDisplay)})` : `תל"מ: ${esc(info.eddDisplay)}`}
+                </span>
+              `}
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <div class="w-20 h-2 rounded-full bg-white/90 border border-rose-200/60 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-l from-rose-400 to-violet-400" style="width:${info.progressPct}%"></div>
+              </div>
+              <span class="text-[11px] font-extrabold text-rose-800 tabular-nums">${info.progressPct}%</span>
+            </div>
+          </div>
+        </section>`;
+    }
+
     function renderTodayTab() {
       const todayIso = getTodayISO();
       const todayDate = new Date();
@@ -1755,11 +2071,11 @@
         .slice(0, 3);
 
       const urgentShop = getData('shopping').filter(i => !i.checked && i.urgent);
+      const readyPkgs = getData('packages').filter(p => p.status === 'ready');
       const allOpenShop = getData('shopping').filter(i => !i.checked);
       const openChores = getData('chores').filter(c => !c.done).slice(0, 4);
       const unpaidBills = getData('bills').filter(b => !b.paid).sort((a, b) => (a.dueDay || 1) - (b.dueDay || 1));
 
-      const todayMeal = getData('mealPlans').find(m => m.dayId === dayOfWeek.id) || {};
 
       // Month financial snapshot
       const prefix = `${todayDate.getFullYear()}-${String(todayDate.getMonth() + 1).padStart(2, '0')}`;
@@ -1817,8 +2133,12 @@
           </button>
         </div>
 
-        <!-- 4 Quick Snapshot Cards -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- Pinned Look for Today / Shabbat (if chosen) -->
+        ${renderTodayPregnancyBanner()}
+        ${renderPinnedLookBanner()}
+
+        <!-- 2 Quick Snapshot Cards -->
+        <div class="grid grid-cols-2 gap-3">
           <button type="button" onclick="switchTab('finance','overview')" class="text-right bg-white hover:border-teal-300 rounded-3xl p-4 border border-stone-200/80 shadow-soft transition">
             <span class="text-[11px] font-bold text-stone-500">יתרה החודש</span>
             <p class="text-lg sm:text-xl font-black mt-1 tabular-nums ${bal >= 0 ? 'text-[#0F766E]' : 'text-rose-600'}">${bal >= 0 ? '' : '-'}${formatNIS(Math.abs(bal))}</p>
@@ -1829,20 +2149,7 @@
             <p class="text-lg sm:text-xl font-black text-stone-900 mt-1 tabular-nums">${allOpenShop.length} פריטים</p>
             <p class="text-[11px] ${urgentShop.length > 0 ? 'text-rose-600 font-bold' : 'text-stone-400'} mt-0.5">${urgentShop.length > 0 ? `${urgentShop.length} דחופים!` : 'אין פריטים דחופים'}</p>
           </button>
-          <button type="button" onclick="switchTab('finance','bills')" class="text-right bg-white hover:border-teal-300 rounded-3xl p-4 border border-stone-200/80 shadow-soft transition">
-            <span class="text-[11px] font-bold text-stone-500">חשבונות לתשלום</span>
-            <p class="text-lg sm:text-xl font-black text-stone-900 mt-1 tabular-nums">${unpaidBills.length}</p>
-            <p class="text-[11px] text-stone-400 mt-0.5">${unpaidBills.length > 0 ? `סה"כ ${formatNIS(unpaidBills.reduce((s,b)=>s+(Number(b.amount)||0),0))}` : 'הכל שולם!'}</p>
-          </button>
-          <button type="button" onclick="switchTab('planning','weekly')" class="text-right bg-white hover:border-teal-300 rounded-3xl p-4 border border-stone-200/80 shadow-soft transition">
-            <span class="text-[11px] font-bold text-stone-500">ארוחת ערב היום</span>
-            <p class="text-sm sm:text-base font-extrabold text-stone-900 mt-1 truncate">${esc(todayMeal.dinner || 'עדיין לא נבחרה')}</p>
-            <p class="text-[11px] text-stone-400 mt-0.5 truncate">צהריים: ${esc(todayMeal.lunch || '—')}</p>
-          </button>
         </div>
-
-        <!-- Spotify Home Music Corner (Collapsible) -->
-        ${renderSpotifyCornerCard()}
 
         <!-- 2-Column Actionable Feed -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -1894,11 +2201,14 @@
           <!-- Open Chores & Urgent Items -->
           <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/80 shadow-soft space-y-4">
             <div>
-              <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center justify-between gap-2 mb-2">
                 <h3 class="text-sm font-extrabold text-stone-900 flex items-center gap-1.5">
-                  <i data-lucide="check-square" class="w-4 h-4 text-sky-600"></i> מטלות פתוחות
+                  <i data-lucide="check-square" class="w-4 h-4 text-sky-600"></i> משימות ומטלות פתוחות
                 </h3>
-                <button type="button" onclick="switchTab('home','chores')" class="text-xs font-bold text-[#0F766E] hover:underline">לכל המטלות</button>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="openChoreModal()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-violet-100/90 hover:bg-violet-200/80 text-violet-900 text-[11px] font-extrabold transition">+ משימה</button>
+                  <button type="button" onclick="switchTab('home','chores')" class="text-xs font-bold text-[#0F766E] hover:underline">הכל</button>
+                </div>
               </div>
               ${openChores.length === 0 ? `<p class="text-xs text-stone-400">כל המטלות הושלמו! 🎉</p>` : `
                 <div class="space-y-1.5">
@@ -1908,21 +2218,30 @@
                         <span class="w-5 h-5 rounded-md border-2 border-stone-300 hover:border-[#0F766E] shrink-0"></span>
                         <span class="text-xs font-bold text-stone-800 truncate">${esc(c.title)}</span>
                       </button>
-                      <span class="text-[10px] font-bold text-stone-500 shrink-0">${esc(getPersonLabel(c.assignee))}</span>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <span class="text-[10px] font-bold text-stone-500">${esc(getPersonLabel(c.assignee))}</span>
+                        <button type="button" onclick="openChoreModal('${esc(c.id)}')" aria-label="עריכת משימה" title="עריכת משימה"
+                          class="w-7 h-7 rounded-lg hover:bg-violet-100/80 text-stone-400 hover:text-violet-700 flex items-center justify-center transition">
+                          <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                        </button>
+                      </div>
                     </div>
                   `).join('')}
                 </div>
               `}
             </div>
 
-            ${urgentShop.length > 0 ? `
+            ${urgentShop.length > 0 || readyPkgs.length > 0 ? `
               <div class="pt-3 border-t border-stone-100 space-y-2">
                 <h4 class="text-xs font-extrabold text-rose-700 flex items-center gap-1.5">
-                  <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> דחוף לקנות
+                  <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> דחוף ואיסוף חבילות
                 </h4>
                 <div class="flex flex-wrap gap-1.5">
+                  ${readyPkgs.map(p => `
+                    <button type="button" onclick="switchTab('shopping','packages')" class="px-2.5 py-1 rounded-xl bg-amber-50 text-amber-900 border border-amber-300 text-[11px] font-extrabold">📦 לאסוף: ${esc(p.title)}</button>
+                  `).join('')}
                   ${urgentShop.map(i => `
-                    <button type="button" onclick="switchTab('shopping')" class="px-2.5 py-1 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold">🛒 ${esc(i.name)}</button>
+                    <button type="button" onclick="switchTab('shopping','list')" class="px-2.5 py-1 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold">🛒 ${esc(i.name)}</button>
                   `).join('')}
                 </div>
               </div>
@@ -1968,21 +2287,37 @@
       return extras.length > 0 ? `${base} + ${extras.join(' ו')}` : base;
     }
 
+    function setWeatherDay(day) { state.weatherDay = day; renderActiveTab(); }
+
     async function fetchSingleCityWeather(lat, lon) {
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FJerusalem`;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code,wind_speed_10m_max&timezone=Asia%2FJerusalem`;
       const res = await fetch(url);
       if (!res.ok) throw new Error('weather_err');
       const data = await res.json();
       const cur = data.current || {};
       const daily = data.daily || {};
+      const tMax1 = daily.temperature_2m_max && daily.temperature_2m_max.length > 1 ? Math.round(daily.temperature_2m_max[1]) : null;
+      const tMin1 = daily.temperature_2m_min && daily.temperature_2m_min.length > 1 ? Math.round(daily.temperature_2m_min[1]) : null;
+      const tAvg1 = (tMax1 !== null && tMin1 !== null) ? Math.round((tMax1 * 0.65) + (tMin1 * 0.35)) : tMax1;
       return {
-        temp: Math.round(cur.temperature_2m),
-        feelsLike: Math.round(cur.apparent_temperature),
-        wind: Math.round(cur.wind_speed_10m || 0),
-        code: cur.weather_code || 0,
-        max: daily.temperature_2m_max ? Math.round(daily.temperature_2m_max[0]) : null,
-        min: daily.temperature_2m_min ? Math.round(daily.temperature_2m_min[0]) : null,
-        rainProb: daily.precipitation_probability_max ? Math.round(daily.precipitation_probability_max[0]) : 0
+        today: {
+          temp: Math.round(cur.temperature_2m),
+          feelsLike: Math.round(cur.apparent_temperature),
+          wind: Math.round(cur.wind_speed_10m || 0),
+          code: cur.weather_code || 0,
+          max: daily.temperature_2m_max ? Math.round(daily.temperature_2m_max[0]) : null,
+          min: daily.temperature_2m_min ? Math.round(daily.temperature_2m_min[0]) : null,
+          rainProb: daily.precipitation_probability_max ? Math.round(daily.precipitation_probability_max[0]) : 0
+        },
+        tomorrow: {
+          temp: tAvg1,
+          feelsLike: tAvg1,
+          wind: daily.wind_speed_10m_max && daily.wind_speed_10m_max.length > 1 ? Math.round(daily.wind_speed_10m_max[1]) : 0,
+          code: daily.weather_code && daily.weather_code.length > 1 ? daily.weather_code[1] : 0,
+          max: tMax1,
+          min: tMin1,
+          rainProb: daily.precipitation_probability_max && daily.precipitation_probability_max.length > 1 ? Math.round(daily.precipitation_probability_max[1]) : 0
+        }
       };
     }
 
@@ -1997,37 +2332,39 @@
         ]);
         state.weather = { loading: false, error: false, harBrakha: hb, ariel: ar };
         if (forceToast) showToast('מזג האוויר בהר ברכה ובאריאל עודכן');
+        checkSmartDailyNotifications();
       } catch (e) {
         state.weather = { loading: false, error: true, harBrakha: null, ariel: null };
       }
       if (state.activeTab === 'today') renderActiveTab();
     }
 
-    function renderCityWeatherBlock(cityName, iconEmoji, w) {
-      if (!w) return '';
+    function renderCityWeatherBlock(cityName, iconEmoji, cityData, isTomorrow) {
+      const w = cityData ? (isTomorrow ? cityData.tomorrow : cityData.today) : null;
+      if (!w || w.temp === null) return '';
       const desc = describeWmoWeather(w.code);
       const cloth = getClothingRecommendation(w, cityName);
       return `
         <div class="bg-white/90 border border-sky-200/70 rounded-2xl p-3 space-y-1.5">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
-              <div class="w-8 h-8 rounded-xl bg-sky-500 text-white flex items-center justify-center shrink-0">
+              <div class="w-8 h-8 rounded-xl ${isTomorrow ? 'bg-indigo-500' : 'bg-sky-500'} text-white flex items-center justify-center shrink-0">
                 <i data-lucide="${desc.icon}" class="w-4 h-4"></i>
               </div>
               <div class="min-w-0">
-                <p class="text-xs font-black text-stone-900">${iconEmoji} ${esc(cityName)} <span class="font-bold text-sky-700">· ${esc(desc.label)}</span></p>
+                <p class="text-xs font-black text-stone-900">${iconEmoji} ${esc(cityName)} <span class="font-bold ${isTomorrow ? 'text-indigo-700' : 'text-sky-700'}">· ${esc(desc.label)}</span></p>
                 <p class="text-[11px] text-stone-500 tabular-nums">
-                  היום ${w.min !== null && w.max !== null ? `${w.min}°–${w.max}°` : ''} · 💧 ${w.rainProb}% · 💨 ${w.wind} קמ"ש
+                  ${isTomorrow ? 'מחר' : 'היום'} ${w.min !== null && w.max !== null ? `${w.min}°–${w.max}°` : ''} · 💧 ${w.rainProb}% · 💨 ${w.wind} קמ"ש
                 </p>
               </div>
             </div>
             <div class="text-left shrink-0">
-              <p class="text-lg font-black text-stone-900 tabular-nums leading-none">${w.temp}°C</p>
-              <p class="text-[10px] text-stone-400 tabular-nums mt-0.5">מרגיש ${w.feelsLike}°</p>
+              <p class="text-lg font-black text-stone-900 tabular-nums leading-none">${isTomorrow && w.max !== null ? `${w.max}°` : `${w.temp}°C`}</p>
+              <p class="text-[10px] text-stone-400 tabular-nums mt-0.5">${isTomorrow && w.min !== null ? `לילה ${w.min}°` : `מרגיש ${w.feelsLike}°`}</p>
             </div>
           </div>
-          <p class="text-[11px] font-bold text-stone-700 bg-sky-50/70 rounded-xl px-2.5 py-1.5 leading-snug">
-            👕 ${esc(cloth)}
+          <p class="text-[11px] font-bold text-stone-700 ${isTomorrow ? 'bg-indigo-50/70' : 'bg-sky-50/70'} rounded-xl px-2.5 py-1.5 leading-snug">
+            👕 ${isTomorrow ? 'למחר: ' : ''}${esc(cloth)}
           </p>
         </div>
       `;
@@ -2062,17 +2399,24 @@
           </div>
         `;
       }
+      const isTom = state.weatherDay === 'tomorrow';
       return `
-        <div class="bg-gradient-to-l from-sky-50 to-white border border-sky-200/80 rounded-3xl p-3.5 sm:p-4 shadow-soft space-y-2.5">
+        <div class="bg-gradient-to-l ${isTom ? 'from-indigo-50' : 'from-sky-50'} to-white border ${isTom ? 'border-indigo-200/80' : 'border-sky-200/80'} rounded-3xl p-3.5 sm:p-4 shadow-soft space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-black text-sky-900">מזג אוויר והמלצת לבוש · הר ברכה ואריאל</span>
-            <button type="button" onclick="fetchHarBrakhaWeather(true)" title="רענן מזג אוויר" class="w-7 h-7 rounded-xl bg-white hover:bg-sky-100 border border-sky-200 text-sky-700 flex items-center justify-center shrink-0 transition">
-              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-            </button>
+            <span class="text-xs font-black ${isTom ? 'text-indigo-950' : 'text-sky-900'}">מזג אוויר ולבוש · הר ברכה ואריאל</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="inline-flex bg-white/90 p-0.5 rounded-xl border border-stone-200 text-[11px] font-extrabold">
+                <button type="button" onclick="setWeatherDay('today')" class="px-2.5 py-0.5 rounded-lg transition ${!isTom ? 'bg-sky-600 text-white' : 'text-stone-600'}">היום</button>
+                <button type="button" onclick="setWeatherDay('tomorrow')" class="px-2.5 py-0.5 rounded-lg transition ${isTom ? 'bg-indigo-600 text-white' : 'text-stone-600'}">מחר</button>
+              </div>
+              <button type="button" onclick="fetchHarBrakhaWeather(true)" title="רענן מזג אוויר" class="w-7 h-7 rounded-xl bg-white hover:bg-sky-100 border border-sky-200 text-sky-700 flex items-center justify-center shrink-0 transition">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
           </div>
           <div class="space-y-2">
-            ${renderCityWeatherBlock('הר ברכה', '⛰️', w.harBrakha)}
-            ${renderCityWeatherBlock('אריאל', '🏙️', w.ariel)}
+            ${renderCityWeatherBlock('הר ברכה', '⛰️', w.harBrakha, isTom)}
+            ${renderCityWeatherBlock('אריאל', '🏙️', w.ariel, isTom)}
           </div>
         </div>
       `;
@@ -2103,6 +2447,7 @@
           fridayDate: candlesItem && candlesItem.date ? String(candlesItem.date).slice(0, 10) : ''
         };
         if (forceToast) showToast('זמני השבת בהר ברכה עודכנו 🕯️');
+        checkSmartDailyNotifications();
       } catch (e) {
         state.shabbatTimes = { loading: false, error: true, candles: '', havdalah: '', fridayDate: '' };
       }
@@ -2150,6 +2495,7 @@
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="text-xs font-extrabold text-amber-950">זמני שבת · הר ברכה</span>
                 ${sh.fridayDate ? `<span class="text-[11px] font-bold text-amber-700 tabular-nums">${formatDateShort(sh.fridayDate)}</span>` : ''}
+                ${sh.candles ? `<a href="${buildShabbatGoogleCalendarUrl()}" target="_blank" rel="noopener noreferrer" title="הוסף התראת כניסת שבת ליומן Google" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 text-[10px] font-extrabold transition"><i data-lucide="bell-plus" class="w-3 h-3"></i> תזכורת</a>` : ''}
               </div>
               <div class="flex items-center gap-3 mt-1 flex-wrap text-xs font-bold text-stone-800">
                 ${sh.loading ? '<span class="text-stone-400">טוען זמני שבת...</span>' : (sh.candles ? `
@@ -2211,52 +2557,847 @@
       showToast('הפתק עודכן במסך הבית! 💌');
     }
 
-    function renderSpotifyCornerCard() {
-      const links = getData('spotifyLinks');
-      const active = links.find(l => l.id === state.activeSpotifyId) || links[0] || null;
-      const embedSrc = active ? toSpotifyEmbedUrl(active.url) : '';
-      return `
-        <div class="bg-white rounded-3xl p-4 border border-stone-200/80 shadow-soft">
+    
+    // ==================== MACCABI PREGNANCY TRACKER ====================
+    const MACCABI_PREGNANCY_URLS = {
+      weeksHub: 'https://www.maccabi4u.co.il/maccabi_circles/pregnancy-and-birth/pregnancy-weeks/',
+      testsHub: 'https://www.maccabi4u.co.il/maccabi_circles/pregnancy-and-birth/pregnancy_birth/tests/',
+      calculator: 'https://www.maccabi4u.co.il/maccabi_circles/pregnancy-and-birth/pregnancy_birth/pregnancy_calculator/',
+      clalitPodcastSpotify: 'https://open.spotify.com/episode/0NBwAwbD6oBwtRfNQpYJuF'
+    };
+
+    const MACCABI_PREGNANCY_TESTS = [
+      { id: 'first_doctor', trimester: 1, fromWeek: 1, toWeek: 12, windowLabel: 'שבועות 1–12', title: 'בדיקת רופא/ת נשים ראשונה', desc: 'פתיחת מעקב הריון, היסטוריה רפואית, הפניות לבדיקות דם ושתן והמלצות לתוספים (כגון חומצה פולית).', url: 'https://www.maccabi4u.co.il/maccabi_circles/pregnancy-and-birth/pregnancy_birth/tests/' },
+      { id: 'blood_general', trimester: 1, fromWeek: 1, toWeek: 12, windowLabel: 'עד שבוע 12', title: 'בדיקות דם כלליות בתחילת ההריון', desc: 'ספירת דם, סוג דם ו-Rh, סוכר בצום, תפקודי בלוטת תריס ונוגדנים לזיהומים (כגון CMV, טוקסופלזמה ואדמת).', url: 'https://www.maccabi4u.co.il/maccabi_circles/pregnancy-and-birth/pregnancy_birth/tests/' },
+      { id: 'urine_general', trimester: 1, fromWeek: 1, toWeek: 12, windowLabel: 'עד שבוע 12', title: 'בדיקת שתן כללית ותרבית שתן', desc: 'שלילת דלקת בדרכי השתן (גם ללא תסמינים) ובדיקת חלבון וסוכר בשתן.', url: 'https://www.maccabi4u.co.il/healthguide/labs/urineanalysisurinalysis/' },
+      { id: 'genetic_panel', trimester: 1, fromWeek: 1, toWeek: 13, windowLabel: 'שבועות 0–13 (או טרום הריון)', title: 'בדיקות סקר גנטיות (פאנל מורחב ואחיד)', desc: 'בדיקת נשאות למחלות גנטיות תורשתיות — מומלץ לבצע מוקדם ככל האפשר אם לא בוצעה לפני ההריון.', url: 'https://www.maccabi4u.co.il/maccabi_circles/pregnancy-and-birth/pregnancy_birth/tests/' },
+      { id: 'young_us', trimester: 1, fromWeek: 6, toWeek: 7, windowLabel: 'שבועות 6–7', title: 'אולטרה סאונד "הריון צעיר"', desc: 'אימות מיקום שק ההריון ברחם, מספר העוברים, זיהוי דופק עוברי וקביעת גיל ההריון המדויק.', url: 'https://www.maccabi4u.co.il/maccabi_circles/pregnancy-and-birth/pregnancy_birth/tests/' },
+      { id: 'nuchal_us', trimester: 1, fromWeek: 11, toWeek: 13, windowLabel: 'שבועות 11+1 עד 13+6', title: 'בדיקת שקיפות עורפית', desc: 'אולטרה סאונד למדידת עובי הנוזל בעורף העובר להערכת הסיכון לתסמונת דאון ומומים נוספים.', url: 'https://www.maccabi4u.co.il/maccabi_circles/pregnancy-and-birth/pregnancy_birth/tests/nuchal_translucency_screening/' },
+      { id: 'biochem_t1', trimester: 1, fromWeek: 11, toWeek: 14, windowLabel: 'שבועות 11–13+6 (עד 48 ש׳ מהשקיפות)', title: 'סקר ביוכימי שליש ראשון', desc: 'בדיקת דם (PAPP-A ו-Free β-hCG) המשלימה את השקיפות העורפית; מומלץ לבצע עד 48 שעות ממנה.', url: 'https://www.maccabi4u.co.il/healthguide/labs/nuchaltranslucencyultrasoundscan/' },
+      { id: 'cvs_test', trimester: 1, fromWeek: 11, toWeek: 13, windowLabel: 'שבועות 11–13 (במידת הצורך)', title: 'בדיקת סיסי שליה', desc: 'בדיקה אבחנתית פולשנית המוצעת במקרים של חשד מוגבר לבעיה גנטית או כרומוזומלית.', url: 'https://www.maccabi4u.co.il/maccabi_circles/pregnancy-and-birth/pregnancy_birth/tests/' },
+      { id: 'nipt_test', trimester: 2, fromWeek: 10, toWeek: 26, windowLabel: 'שבועות 10–26 (אופציונלי)', title: 'בדיקת NIPT (דנ"א עוברי בדם האם)', desc: 'בדיקת דם לא פולשנית להערכת סיכון לתסמונות כרומוזומליות שכיחות (בדיקת רשות/הרחבה).', url: 'https://www.maccabi4u.co.il/maccabi_circles/pregnancy-and-birth/pregnancy_birth/tests/' },
+      { id: 'anatomy_early', trimester: 2, fromWeek: 14, toWeek: 16, windowLabel: 'שבועות 14–16', title: 'סקירת מערכות מוקדמת (סקירה ראשונה)', desc: 'בדיקת אולטרה סאונד מפורטת של איברי העובר המתפתחים לזיהוי מוקדם של מומים.', url: 'https://www.maccabi4u.co.il/maccabi_circles/pregnancy-and-birth/pregnancy_birth/tests/first-anatomy-scan/' },
+      { id: 'biochem_t2', trimester: 2, fromWeek: 16, toWeek: 19, windowLabel: 'שבועות 16–19', title: 'סקר ביוכימי שליש שני (חלבון עוברי / תבחין משולש)', desc: 'בדיקת דם להערכת הסיכון לתסמונת דאון ומומים פתוחים במערכת העצבים.', url: 'https://www.maccabi4u.co.il/maccabi_circles/pregnancy-and-birth/pregnancy_birth/tests/' },
+      { id: 'amnio_test', trimester: 2, fromWeek: 16, toWeek: 20, windowLabel: 'שבועות 16–20 (לפי המלצה/בחירה)', title: 'דיקור מי שפיר', desc: 'בדיקה אבחנתית של מי השפיר לאבחון כרומוזומלי וגנטי (לפי המלצה רפואית או בחירה אישית).', url: 'https://www.maccabi4u.co.il/maccabi_circles/pregnancy-and-birth/pregnancy_birth/tests/' },
+      { id: 'fetal_echo', trimester: 2, fromWeek: 19, toWeek: 25, windowLabel: 'שבועות 19–25 (במידת הצורך)', title: 'אקו לב עובר', desc: 'אולטרה סאונד ייעודי של לב העובר כאשר יש אינדיקציה רפואית או רקע משפחתי.', url: 'https://www.maccabi4u.co.il/maccabi_circles/pregnancy-and-birth/pregnancy_birth/tests/' },
+      { id: 'anatomy_late', trimester: 2, fromWeek: 21, toWeek: 24, windowLabel: 'שבועות 21–24', title: 'סקירת מערכות מאוחרת', desc: 'סקירת איברי העובר בשלב בשל יותר, כולל מוח, לב, כליות, שלד, מיקום השליה וכמות מי השפיר.', url: 'https://www.maccabi4u.co.il/maccabi_circles/pregnancy-and-birth/pregnancy_birth/tests/' },
+      { id: 'gct_50', trimester: 2, fromWeek: 24, toWeek: 28, windowLabel: 'שבועות 24–28', title: 'העמסת סוכר (50 גרם)', desc: 'בדיקת סקר לסוכרת הריון — ללא צום; בדיקת דם שעה לאחר שתיית תמיסת גלוקוז (ערך תקין מתחת ל-140 מ"ג/ד"ל).', url: 'https://www.maccabi4u.co.il/maccabi_circles/pregnancy-and-birth/pregnancy_birth/tests/glucose-challenge-test/' },
+      { id: 'pertussis_vax', trimester: 3, fromWeek: 27, toWeek: 36, windowLabel: 'שבועות 27–36', title: 'חיסון נגד שעלת בהריון (Tdap)', desc: 'חיסון מומלץ בכל הריון להעברת נוגדנים לעובר והגנה על התינוק בחודשי חייו הראשונים.', url: 'https://www.maccabi4u.co.il/healthguide/vaccines/pertussis/' },
+      { id: 'growth_us', trimester: 3, fromWeek: 30, toWeek: 33, windowLabel: 'שבועות 30–33', title: 'אולטרה סאונד הערכת משקל ומיקום שליה', desc: 'מעקב אחר קצב גדילת העובר, מנח העובר (מצג), מיקום השליה וכמות מי השפיר.', url: 'https://www.maccabi4u.co.il/maccabi_circles/pregnancy-and-birth/pregnancy_birth/tests/' },
+      { id: 'gbs_test', trimester: 3, fromWeek: 35, toWeek: 40, windowLabel: 'שבועות 35–40', title: 'בדיקת GBS (תרבית סטרפטוקוקוס B)', desc: 'משטח פשוט לבדיקת נשאות לחיידק GBS, כדי לדעת אם נדרש טיפול אנטיביוטי מונע בזמן הלידה.', url: 'https://www.maccabi4u.co.il/maccabi_circles/pregnancy-and-birth/pregnancy_birth/tests/gbs/' },
+      { id: 'post_term', trimester: 3, fromWeek: 40, toWeek: 42, windowLabel: 'שבועות 40–42', title: 'מעקב הריון עודף', desc: 'מעקב תכוף במוקד/מרפאת מעקב הכולל מוניטור עוברי (NST), אולטרה סאונד לבדיקת מי שפיר ובדיקת רופא.', url: 'https://www.maccabi4u.co.il/maccabi_circles/pregnancy-and-birth/pregnancy_birth/tests/' }
+    ];
+
+    const MACCABI_PREGNANCY_WEEKS = {
+      4:  { size: 'גרגר פרג 🌱', baby: 'שק ההריון משתרש ברחם ותאי העובר מתחלקים במהירות ומתחילים ליצור את שכבות הגוף והשליה.', mom: 'האיחור במחזור מופיע וניתן לזהות הריון בבדיקה ביתית או בדיקת דם (בטא). חשוב להקפיד על חומצה פולית.' },
+      5:  { size: 'גרגר שומשום 🌾', baby: 'מתחילה התפתחות צינור העצבים (שיהפוך למוח ולעמוד השדרה) וכלי הדם הראשונים.', mom: 'ייתכנו עייפות, רגישות בשדיים או תחושת בחילה קלה. זמן מצוין לקבוע תור ראשון לרופא/ת נשים.' },
+      6:  { size: 'עדשה 🫘', baby: 'הלב הקטנטן מתחיל לפעום ומתפתחים ניצני הידיים, הרגליים, העיניים והאוזניים.', mom: 'יכולות להופיע בחילות בוקר, רגישות לריחות ותכיפות במתן שתן. זה הזמן לאולטרה סאונד "הריון צעיר".' },
+      7:  { size: 'אוכמנייה 🫐', baby: 'העובר גדל במהירות, המוח מתפתח והפנים מתחילות לקבל צורה ראשונית.', mom: 'הקפדה על ארוחות קטנות ותכופות ושתייה מרובה עוזרות להקל על בחילות ועייפות.' },
+      8:  { size: 'פטל 🍓', baby: 'האצבעות הקטנטנות מתחילות להיפרד והעובר כבר זז בתנועות זעירות (עדיין מוקדם להרגישן).', mom: 'הרחם גדל בהדרגה ונפח הדם בגוף מתחיל לעלות. ודאי שביצעת בדיקות דם ושתן ראשונות.' },
+      9:  { size: 'דובדבן 🍒', baby: 'כל האיברים החיוניים נמצאים בתחילת היווצרותם והעובר מקבל צורה אנושית ברורה יותר.', mom: 'שינויים הורמונליים עלולים לגרום לתנודות במצב הרוח ולעייפות. תני לעצמך לנוח.' },
+      10: { size: 'תות קטן 🍓', baby: 'מסתיים השלב העוברי המוקדם ומתחילה צמיחה מואצת; הציפורניים והשרירים מתחילים להתפתח.', mom: 'לקראת סוף החודש השלישי — זמן טוב לקבוע תור לשקיפות עורפית וסקר ביוכימי ראשון.' },
+      11: { size: 'תאנה 🍈', baby: 'הראש מהווה כמחצית מאורך הגוף, האיברים הפנימיים פעילים והעובר מותח ובועט בעדינות.', mom: 'נפתח חלון הזמנים לביצוע שקיפות עורפית (11+1 עד 13+6) וסקר ביוכימי שליש ראשון.' },
+      12: { size: 'שזיף 🍑', baby: 'הרפלקסים מתפתחים והעובר מסוגל לפתוח ולסגור את כפות ידיו.', mom: 'אצל נשים רבות הבחילות מתחילות להיחלש בהדרגה לקראת סיום השליש הראשון.' },
+      13: { size: 'אפרסק 🍑', baby: 'טביעות האצבעות הייחודיות נוצרות ומיתרי הקול מתפתחים.', mom: 'שבוע אחרון של השליש הראשון! אם טרם ביצעת שקיפות עורפית — חשוב להשלים עד 13+6.' },
+      14: { size: 'לימון 🍋', baby: 'העובר יכול לעשות הבעות פנים, למצוץ אגודל ולבלוע מי שפיר.', mom: 'ברוכה הבאה לשליש השני! לרוב האנרגיה חוזרת בהדרגה. נפתח חלון לסקירת מערכות מוקדמת (14–16).' },
+      15: { size: 'תפוח 🍎', baby: 'העובר רגיש לאור מבעד לעפעפיים הסגורים והעצמות מתחילות להתקשות.', mom: 'הבטן מתחילה לבלוט בעדינות. זמן מצוין לסקירת מערכות מוקדמת.' },
+      16: { size: 'אבוקדו 🥑', baby: 'השמיעה מתפתחת והעובר מתחיל לשמוע קולות פנימיים כמו פעימות הלב שלך.', mom: 'נפתח חלון לסקר ביוכימי שליש שני (חלבון עוברי, שבועות 16–19) ודיקור מי שפיר במידת הצורך.' },
+      17: { size: 'אגס 🍐', baby: 'מתחילה הצטברות שכבת שומן ראשונית וחבל הטבור מתחזק ומתעבה.', mom: 'מרכז הכובד משתנה מעט — כדאי לנעול נעליים נוחות ולשתות הרבה מים.' },
+      18: { size: 'פלפל 🫑', baby: 'העובר מתהפך, מפהק ומגיב לקולות מבחוץ; מערכת העצבים ממשיכה להבשיל.', mom: 'חלק מהנשים מתחילות לחוש רפרופים עדינים ראשונים של תנועות עובר (במיוחד מהריון שני).' },
+      19: { size: 'מנגו 🥭', baby: 'עור העובר מתכסה בשכבת הגנה עדינה (ורניקס) השומרת עליו בתוך מי השפיר.', mom: 'ייתכנו מתיחות קלות בצידי הבטן (כאבי רצועות) עקב גדילת הרחם.' },
+      20: { size: 'בננה 🍌', baby: 'אמצע הדרך! העובר בולע מי שפיר ומפתח דפוסי שינה וערות קבועים יותר.', mom: 'מגיעים לחצי ההריון — זמן לקבוע תור לסקירת מערכות מאוחרת (שבועות 21–24).' },
+      21: { size: 'גזר 🥕', baby: 'בלוטות הטעם מתפתחות והעובר טועם בעדינות שינויים בטעם מי השפיר.', mom: 'נפתח חלון לסקירת מערכות מאוחרת (21–24). תנועות העובר הופכות ברורות יותר.' },
+      22: { size: 'פפאיה 🍈', baby: 'הגבות, הריסים והשפתיים ברורים יותר והעובר נראה כתינוק קטן ומושלם.', mom: 'ייתכנו צרבות קלות או התכווצויות שרירים ברגליים — מתיחות קלות ושתייה עוזרות.' },
+      23: { size: 'אשכולית 🍊', baby: 'הריאות ממשיכות להתפתח ומתאמנות בתנועות נשימה עדינות בתוך הרחם.', mom: 'חשוב להמשיך במעקב לחץ דם ושתן סדיר אצל האחות או הרופא/ה.' },
+      24: { size: 'קלח תירס 🌽', baby: 'העובר עולה במשקל, מפתח מחזורי ערות ושינה ומגיב לקולכם ולמוזיקה.', mom: 'נפתח חלון לבדיקת העמסת סוכר 50 גרם (שבועות 24–28, ללא צום).' },
+      25: { size: 'כרובית קטנה 🥦', baby: 'נימי הדם מתחת לעור מתמלאים, השיער מתחיל לקבל צבע והעובר מגיב למגע על הבטן.', mom: 'כאבי גב תחתון נפוצים בשלב זה — תמיכה בגב וכרית בין הברכיים בשינה מקלות מאוד.' },
+      26: { size: 'חסה 🥬', baby: 'העובר מתחיל לפקוח את עיניו לראשונה ותנועותיו חזקות וברורות.', mom: 'שמרי על מעקב תנועות יומיומי נעים וקבוע, והשלימי העמסת סוכר אם טרם בוצעה.' },
+      27: { size: 'כרוב 🥬', baby: 'המוח פעיל מאוד ומתחילים להופיע שיהוקים קטנים ומתוקים של העובר.', mom: 'סיום השליש השני! נפתח החלון לקבלת חיסון נגד שעלת בהריון (שבועות 27–36).' },
+      28: { size: 'חציל 🍆', baby: 'ברוכים הבאים לשליש השלישי! העובר עולה בקצב מואץ במשקל ומתחיל להתכונן לחיים בחוץ.', mom: 'שימי לב למעקב תנועות עובר (במיוחד לאחר ארוחה ומנוחה). השלימי העמסת סוכר עד סוף השבוע.' },
+      29: { size: 'דלורית 🎃', baby: 'השרירים והריאות ממשיכים להבשיל והעצמות סופגות סידן במהירות.', mom: 'הקפידי על תזונה עשירה בברזל וסידן ושתייה מספקת לאורך היום.' },
+      30: { size: 'קישוא גדול 🥒', baby: 'נפח מי השפיר בשיאו והעובר מתאמן בבליעה, מציצה ותנועות נשימה.', mom: 'נפתח חלון לאולטרה סאונד הערכת משקל ומיקום שליה (שבועות 30–33).' },
+      31: { size: 'קוקוס 🥥', baby: 'כל חמשת החושים של העובר כבר פעילים והוא עולה במשקל בצורה משמעותית.', mom: 'ייתכנו צירי ברקסטון-היקס (התקשויות לא סדירות ולא כואבות של הבטן). מנוחה ושתייה מרגיעות אותם.' },
+      32: { size: 'מלון קטן 🍈', baby: 'העובר כבר ממלא את רוב חלל הרחם ורבים מהעוברים מתהפכים למצג ראש.', mom: 'זמן נהדר לסיים הערכת משקל ולהתחיל לחשוב על קורס הכנה ללידה ותוכנית לידה.' },
+      33: { size: 'אננס 🍍', baby: 'עצמות הגוף מתקשות אך עצמות הגולגולת נשארות גמישות לקראת המעבר בלידה.', mom: 'ייתכן קוצר נשימה קל כשהרחם לוחץ כלפי מעלה — שינה עם הגבהה קלה מקלה.' },
+      34: { size: 'מלון 🍈', baby: 'מערכת העצבים והריאות מתקרבות לבשלות מלאה ושכבת השומן התת-עורית מתעבה.', mom: 'אם טרם קיבלת חיסון שעלת — מומלץ להשלים עד שבוע 36.' },
+      35: { size: 'אשכול ענבים גדול 🍇', baby: 'הכליות והכבד פועלים במלואם והעובר עולה בכ-200 גרם בשבוע בממוצע.', mom: 'נפתח חלון לבדיקת GBS (שבועות 35–40). זמן מצוין להתחיל להכין תיק לידה!' },
+      36: { size: 'פפאיה גדולה 🍈', baby: 'העובר נחשב כמעט בשל מלא ומתחיל לרדת מעט לכיוון האגן (התבססות).', mom: 'שבוע אחרון לחלון חיסון השעלת. ודאי שכל מסמכי מעקב ההריון מסודרים בתיק.' },
+      37: { size: 'מנגולד / חסה גדולה 🥬', baby: 'ההריון מוגדר "במועד מוקדם" (Early Term) — העובר ממשיך להתחזק ולצבור שומן.', mom: 'הנשימה עשויה להפוך קלה יותר כשהעובר יורד לאגן, אך ייתכן לחץ מוגבר על השלפוחית.' },
+      38: { size: 'דלעת קטנה 🎃', baby: 'איברי העובר בשלים ומוכנים לחיים מחוץ לרחם והוא מתאמן באחיזה ובנשימה.', mom: 'שימי לב לסימני לידה: צירים סדירים ותכופים, ירידת מים, דימום או ירידה בתנועות עובר.' },
+      39: { size: 'אבטיח קטן 🍉', baby: 'העובר בשל לחלוטין (Full Term) וממשיך לצבור כוח לקראת המפגש המרגש.', mom: 'נסי לנוח כמה שאפשר, לאגור כוחות ולוודא שתיק הלידה והסלקל מוכנים.' },
+      40: { size: 'אבטיח 🍉', baby: 'הגעתם לתאריך הלידה המשוער! רק אחוז קטן מהלידות קורות ביום המדויק עצמו.', mom: 'בשעה טובה! אם הלידה טרם התחילה — מתחיל מעקב הריון עודף לפי הנחיית הרופא/ה.' },
+      41: { size: 'אבטיח גדול 🍉', baby: 'העובר ממשיך לגדול מעט וממתין לרגע הנכון לצאת לעולם.', mom: 'מעקב הריון עודף תכוף הכולל מוניטור עוברי ובדיקת כמות מי שפיר במרפאה או במוקד.' },
+      42: { size: 'אבטיח גדול 🍉', baby: 'הריון עודף — הצוות הרפואי עוקב מקרוב אחר שלום העובר ומוכנות הגוף ללידה.', mom: 'מעקב צמוד והתייעצות עם הרופא/ה לגבי המשך מעקב או השראת לידה. לידה קלה ובידיים מלאות!' }
+    };
+
+    function getPregnancyStatus() {
+      const lmpStr = state.householdMeta.pregnancyLmp || '';
+      const eddStr = state.householdMeta.pregnancyEdd || '';
+      let lmpDate = null;
+      let eddDate = null;
+      if (lmpStr) {
+        const p = lmpStr.split('-').map(Number);
+        if (p.length === 3) {
+          lmpDate = new Date(p[0], p[1] - 1, p[2]);
+          eddDate = new Date(lmpDate.getTime() + 280 * 86400000);
+        }
+      } else if (eddStr) {
+        const p = eddStr.split('-').map(Number);
+        if (p.length === 3) {
+          eddDate = new Date(p[0], p[1] - 1, p[2]);
+          lmpDate = new Date(eddDate.getTime() - 280 * 86400000);
+        }
+      }
+      if (!lmpDate || isNaN(lmpDate.getTime())) return null;
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const diffDays = Math.floor((today.getTime() - lmpDate.getTime()) / 86400000);
+      const rawWeek = Math.floor(diffDays / 7);
+      const remDays = ((diffDays % 7) + 7) % 7;
+      const clampedWeek = Math.max(4, Math.min(42, rawWeek < 4 ? 4 : rawWeek));
+      const daysLeft = Math.ceil((eddDate.getTime() - today.getTime()) / 86400000);
+      const trimester = clampedWeek <= 13 ? 1 : (clampedWeek <= 27 ? 2 : 3);
+      const trimesterLabel = trimester === 1 ? 'שליש ראשון' : (trimester === 2 ? 'שליש שני' : 'שליש שלישי');
+      const progressPct = Math.max(0, Math.min(100, Math.round((diffDays / 280) * 100)));
+      return {
+        lmpStr: formatLocalDateIso(lmpDate),
+        eddStr: formatLocalDateIso(eddDate),
+        eddDisplay: `${eddDate.getDate()} ב${HEBREW_MONTHS[eddDate.getMonth()]} ${eddDate.getFullYear()}`,
+        diffDays,
+        week: rawWeek,
+        days: remDays,
+        clampedWeek,
+        daysLeft,
+        trimester,
+        trimesterLabel,
+        progressPct
+      };
+    }
+
+    function formatLocalDateIso(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function updatePregnancyHeaderPill() {
+      const lbl = document.getElementById('header-pregnancy-label');
+      if (!lbl) return;
+      const info = getPregnancyStatus();
+      if (info && info.week >= 1 && info.week <= 42) {
+        lbl.textContent = `שבוע ${info.week}`;
+      } else {
+        lbl.textContent = 'הריון';
+      }
+    }
+
+    function syncPregnancyDateInputs(changedField) {
+      const lmpEl = document.getElementById('preg-lmp-input');
+      const eddEl = document.getElementById('preg-edd-input');
+      if (!lmpEl || !eddEl) return;
+      if (changedField === 'lmp' && lmpEl.value) {
+        const p = lmpEl.value.split('-').map(Number);
+        const d = new Date(p[0], p[1] - 1, p[2]);
+        d.setDate(d.getDate() + 280);
+        eddEl.value = formatLocalDateIso(d);
+      } else if (changedField === 'edd' && eddEl.value) {
+        const p = eddEl.value.split('-').map(Number);
+        const d = new Date(p[0], p[1] - 1, p[2]);
+        d.setDate(d.getDate() - 280);
+        lmpEl.value = formatLocalDateIso(d);
+      }
+    }
+
+    function openPregnancyPage(viewWeek, editDates) {
+      if (typeof viewWeek === 'number' || (typeof viewWeek === 'string' && viewWeek)) {
+        state.pregnancyViewWeek = Math.max(4, Math.min(42, Number(viewWeek)));
+      }
+      if (typeof editDates === 'boolean') {
+        state.pregnancyEditingDates = editDates;
+      } else if (state.activeTab !== 'pregnancy') {
+        state.pregnancyEditingDates = false;
+      }
+      switchTab('pregnancy');
+    }
+
+    function openPregnancyModal(viewWeek, editDates) {
+      openPregnancyPage(viewWeek, editDates);
+    }
+
+    function setPregnancyViewWeek(w) {
+      state.pregnancyViewWeek = Math.max(4, Math.min(42, Number(w)));
+      renderActiveTab();
+    }
+
+    function setPregnancyTriFilter(tri) {
+      state.pregnancyTriFilter = tri;
+      renderActiveTab();
+    }
+
+    function togglePregnancyDateEditor(show) {
+      state.pregnancyEditingDates = !!show;
+      renderActiveTab();
+    }
+
+    function savePregnancyDates(e) {
+      e.preventDefault();
+      let lmp = (document.getElementById('preg-lmp-input')?.value || '').trim();
+      let edd = (document.getElementById('preg-edd-input')?.value || '').trim();
+      if (!lmp && !edd) {
+        showToast('הזיני תאריך וסת אחרונה או תאריך לידה משוער', 'warning');
+        return;
+      }
+      if (lmp && !edd) {
+        const p = lmp.split('-').map(Number);
+        const d = new Date(p[0], p[1] - 1, p[2]);
+        d.setDate(d.getDate() + 280);
+        edd = formatLocalDateIso(d);
+      } else if (edd && !lmp) {
+        const p = edd.split('-').map(Number);
+        const d = new Date(p[0], p[1] - 1, p[2]);
+        d.setDate(d.getDate() - 280);
+        lmp = formatLocalDateIso(d);
+      }
+      updateMeta({ pregnancyLmp: lmp, pregnancyEdd: edd });
+      const fresh = getPregnancyStatus();
+      state.pregnancyViewWeek = fresh ? fresh.clampedWeek : 8;
+      state.pregnancyEditingDates = false;
+      updatePregnancyHeaderPill();
+      showToast('מעקב ההריון עודכן! בשעה טובה 💛', 'info');
+      renderActiveTab();
+    }
+
+    function clearPregnancyDates() {
+      updateMeta({ pregnancyLmp: '', pregnancyEdd: '' });
+      state.pregnancyEditingDates = true;
+      updatePregnancyHeaderPill();
+      renderActiveTab();
+    }
+
+    function getMergedPregnancyTasks() {
+      const overrides = state.householdMeta.pregnancyTestOverrides || {};
+      const customTasks = Array.isArray(state.householdMeta.pregnancyCustomTasks) ? state.householdMeta.pregnancyCustomTasks : [];
+      const builtIn = MACCABI_PREGNANCY_TESTS.map(t => {
+        const ov = overrides[t.id] || {};
+        return Object.assign({}, t, {
+          title: ov.title || t.title,
+          desc: ov.desc !== undefined ? ov.desc : t.desc,
+          appointmentDate: ov.appointmentDate || '',
+          personalNote: ov.personalNote || '',
+          isCustom: false,
+          hasOverride: !!(ov.title || ov.desc !== undefined || ov.appointmentDate || ov.personalNote)
+        });
+      });
+      const custom = customTasks.map(ct => {
+        const fw = Number(ct.fromWeek) || 0;
+        const tw = Number(ct.toWeek) || fw;
+        const tri = Number(ct.trimester) || (fw ? (fw <= 13 ? 1 : (fw <= 27 ? 2 : 3)) : 1);
+        return {
+          id: ct.id,
+          trimester: tri,
+          fromWeek: fw,
+          toWeek: tw,
+          windowLabel: fw ? (tw && tw !== fw ? `שבועות ${fw}–${tw}` : `שבוע ${fw}`) : 'משימה כללית',
+          title: ct.title || '',
+          desc: ct.desc || '',
+          appointmentDate: ct.appointmentDate || '',
+          personalNote: ct.personalNote || '',
+          url: '',
+          isCustom: true
+        };
+      });
+      return [...custom, ...builtIn];
+    }
+
+    function togglePregnancyTestDone(testId) {
+      const done = Object.assign({}, state.householdMeta.pregnancyDoneTests || {});
+      if (done[testId]) delete done[testId];
+      else done[testId] = true;
+      updateMeta({ pregnancyDoneTests: done });
+      renderActiveTab();
+    }
+
+    function openPregnancyTaskModal(editId = null, defaultWeek = null) {
+      const all = getMergedPregnancyTasks();
+      const item = editId ? all.find(x => x.id === editId) : null;
+      const isBuiltIn = item ? !item.isCustom : false;
+      const preWeek = item ? (item.fromWeek || '') : (defaultWeek || '');
+      const preTri = item ? item.trimester : (defaultWeek ? (defaultWeek <= 13 ? 1 : (defaultWeek <= 27 ? 2 : 3)) : 1);
+
+      openModal(`
+        <form onsubmit="savePregnancyTaskForm(event, '${esc(editId || '')}', ${isBuiltIn ? 'true' : 'false'})" class="p-6 space-y-4">
           <div class="flex items-center justify-between gap-2">
-            <button type="button" onclick="state.spotifyOpen=!state.spotifyOpen; renderActiveTab();" class="flex items-center gap-2.5 text-right min-w-0">
-              <span class="w-9 h-9 rounded-2xl bg-[#1DB954] text-white flex items-center justify-center shrink-0 shadow-sm"><svg viewBox="0 0 24 24" class="w-5 h-5 fill-current" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.622.622 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.623.623 0 0 1-.277-1.215c3.809-.87 7.076-.496 9.712 1.115.293.179.386.563.207.857zm1.224-2.723a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 0 1-.452-1.492c3.632-1.102 8.147-.568 11.233 1.329a.78.78 0 0 1 .256 1.072zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.935.935 0 1 1-.542-1.79c3.532-1.072 9.404-.865 13.115 1.338a.936.936 0 0 1-.955 1.608z"/></svg></span>
-              <div class="min-w-0">
-                <p class="text-sm font-extrabold text-stone-900">מוזיקה לבית (Spotify)</p>
-                <p class="text-[11px] text-stone-500 truncate">${active ? esc(active.title) : 'הוסיפו פלייליסטים לבישולים ולבית'}</p>
-              </div>
+            <h3 class="text-lg font-black text-stone-900 flex items-center gap-2">
+              <span>${item ? '✏️' : '✨'}</span>
+              <span>${item ? (isBuiltIn ? 'עריכת בדיקה / הוספת פרטי תור' : 'עריכת משימת הריון') : 'משימה או בדיקה חדשה להריון'}</span>
+            </h3>
+            <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-xl bg-stone-100 hover:bg-stone-200/80 flex items-center justify-center text-stone-500">
+              <i data-lucide="x" class="w-4 h-4"></i>
             </button>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="openSpotifyModal()" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition">+ פלייליסט</button>
-              <button type="button" onclick="state.spotifyOpen=!state.spotifyOpen; renderActiveTab();" class="w-8 h-8 rounded-xl bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-600">
-                <i data-lucide="${state.spotifyOpen ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4"></i>
-              </button>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-extrabold text-stone-700 mb-1">שם המשימה / הבדיקה *</label>
+              <input type="text" name="title" required value="${esc(item ? item.title : '')}" placeholder="למשל: תור לרופא נשים, קניית ויטמינים, הכנת תיק לידה..."
+                class="w-full px-3.5 py-2.5 rounded-2xl border border-rose-200 bg-white text-sm font-bold text-stone-900">
+            </div>
+
+            ${!isBuiltIn ? `
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-xs font-extrabold text-stone-700 mb-1">שבוע יעד (אופציונלי)</label>
+                  <input type="number" name="fromWeek" min="4" max="42" value="${esc(preWeek)}" placeholder="למשל: 14"
+                    class="w-full px-3 py-2 rounded-2xl border border-rose-200 bg-white text-sm font-bold text-stone-900">
+                </div>
+                <div>
+                  <label class="block text-xs font-extrabold text-stone-700 mb-1">שליש</label>
+                  <select name="trimester" class="w-full px-3 py-2 rounded-2xl border border-rose-200 bg-white text-sm font-bold text-stone-900">
+                    <option value="1" ${preTri === 1 ? 'selected' : ''}>שליש ראשון (1–13)</option>
+                    <option value="2" ${preTri === 2 ? 'selected' : ''}>שליש שני (14–27)</option>
+                    <option value="3" ${preTri === 3 ? 'selected' : ''}>שליש שלישי (28–42)</option>
+                  </select>
+                </div>
+              </div>
+            ` : `
+              <p class="text-[11px] font-bold text-rose-700 bg-rose-50 px-3 py-2 rounded-xl border border-rose-100">
+                בדיקת מכבי (${esc(item.windowLabel)}) — אפשר לערוך את הכותרת/תיאור או להוסיף תאריך תור והערה אישית.
+              </p>
+            `}
+
+            <div>
+              <label class="block text-xs font-extrabold text-stone-700 mb-1">תאריך תור / יעד (אופציונלי)</label>
+              <input type="date" name="appointmentDate" value="${esc(item ? (item.appointmentDate || '') : '')}"
+                class="w-full px-3 py-2 rounded-2xl border border-rose-200 bg-white text-sm font-bold text-stone-900">
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold text-stone-700 mb-1">הערה אישית (שם רופא, שעה, מרפאה, תוצאות...)</label>
+              <textarea name="personalNote" rows="2" placeholder="למשל: ד״ר כהן בשעה 09:30, להביא הפניה"
+                class="w-full px-3.5 py-2 rounded-2xl border border-rose-200 bg-white text-sm text-stone-900">${esc(item ? (item.personalNote || '') : '')}</textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold text-stone-700 mb-1">תיאור (אופציונלי)</label>
+              <textarea name="desc" rows="2" placeholder="פירוט קצר על המשימה..."
+                class="w-full px-3.5 py-2 rounded-2xl border border-stone-200 bg-white text-xs text-stone-800">${esc(item ? (item.desc || '') : '')}</textarea>
             </div>
           </div>
 
-          ${state.spotifyOpen ? `
-            <div class="mt-3 pt-3 border-t border-stone-100 space-y-3">
-              ${links.length > 0 ? `
-                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-                  ${links.map(l => `
-                    <div class="shrink-0 inline-flex items-center rounded-full border ${active && active.id === l.id ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-stone-50 text-stone-700 border-stone-200'}">
-                      <button type="button" onclick="state.activeSpotifyId='${esc(l.id)}'; renderActiveTab();" class="px-3 py-1 text-xs font-bold">${esc(l.title)}</button>
-                      <button type="button" onclick="confirmDeleteItem('spotifyLinks','${esc(l.id)}','הפלייליסט')" class="pl-2 pr-1 opacity-70 hover:opacity-100 text-[11px]">✕</button>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+            <div>
+              ${item && !isBuiltIn ? `
+                <button type="button" onclick="deletePregnancyTask('${esc(item.id)}')"
+                  class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold transition">
+                  🗑️ מחק משימה
+                </button>
+              ` : ''}
+              ${item && isBuiltIn && item.hasOverride ? `
+                <button type="button" onclick="resetPregnancyTestOverride('${esc(item.id)}')"
+                  class="px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600 text-xs font-bold transition">
+                  אפס לברירת מכבי
+                </button>
+              ` : ''}
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-stone-100 text-stone-700 text-xs font-bold">ביטול</button>
+              <button type="submit" class="px-5 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs sm:text-sm font-extrabold shadow-sm">
+                ${item ? 'שמור שינויים' : 'הוסף משימה'}
+              </button>
+            </div>
+          </div>
+        </form>
+      `, 'max-w-lg');
+    }
+
+    function savePregnancyTaskForm(e, editId, isBuiltIn) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const title = (fd.get('title') || '').trim();
+      if (!title) return;
+      const desc = (fd.get('desc') || '').trim();
+      const appointmentDate = (fd.get('appointmentDate') || '').trim();
+      const personalNote = (fd.get('personalNote') || '').trim();
+
+      if (isBuiltIn && editId) {
+        const overrides = Object.assign({}, state.householdMeta.pregnancyTestOverrides || {});
+        overrides[editId] = { title, desc, appointmentDate, personalNote };
+        updateMeta({ pregnancyTestOverrides: overrides });
+        closeModal();
+        showToast('הפרטים נשמרו בבדיקה! ✏️', 'info');
+        renderActiveTab();
+        return;
+      }
+
+      const rawWeek = (fd.get('fromWeek') || '').trim();
+      const fromWeek = rawWeek ? Math.max(4, Math.min(42, Number(rawWeek))) : 0;
+      const trimester = fromWeek ? (fromWeek <= 13 ? 1 : (fromWeek <= 27 ? 2 : 3)) : (Number(fd.get('trimester')) || 1);
+      const list = Array.isArray(state.householdMeta.pregnancyCustomTasks)
+        ? state.householdMeta.pregnancyCustomTasks.slice()
+        : [];
+
+      if (editId) {
+        const idx = list.findIndex(x => x.id === editId);
+        if (idx !== -1) {
+          list[idx] = Object.assign({}, list[idx], { title, desc, fromWeek, toWeek: fromWeek, trimester, appointmentDate, personalNote });
+        }
+      } else {
+        list.unshift({
+          id: genId('pt'),
+          title,
+          desc,
+          fromWeek,
+          toWeek: fromWeek,
+          trimester,
+          appointmentDate,
+          personalNote
+        });
+      }
+      updateMeta({ pregnancyCustomTasks: list });
+      closeModal();
+      showToast(editId ? 'המשימה עודכנה! ✏️' : 'משימת ההריון נוספה! ✨', 'info');
+      renderActiveTab();
+    }
+
+    function deletePregnancyTask(taskId) {
+      const list = (state.householdMeta.pregnancyCustomTasks || []).filter(x => x.id !== taskId);
+      const done = Object.assign({}, state.householdMeta.pregnancyDoneTests || {});
+      delete done[taskId];
+      updateMeta({ pregnancyCustomTasks: list, pregnancyDoneTests: done });
+      closeModal();
+      showToast('המשימה נמחקה');
+      renderActiveTab();
+    }
+
+    function resetPregnancyTestOverride(testId) {
+      const overrides = Object.assign({}, state.householdMeta.pregnancyTestOverrides || {});
+      delete overrides[testId];
+      updateMeta({ pregnancyTestOverrides: overrides });
+      closeModal();
+      showToast('הבדיקה אופסה לנתוני מכבי');
+      renderActiveTab();
+    }
+
+    function formatShortHebDate(isoStr) {
+      if (!isoStr) return '';
+      const p = isoStr.split('-').map(Number);
+      if (p.length !== 3) return isoStr;
+      return `${p[2]}.${p[1]}.${p[0]}`;
+    }
+
+    function renderPregnancyTab() {
+      const info = getPregnancyStatus();
+      const doneMap = state.householdMeta.pregnancyDoneTests || {};
+      const allTasks = getMergedPregnancyTasks();
+      const activeWeek = state.pregnancyViewWeek
+        ? Math.max(4, Math.min(42, Number(state.pregnancyViewWeek)))
+        : (info ? info.clampedWeek : 8);
+      const weekData = MACCABI_PREGNANCY_WEEKS[activeWeek] || MACCABI_PREGNANCY_WEEKS[8];
+      const activeTests = allTasks.filter(t => t.fromWeek > 0 && activeWeek >= t.fromWeek && activeWeek <= t.toWeek);
+      const nextUpcomingTest = !activeTests.length ? allTasks.find(t => t.fromWeek > activeWeek) : null;
+      const completedCount = allTasks.filter(t => doneMap[t.id]).length;
+      const completedPct = allTasks.length ? Math.round((completedCount / allTasks.length) * 100) : 0;
+      const isEditingDates = state.pregnancyEditingDates || !info;
+      const triFilter = state.pregnancyTriFilter || 'all';
+
+      const weekPillsHtml = Object.keys(MACCABI_PREGNANCY_WEEKS).map(w => {
+        const wn = Number(w);
+        const isSelected = wn === activeWeek;
+        const isCurrent = info && info.clampedWeek === wn;
+        return `
+          <button type="button" onclick="setPregnancyViewWeek(${wn})"
+            class="px-3 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap transition shrink-0 border ${
+              isSelected
+                ? 'bg-rose-500 text-white border-rose-500 shadow-sm'
+                : (isCurrent
+                    ? 'bg-rose-100 text-rose-900 border-rose-300'
+                    : 'bg-white/90 text-stone-600 border-rose-100 hover:bg-rose-50')
+            }">
+            שבוע ${wn}${isCurrent ? ' ⭐' : ''}
+          </button>`;
+      }).join('');
+
+      const renderTestCard = (t) => {
+        const isDone = !!doneMap[t.id];
+        const triBadge = t.isCustom
+          ? 'bg-violet-100/90 text-violet-900'
+          : (t.trimester === 1
+              ? 'bg-rose-100/90 text-rose-800'
+              : (t.trimester === 2 ? 'bg-amber-100/90 text-amber-900' : 'bg-teal-100/90 text-teal-900'));
+        return `
+          <div class="p-3.5 rounded-2xl border transition flex items-start gap-3 ${
+            isDone
+              ? 'bg-emerald-50/80 border-emerald-200/90'
+              : (t.isCustom ? 'bg-violet-50/35 border-violet-200/80 hover:border-violet-300' : 'bg-white/95 border-rose-100/90 hover:border-rose-200')
+          }">
+            <button type="button" onclick="togglePregnancyTestDone('${esc(t.id)}')" aria-label="סמן משימה כבוצעה"
+              class="mt-0.5 w-6 h-6 rounded-xl border-2 flex items-center justify-center shrink-0 transition ${
+                isDone ? 'bg-emerald-500 border-emerald-500 text-white shadow-xs' : 'border-rose-300 bg-white hover:border-rose-500'
+              }">
+              ${isDone ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+            </button>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <p class="text-sm font-extrabold ${isDone ? 'text-emerald-900 line-through' : 'text-stone-900'}">${esc(t.title)}</p>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isDone ? 'bg-emerald-100 text-emerald-800' : triBadge}">${t.isCustom ? '✨ ' : ''}${esc(t.windowLabel)}</span>
+                  <button type="button" onclick="openPregnancyTaskModal('${esc(t.id)}')" aria-label="עריכה" title="עריכה / הוספת פרטי תור"
+                    class="w-7 h-7 rounded-xl hover:bg-rose-100/80 text-stone-400 hover:text-rose-700 flex items-center justify-center transition">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+              ${t.appointmentDate || t.personalNote ? `
+                <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
+                  ${t.appointmentDate ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-sky-100/90 text-sky-900 text-[11px] font-extrabold">📅 ${esc(formatShortHebDate(t.appointmentDate))}</span>` : ''}
+                  ${t.personalNote ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-50 border border-amber-200/80 text-amber-950 text-[11px] font-bold">📝 ${esc(t.personalNote)}</span>` : ''}
+                </div>
+              ` : ''}
+              ${t.desc ? `<p class="text-xs text-stone-600 mt-1.5 leading-relaxed">${esc(t.desc)}</p>` : ''}
+              ${t.url ? `
+                <a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-[11px] font-extrabold text-teal-700 hover:underline mt-2">
+                  <span>מידע מלא באתר מכבי</span>
+                  <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+              ` : ''}
+            </div>
+          </div>`;
+      };
+
+      const filteredChecklist = allTasks.filter(t => {
+        if (triFilter === 'all') return true;
+        if (triFilter === 'custom') return t.isCustom;
+        return String(t.trimester) === String(triFilter);
+      });
+      const customCount = allTasks.filter(t => t.isCustom).length;
+
+      return `
+        <div class="space-y-5 pb-4">
+          <!-- Page Top Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <button type="button" onclick="switchTab('today')"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-white/90 hover:bg-rose-50 border border-rose-200/80 text-stone-700 text-xs font-extrabold transition shadow-xs">
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                <span>חזרה להיום</span>
+              </button>
+              <div>
+                <h2 class="text-lg sm:text-xl font-black text-stone-900 flex items-center gap-1.5">
+                  <span>🤰</span>
+                  <span>מעקב ההריון שלנו</span>
+                </h2>
+                <p class="text-xs text-stone-500 font-medium">שבוע אחר שבוע, בדיקות מכבי ומשימות אישיות</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="openPregnancyTaskModal(null, ${activeWeek})"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-extrabold shadow-sm transition">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>הוספת משימה</span>
+              </button>
+              ${info ? `
+                <button type="button" onclick="togglePregnancyDateEditor(${!isEditingDates})"
+                  class="px-3.5 py-2 rounded-2xl bg-white/90 hover:bg-rose-50 border border-rose-200/80 text-rose-800 text-xs font-extrabold transition shadow-xs">
+                  ${isEditingDates ? 'סגור עריכת תאריך' : '✏️ תאריך'}
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- Date Setup / Edit Panel -->
+          ${isEditingDates ? `
+            <form onsubmit="savePregnancyDates(event)" class="p-5 sm:p-6 rounded-3xl bg-gradient-to-l from-rose-100/85 via-pink-50/90 to-amber-50/85 border border-rose-200/90 shadow-sm space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-base font-black text-rose-950">${info ? 'עדכון תאריכי מעקב ההריון' : 'בואי נתחיל את המעקב השבועי ✨'}</h3>
+                  <p class="text-xs text-rose-900/80 font-medium mt-0.5">הזיני תאריך וסת אחרונה או תאריך לידה משוער — השאר יחושב אוטומטית.</p>
+                </div>
+                ${info ? `<button type="button" onclick="togglePregnancyDateEditor(false)" class="text-xs font-bold text-stone-500 hover:text-stone-800">ביטול</button>` : ''}
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="bg-white/85 p-3.5 rounded-2xl border border-rose-200/70">
+                  <label class="block text-xs font-extrabold text-stone-700 mb-1.5">תאריך וסת אחרונה (מומלץ)</label>
+                  <input type="date" id="preg-lmp-input" value="${esc(state.householdMeta.pregnancyLmp || (info ? info.lmpStr : ''))}" oninput="syncPregnancyDateInputs('lmp')"
+                    class="w-full px-3 py-2.5 rounded-xl border border-rose-200 bg-white text-sm font-bold text-stone-900">
+                </div>
+                <div class="bg-white/85 p-3.5 rounded-2xl border border-rose-200/70">
+                  <label class="block text-xs font-extrabold text-stone-700 mb-1.5">או תאריך לידה משוער (תל"מ)</label>
+                  <input type="date" id="preg-edd-input" value="${esc(state.householdMeta.pregnancyEdd || (info ? info.eddStr : ''))}" oninput="syncPregnancyDateInputs('edd')"
+                    class="w-full px-3 py-2.5 rounded-xl border border-rose-200 bg-white text-sm font-bold text-stone-900">
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <a href="${MACCABI_PREGNANCY_URLS.calculator}" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold text-rose-800 hover:underline inline-flex items-center gap-1">
+                  <span>מחשבון הריון באתר מכבי</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+                <div class="flex items-center gap-2">
+                  ${info ? `<button type="button" onclick="clearPregnancyDates()" class="px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-stone-600 text-xs font-bold hover:bg-stone-50">איפוס</button>` : ''}
+                  <button type="submit" class="px-5 py-2.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">שמור והצג את השבוע שלי 💛</button>
+                </div>
+              </div>
+            </form>
+          ` : ''}
+
+          <!-- Pastel Hero Status Card -->
+          ${info ? `
+            <section class="p-5 sm:p-6 rounded-3xl bg-gradient-to-l from-rose-100/90 via-pink-50/90 to-violet-100/80 border border-rose-200/80 shadow-sm space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-white/90 border border-rose-200 text-xs font-extrabold text-rose-700">${esc(info.trimesterLabel)}</span>
+                    <span class="px-3 py-1 rounded-full bg-amber-100/90 border border-amber-200 text-xs font-extrabold text-amber-900">גודל העובר: ${esc((MACCABI_PREGNANCY_WEEKS[info.clampedWeek] || weekData).size)}</span>
+                  </div>
+                  <h3 class="text-2xl sm:text-3xl font-black text-rose-950 tracking-tight">
+                    שבוע ${info.week >= 0 ? info.week : 0}${info.week >= 0 ? ` + ${info.days} ימים` : ''}
+                  </h3>
+                  <p class="text-xs sm:text-sm text-stone-700 font-semibold">
+                    תאריך לידה משוער: <strong class="text-stone-950">${esc(info.eddDisplay)}</strong>
+                  </p>
+                </div>
+                <div class="flex items-center gap-2.5 shrink-0">
+                  <div class="px-4 py-3 rounded-2xl bg-white/90 border border-rose-200/70 text-center min-w-[96px]">
+                    <p class="text-[11px] font-bold text-stone-500">עוד לתל"מ</p>
+                    <p class="text-xl font-black text-rose-700 tabular-nums">${info.daysLeft > 0 ? info.daysLeft : 0}</p>
+                    <p class="text-[10px] font-bold text-stone-500">ימים</p>
+                  </div>
+                  <div class="px-4 py-3 rounded-2xl bg-white/90 border border-violet-200/70 text-center min-w-[96px]">
+                    <p class="text-[11px] font-bold text-stone-500">משימות ובדיקות</p>
+                    <p class="text-xl font-black text-emerald-700 tabular-nums">${completedCount}/${allTasks.length}</p>
+                    <p class="text-[10px] font-bold text-stone-500">בוצעו</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Progress Bar with Trimester Markers -->
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-extrabold text-rose-900">
+                  <span>התקדמות המסע</span>
+                  <span>${info.progressPct}% · שבוע ${Math.max(0, Math.min(40, info.week))} מתוך 40</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-white/90 border border-rose-200/70 overflow-hidden p-0.5">
+                  <div class="h-full rounded-full bg-gradient-to-l from-rose-400 via-pink-400 to-violet-400 transition-all" style="width:${info.progressPct}%"></div>
+                </div>
+                <div class="grid grid-cols-3 text-[10px] font-bold text-stone-500 pt-0.5">
+                  <span>שליש ראשון (1–13)</span>
+                  <span class="text-center">שליש שני (14–27)</span>
+                  <span class="text-left">שליש שלישי (28–40)</span>
+                </div>
+              </div>
+            </section>
+          ` : ''}
+
+          <!-- Week Explorer Bar -->
+          <section class="p-3.5 sm:p-4 rounded-3xl bg-white/90 border border-rose-100 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="setPregnancyViewWeek(${Math.max(4, activeWeek - 1)})" ${activeWeek <= 4 ? 'disabled' : ''}
+                  class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200/70 text-xs font-extrabold text-rose-900 disabled:opacity-40 transition">
+                  → שבוע קודם
+                </button>
+                <button type="button" onclick="setPregnancyViewWeek(${Math.min(42, activeWeek + 1)})" ${activeWeek >= 42 ? 'disabled' : ''}
+                  class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200/70 text-xs font-extrabold text-rose-900 disabled:opacity-40 transition">
+                  שבוע הבא ←
+                </button>
+              </div>
+              <div class="flex items-center gap-2">
+                ${info && activeWeek !== info.clampedWeek ? `
+                  <button type="button" onclick="setPregnancyViewWeek(${info.clampedWeek})"
+                    class="px-3 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-extrabold shadow-xs transition">
+                    חזרה לשבוע שלי (${info.clampedWeek})
+                  </button>
+                ` : `<span class="text-xs font-extrabold text-rose-700 bg-rose-50 px-3 py-1.5 rounded-xl border border-rose-100">מציג את שבוע ${activeWeek}</span>`}
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+              ${weekPillsHtml}
+            </div>
+          </section>
+
+          <!-- Clalit Pregnancy Podcast on Spotify -->
+          <section class="p-4 sm:p-4.5 rounded-3xl bg-gradient-to-l from-emerald-50/95 via-teal-50/85 to-white/95 border border-emerald-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-2xl bg-[#1DB954]/15 border border-[#1DB954]/30 flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 24 24" class="w-6 h-6 fill-[#1DB954]" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.622.622 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.623.623 0 0 1-.277-1.215c3.809-.87 7.076-.496 9.712 1.115.293.179.386.563.207.857zm1.224-2.723a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 0 1-.452-1.492c3.632-1.102 8.147-.568 11.233 1.329a.78.78 0 0 1 .256 1.072zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.935.935 0 1 1-.542-1.79c3.532-1.072 9.404-.865 13.115 1.338a.936.936 0 0 1-.955 1.608z"/></svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-sm font-black text-emerald-950 truncate">🎙️ ארבעים שבועות — פודקאסט ההריון והלידה של כללית</p>
+                <p class="text-xs text-emerald-900/75 font-medium truncate">בהנחיית ד״ר אור-לי רק · האזנה ב-Spotify (לחצי "See all episodes" לכל הפרקים)</p>
+              </div>
+            </div>
+            <a href="${MACCABI_PREGNANCY_URLS.clalitPodcastSpotify}" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[#1DB954] hover:bg-[#1aa34a] text-white text-xs font-extrabold shadow-sm transition shrink-0 whitespace-nowrap">
+              <span>האזנה ב-Spotify</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </section>
+
+          <!-- Main 2-Column Reading + Active Tests Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+            <!-- Weekly Story Card -->
+            <section class="lg:col-span-6 p-5 rounded-3xl bg-white/95 border border-violet-100 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-base sm:text-lg font-black text-stone-900 flex items-center gap-2">
+                  <span>✨</span>
+                  <span>מה קורה בשבוע ${activeWeek}?</span>
+                </h3>
+                <span class="px-3 py-1 rounded-full bg-amber-100/90 border border-amber-200 text-xs font-extrabold text-amber-900">${esc(weekData.size)}</span>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-sky-50/80 border border-sky-200/70 space-y-1">
+                <p class="text-xs font-black text-sky-900 flex items-center gap-1.5"><span>👶</span><span>התפתחות העובר</span></p>
+                <p class="text-sm text-stone-700 leading-relaxed">${esc(weekData.baby)}</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-rose-50/75 border border-rose-200/70 space-y-1">
+                <p class="text-xs font-black text-rose-900 flex items-center gap-1.5"><span>💛</span><span>אצלך השבוע</span></p>
+                <p class="text-sm text-stone-700 leading-relaxed">${esc(weekData.mom)}</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <a href="${MACCABI_PREGNANCY_URLS.weeksHub}" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-gradient-to-l from-teal-100 to-emerald-100 hover:from-teal-200/80 hover:to-emerald-200/80 border border-teal-200 text-teal-950 text-xs font-extrabold transition">
+                  <span>מדריך שבועות ההריון באתר מכבי</span>
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+                <a href="${MACCABI_PREGNANCY_URLS.testsHub}" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-violet-100/80 hover:bg-violet-200/70 border border-violet-200 text-violet-950 text-xs font-extrabold transition">
+                  <span>לוח הבדיקות במכבי</span>
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </section>
+
+            <!-- Active Week Tests & Tasks Card -->
+            <section class="lg:col-span-6 p-5 rounded-3xl bg-white/95 border border-emerald-100 space-y-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base sm:text-lg font-black text-stone-900 flex items-center gap-2">
+                  <span>🩺</span>
+                  <span>בדיקות ומשימות לשבוע ${activeWeek}</span>
+                </h3>
+                <button type="button" onclick="openPregnancyTaskModal(null, ${activeWeek})"
+                  class="px-2.5 py-1 rounded-xl bg-rose-100/90 hover:bg-rose-200/80 text-rose-900 text-[11px] font-extrabold transition shrink-0">
+                  + לשבוע ${activeWeek}
+                </button>
+              </div>
+
+              ${activeTests.length ? `
+                <div class="space-y-2.5">${activeTests.map(renderTestCard).join('')}</div>
+              ` : `
+                <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/70 space-y-2">
+                  <p class="text-sm font-extrabold text-emerald-950">אין בדיקה ייעודית חדשה שמתחילה בדיוק בשבוע ${activeWeek} 🌿</p>
+                  <p class="text-xs text-stone-600 leading-relaxed">אפשר להוסיף כאן תור או משימה אישית לשבוע הזה בלחיצה על "+ לשבוע ${activeWeek}".</p>
+                  ${nextUpcomingTest ? `
+                    <div class="mt-2 p-3 rounded-xl bg-white/90 border border-emerald-200/80">
+                      <p class="text-[11px] font-bold text-stone-500">הבדיקה הבאה בתכנון:</p>
+                      <p class="text-xs font-extrabold text-stone-900 mt-0.5">${esc(nextUpcomingTest.title)} <span class="text-rose-700">(${esc(nextUpcomingTest.windowLabel)})</span></p>
                     </div>
-                  `).join('')}
+                  ` : ''}
                 </div>
-              ` : ''}
-              ${embedSrc ? `
-                <iframe style="border-radius:16px" src="${esc(embedSrc)}" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-              ` : `<p class="text-xs text-stone-400 text-center py-3">הדביקו קישור לפלייליסט או שיר מ-Spotify כדי לראות את השירים ולנגן כאן.</p>`}
-              ${active && active.url ? `
-                <div class="flex justify-end">
-                  <a href="${esc(active.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:underline">פתח באפליקציית Spotify <i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>
+              `}
+            </section>
+          </div>
+
+          <!-- Full Organized Trimester Checklist -->
+          <section class="p-5 rounded-3xl bg-white/95 border border-rose-100 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="text-base sm:text-lg font-black text-stone-900 flex items-center gap-2">
+                  <span>📋</span>
+                  <span>צ׳קליסט כל הבדיקות והמשימות</span>
+                </h3>
+                <p class="text-xs text-stone-500 font-medium mt-0.5">אפשר לסמן V, להוסיף משימות אישיות או ללחוץ על ✏️ כדי להוסיף תאריך תור והערה לכל בדיקה</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="openPregnancyTaskModal(null, ${activeWeek})"
+                  class="px-3 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200/80 text-rose-900 text-xs font-extrabold transition">
+                  + משימה חדשה
+                </button>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">${completedCount}/${allTasks.length}</span>
+              </div>
+            </div>
+
+            <!-- Trimester Filter Pills -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${[
+                { id: 'all', label: `הכל (${allTasks.length})`, cls: 'bg-violet-500 text-white border-violet-500' },
+                { id: 'custom', label: `משימות אישיות (${customCount})`, cls: 'bg-fuchsia-500 text-white border-fuchsia-500' },
+                { id: '1', label: 'שליש ראשון (1–13)', cls: 'bg-rose-500 text-white border-rose-500' },
+                { id: '2', label: 'שליש שני (14–27)', cls: 'bg-amber-500 text-white border-amber-500' },
+                { id: '3', label: 'שליש שלישי (28–42)', cls: 'bg-teal-500 text-white border-teal-500' }
+              ].map(f => `
+                <button type="button" onclick="setPregnancyTriFilter('${f.id}')"
+                  class="px-3.5 py-1.5 rounded-full text-xs font-extrabold border transition ${
+                    String(triFilter) === f.id ? f.cls : 'bg-stone-50 hover:bg-rose-50 text-stone-700 border-stone-200'
+                  }">
+                  ${f.label}
+                </button>
+              `).join('')}
+            </div>
+
+            ${filteredChecklist.length ? `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${filteredChecklist.map(renderTestCard).join('')}
+              </div>
+            ` : `
+              <div class="p-5 rounded-2xl bg-violet-50/50 border border-violet-100 text-center space-y-2">
+                <p class="text-xs font-bold text-stone-600">עדיין לא נוספו משימות אישיות.</p>
+                <button type="button" onclick="openPregnancyTaskModal(null, ${activeWeek})"
+                  class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-extrabold">
+                  + הוספת משימה אישית ראשונה
+                </button>
+              </div>
+            `}
+          </section>
+
+          <p class="text-[11px] text-stone-500 text-center leading-relaxed">
+            המידע ומועדי הבדיקות מבוססים על מדריך מכבי שירותי בריאות ואינם מחליפים ייעוץ וליווי של רופא/ת נשים.
+          </p>
+        </div>
+      `;
+    }
+
+    function openSpotifyPlayerModal() {
+      const links = getData('spotifyLinks');
+      const active = links.find(l => l.id === state.activeSpotifyId) || links[0] || null;
+      const embedSrc = active ? toSpotifyEmbedUrl(active.url) : '';
+      openModal(`
+        <div class="p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-lg font-black text-stone-900 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-[#1DB954] text-white flex items-center justify-center shrink-0"><svg viewBox="0 0 24 24" class="w-4 h-4 fill-current shrink-0" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.622.622 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.623.623 0 0 1-.277-1.215c3.809-.87 7.076-.496 9.712 1.115.293.179.386.563.207.857zm1.224-2.723a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 0 1-.452-1.492c3.632-1.102 8.147-.568 11.233 1.329a.78.78 0 0 1 .256 1.072zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.935.935 0 1 1-.542-1.79c3.532-1.072 9.404-.865 13.115 1.338a.936.936 0 0 1-.955 1.608z"/></svg></span>
+              <span>הפלייליסטים שלנו (Spotify)</span>
+            </h3>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="openSpotifyModal()" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-extrabold transition">+ פלייליסט</button>
+              <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-xl bg-stone-100 hover:bg-stone-200 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+
+          ${links.length > 0 ? `
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+              ${links.map(l => `
+                <div class="shrink-0 inline-flex items-center rounded-full border ${active && active.id === l.id ? 'bg-[#1DB954] text-white border-[#1DB954]' : 'bg-stone-50 text-stone-700 border-stone-200'}">
+                  <button type="button" onclick="state.activeSpotifyId='${esc(l.id)}'; openSpotifyPlayerModal();" class="px-3 py-1.5 text-xs font-bold">${esc(l.title)}</button>
+                  <button type="button" onclick="confirmDeleteItem('spotifyLinks','${esc(l.id)}','הפלייליסט')" class="pl-2 pr-1 opacity-75 hover:opacity-100 text-[11px]">✕</button>
                 </div>
-              ` : ''}
+              `).join('')}
+            </div>
+          ` : ''}
+
+          ${embedSrc ? `
+            <iframe style="border-radius:16px" src="${esc(embedSrc)}" width="100%" height="352" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+          ` : `<div class="py-8 text-center text-xs text-stone-400">אין עדיין פלייליסטים — לחצו על "+ פלייליסט" כדי להוסיף קישור מ-Spotify.</div>`}
+
+          ${active && active.url ? `
+            <div class="flex justify-end">
+              <a href="${esc(active.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-700 hover:underline">פתח באפליקציית Spotify <i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>
             </div>
           ` : ''}
         </div>
-      `;
+      `);
     }
 
     function openSpotifyModal() {
@@ -2290,9 +3431,7 @@
       }
       const created = upsertItem('spotifyLinks', { title: (fd.get('title') || '').trim(), url });
       state.activeSpotifyId = created.id;
-      state.spotifyOpen = true;
-      closeModal();
-      renderActiveTab();
+      openSpotifyPlayerModal();
       showToast('הפלייליסט נוסף בהצלחה! 🎵');
     }
 
@@ -2392,6 +3531,9 @@
             `).join('')}
           </div>
         </form>
+
+        <!-- Joint Bank Account Details Quick Card -->
+        ${renderBankDetailsStrip()}
 
         <!-- KPI Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -2626,6 +3768,129 @@
 
     window.__csvPreviewRows = [];
 
+
+
+    function getBankDetails() {
+      return Object.assign({ bankName: '', branch: '', accountNumber: '', ownerNames: '', note: '' }, state.householdMeta.bankDetails || {});
+    }
+
+    function formatBankTransferText(bd) {
+      const lines = ['פרטי חשבון להעברה בנקאית:'];
+      if (bd.bankName) lines.push(`בנק: ${bd.bankName}`);
+      if (bd.branch) lines.push(`סניף: ${bd.branch}`);
+      if (bd.accountNumber) lines.push(`מספר חשבון: ${bd.accountNumber}`);
+      if (bd.ownerNames) lines.push(`על שם: ${bd.ownerNames}`);
+      if (bd.note) lines.push(`הערה: ${bd.note}`);
+      return lines.join('\n');
+    }
+
+    function copyBankDetails() {
+      const bd = getBankDetails();
+      if (!bd.accountNumber && !bd.bankName) { openBankDetailsModal(); return; }
+      copyText(formatBankTransferText(bd));
+      showToast('פרטי הבנק הועתקו להעברה! 🏦', 'info');
+    }
+
+    function shareBankDetailsWhatsApp() {
+      const bd = getBankDetails();
+      if (!bd.accountNumber && !bd.bankName) { openBankDetailsModal(); return; }
+      const txt = formatBankTransferText(bd);
+      copyText(txt);
+      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function renderBankDetailsStrip() {
+      const bd = getBankDetails();
+      const hasData = !!(bd.bankName || bd.accountNumber || bd.branch);
+      return `
+        <div class="bg-white rounded-3xl p-3.5 sm:p-4 border border-stone-200/80 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
+              <i data-lucide="landmark" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold text-stone-900">פרטי חשבון הבנק המשותף</p>
+              ${hasData ? `
+                <p class="text-xs text-stone-600 mt-0.5 tabular-nums truncate">
+                  ${esc(bd.bankName || '')}${bd.branch ? ` · סניף ${esc(bd.branch)}` : ''}${bd.accountNumber ? ` · חשבון ${esc(bd.accountNumber)}` : ''}${bd.ownerNames ? ` · ${esc(bd.ownerNames)}` : ''}
+                </p>
+              ` : `
+                <p class="text-xs text-stone-400 mt-0.5">הזינו פעם אחת בנק, סניף ומספר חשבון להעתקה ושליחה מהירה להעברות</p>
+              `}
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+            ${hasData ? `
+              <button type="button" onclick="copyBankDetails()" class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold inline-flex items-center gap-1 transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> העתק
+              </button>
+              <button type="button" onclick="shareBankDetailsWhatsApp()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1 transition">
+                <i data-lucide="send" class="w-3.5 h-3.5"></i> וואטסאפ
+              </button>
+            ` : ''}
+            <button type="button" onclick="openBankDetailsModal()" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-extrabold inline-flex items-center gap-1 transition">
+              <i data-lucide="${hasData ? 'pencil' : 'plus'}" class="w-3.5 h-3.5"></i> ${hasData ? 'ערוך' : 'הכנס פרטי בנק'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function openBankDetailsModal() {
+      const bd = getBankDetails();
+      const defaultOwners = bd.ownerNames || `${state.householdMeta.partner1Name || 'אני'} ו${state.householdMeta.partner2Name || 'אשתי'}`;
+      openModal(`
+        <form onsubmit="saveBankDetailsForm(event)" class="p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-stone-900 flex items-center gap-2"><i data-lucide="landmark" class="w-5 h-5 text-indigo-600"></i> פרטי חשבון הבנק המשותף</h3>
+            <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-xl bg-stone-100 hover:bg-stone-200 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <p class="text-xs text-stone-500">שמרו כאן רק פרטי העברה (בנק, סניף ומספר חשבון — ללא סיסמאות) כדי שתוכלו להעתיק או לשלוח בוואטסאפ בלחיצה אחת.</p>
+          <div>
+            <label class="block text-xs font-bold text-stone-600 mb-1">שם הבנק</label>
+            <select name="bankName" class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-sm bg-white">
+              <option value="">-- בחרו בנק --</option>
+              ${ISRAELI_BANKS.map(b => `<option value="${esc(b)}" ${bd.bankName === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-stone-600 mb-1">מספר סניף</label>
+              <input type="text" inputmode="numeric" name="branch" value="${esc(bd.branch)}" placeholder="למשל: 612" class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-sm font-bold tabular-nums" dir="ltr" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-600 mb-1">מספר חשבון</label>
+              <input type="text" inputmode="numeric" required name="accountNumber" value="${esc(bd.accountNumber)}" placeholder="למשל: 123456" class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-sm font-bold tabular-nums" dir="ltr" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-600 mb-1">על שם (בעלי החשבון)</label>
+            <input type="text" name="ownerNames" value="${esc(defaultOwners)}" class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-600 mb-1">הערה / IBAN (אופציונלי)</label>
+            <input type="text" name="note" value="${esc(bd.note)}" placeholder="אופציונלי..." class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-sm" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-2xl bg-[#0F766E] hover:bg-[#115E59] text-white font-bold text-sm transition">שמור פרטי בנק</button>
+        </form>
+      `);
+    }
+
+    function saveBankDetailsForm(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      updateMeta({
+        bankDetails: {
+          bankName: (fd.get('bankName') || '').trim(),
+          branch: (fd.get('branch') || '').trim(),
+          accountNumber: (fd.get('accountNumber') || '').trim(),
+          ownerNames: (fd.get('ownerNames') || '').trim(),
+          note: (fd.get('note') || '').trim()
+        }
+      });
+      closeModal();
+      showToast('פרטי הבנק נשמרו! 🏦', 'info');
+    }
 
     function prefillQuickExpense(prefix) {
       const el = document.getElementById('quick-expense-input');
@@ -4054,13 +5319,18 @@
             <span>תיקונים</span>
             ${openRepairs > 0 ? `<span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px]">${openRepairs}</span>` : ''}
           </button>
-          <button type="button" onclick="setHomeSubTab('design')" class="flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${state.homeSubTab === 'design' ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-600'}">
-            <span>עיצוב ופינטרסט</span>
+          <button type="button" onclick="setHomeSubTab('design')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1 ${state.homeSubTab === 'design' ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-600'}">
+            <span>עיצוב</span>
             ${pinsCount > 0 ? `<span class="px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px]">${pinsCount}</span>` : ''}
+          </button>
+          <button type="button" onclick="setHomeSubTab('wardrobe')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1 ${state.homeSubTab === 'wardrobe' ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-600'}">
+            <span>הארון שלי 👗</span>
           </button>
         </div>
 
-        ${state.homeSubTab === 'chores' ? renderChoresSection() : (state.homeSubTab === 'repairs' ? renderRepairsSection() : renderDesignBoardSection())}
+        ${state.homeSubTab === 'chores' ? renderChoresSection()
+          : (state.homeSubTab === 'repairs' ? renderRepairsSection()
+          : (state.homeSubTab === 'design' ? renderDesignBoardSection() : renderWardrobeSection()))}
       `;
     }
 
@@ -4724,26 +5994,659 @@
       showToast(editId ? 'רעיון העיצוב עודכן' : 'נוסף ללוח העיצוב!');
     }
 
+
+    function getWardrobeCat(id) { return WARDROBE_CATEGORIES.find(c => c.id === id) || WARDROBE_CATEGORIES[0]; }
+    function getWardrobeColor(id) { return WARDROBE_COLORS.find(c => c.id === id) || null; }
+    function getWardrobeSeason(id) { return WARDROBE_SEASONS.find(s => s.id === id) || WARDROBE_SEASONS[0]; }
+    function setWardrobeView(v) { state.wardrobeView = v; renderActiveTab(); }
+    function setWardrobeCatFilter(c) { state.wardrobeCatFilter = c; renderActiveTab(); }
+    function setWardrobeColorFilter(c) { state.wardrobeColorFilter = c; renderActiveTab(); }
+    function setWardrobeSeasonFilter(s) { state.wardrobeSeasonFilter = s; renderActiveTab(); }
+    function toggleWardrobeGroupByColor() { state.wardrobeGroupByColor = !state.wardrobeGroupByColor; renderActiveTab(); }
+
+    function renderWardrobeItemCard(item) {
+      const cat = getWardrobeCat(item.category);
+      const sea = getWardrobeSeason(item.season);
+      const col = getWardrobeColor(item.colorId);
+      const imgSrc = item.imageData || item.imageUrl || '';
+      return `
+        <div class="group bg-white rounded-3xl border border-stone-200/80 shadow-soft hover:shadow-card transition overflow-hidden flex flex-col">
+          <div onclick="openWardrobeDetailModal('${esc(item.id)}')" class="cursor-pointer relative aspect-[3/4] w-full bg-stone-100 overflow-hidden">
+            ${imgSrc ? `
+              <img src="${esc(imgSrc)}" alt="${esc(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            ` : `
+              <div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-stone-100 to-stone-200/70 text-stone-400 gap-1">
+                <span class="text-4xl">${cat.emoji}</span>
+                <span class="text-[11px] font-bold">ללא תמונה</span>
+              </div>
+            `}
+            <button type="button" onclick="event.stopPropagation(); toggleWardrobeFavorite('${esc(item.id)}')" title="מועדף"
+              class="absolute top-2.5 left-2.5 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm shadow-sm flex items-center justify-center transition hover:scale-110">
+              <span class="text-sm">${item.favorite ? '❤️' : '🤍'}</span>
+            </button>
+            <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-full bg-black/55 backdrop-blur-sm text-white text-[10px] font-bold">${esc(sea.label)}</span>
+          </div>
+          <div onclick="openWardrobeDetailModal('${esc(item.id)}')" class="cursor-pointer p-3 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-[10px] font-bold text-stone-400">${cat.emoji} ${esc(cat.label)}</p>
+              <h4 class="text-xs sm:text-sm font-extrabold text-stone-900 mt-0.5 truncate">${esc(item.title)}</h4>
+            </div>
+            ${col ? `
+              <div class="flex items-center gap-1.5 mt-1.5">
+                <span class="w-3 h-3 rounded-full shrink-0 border" style="background:${col.css}; border-color:${col.border}"></span>
+                <span class="text-[10px] font-bold text-stone-500 truncate">${esc(col.label)}</span>
+              </div>
+            ` : (item.colorNote ? `<p class="text-[10px] text-stone-500 mt-1 truncate">צבע: ${esc(item.colorNote)}</p>` : '')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWardrobeSection() {
+      const all = getData('wardrobe');
+      const looks = getData('savedLooks');
+      const list = all.filter(item => {
+        if (state.wardrobeCatFilter === 'favorites' && !item.favorite) return false;
+        else if (state.wardrobeCatFilter !== 'all' && state.wardrobeCatFilter !== 'favorites' && item.category !== state.wardrobeCatFilter) return false;
+        if (state.wardrobeColorFilter !== 'all' && item.colorId !== state.wardrobeColorFilter) return false;
+        if (state.wardrobeSeasonFilter !== 'all' && item.season !== state.wardrobeSeasonFilter) return false;
+        return true;
+      });
+
+      return `
+        <div class="space-y-4">
+          <!-- Boutique Header Banner -->
+          <div class="bg-gradient-to-l from-stone-900 via-stone-800 to-rose-950 text-white rounded-3xl p-4 sm:p-5 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-bold tracking-widest uppercase text-rose-200">DIGITAL BOUTIQUE</span>
+              <h3 class="text-lg sm:text-xl font-black mt-0.5">הארון שלי — בוטיק ולוקים 👗</h3>
+              <p class="text-xs text-stone-300 mt-1">חלוקה לפי קטגוריות (כולל שמלות שבת ומטפחות), לפי צבעים, ויצירת לוקים מוכנים לבוקר ולשבת.</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 flex-wrap">
+              <button type="button" onclick="openCreateLookModal()" class="px-3.5 py-2 rounded-2xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-extrabold transition flex items-center gap-1.5 shadow-sm">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> צור לוק
+              </button>
+              <button type="button" onclick="openBatchWardrobeModal()" class="px-3.5 py-2 rounded-2xl bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold transition flex items-center gap-1.5">
+                <i data-lucide="images" class="w-3.5 h-3.5"></i> העלאה מרובה
+              </button>
+              <button type="button" onclick="openWardrobeItemModal()" class="px-4 py-2 rounded-2xl bg-white text-stone-900 hover:bg-stone-100 text-xs font-black transition flex items-center gap-1.5 shadow-sm">
+                <i data-lucide="camera" class="w-4 h-4"></i> הוסף בגד
+              </button>
+            </div>
+          </div>
+
+          <!-- Items vs Saved Looks Switcher -->
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="inline-flex bg-stone-200/70 p-1 rounded-2xl">
+              <button type="button" onclick="setWardrobeView('items')" class="px-4 py-1.5 rounded-xl text-xs font-bold transition ${state.wardrobeView === 'items' ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-600'}">כל הפריטים (${all.length})</button>
+              <button type="button" onclick="setWardrobeView('looks')" class="px-4 py-1.5 rounded-xl text-xs font-bold transition ${state.wardrobeView === 'looks' ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-600'}">הלוקים שלי ✨ (${looks.length})</button>
+            </div>
+            ${state.wardrobeView === 'items' ? `
+              <button type="button" onclick="toggleWardrobeGroupByColor()" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition ${state.wardrobeGroupByColor ? 'bg-stone-900 text-white border-stone-900' : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'}">
+                🎨 ${state.wardrobeGroupByColor ? 'תצוגה מחולקת לצבעים ✓' : 'חלק לפי צבעים'}
+              </button>
+            ` : `
+              ${all.length >= 2 ? `<button type="button" onclick="openRandomOutfitModal()" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition">🎲 הגרל לי לוק</button>` : ''}
+            `}
+          </div>
+
+          ${state.wardrobeView === 'looks' ? renderSavedLooksSection(looks, all) : `
+            <!-- Category, Color & Season Filters -->
+            <div class="space-y-2">
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                <button type="button" onclick="setWardrobeCatFilter('all')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition ${state.wardrobeCatFilter === 'all' ? 'bg-stone-900 text-white border-stone-900' : 'bg-white text-stone-600 border-stone-200'}">הכל</button>
+                <button type="button" onclick="setWardrobeCatFilter('favorites')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition ${state.wardrobeCatFilter === 'favorites' ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-rose-600 border-stone-200'}">❤️ מועדפים</button>
+                ${WARDROBE_CATEGORIES.map(c => {
+                  const cnt = all.filter(i => i.category === c.id).length;
+                  return `<button type="button" onclick="setWardrobeCatFilter('${c.id}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition ${state.wardrobeCatFilter === c.id ? 'bg-[#0F766E] text-white border-[#0F766E]' : 'bg-white text-stone-600 border-stone-200'}">${c.emoji} ${esc(c.label)}${cnt > 0 ? ` (${cnt})` : ''}</button>`;
+                }).join('')}
+              </div>
+
+              <!-- Visual Color Swatch Filter Strip -->
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                <span class="text-[11px] font-bold text-stone-400 shrink-0">צבע:</span>
+                <button type="button" onclick="setWardrobeColorFilter('all')" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${state.wardrobeColorFilter === 'all' ? 'bg-stone-900 text-white border-stone-900' : 'bg-white text-stone-600 border-stone-200'}">הכל</button>
+                ${WARDROBE_COLORS.map(col => `
+                  <button type="button" onclick="setWardrobeColorFilter('${col.id}')" title="${esc(col.label)}"
+                    class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${state.wardrobeColorFilter === col.id ? 'bg-stone-900 text-white border-stone-900' : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'}">
+                    <span class="w-3 h-3 rounded-full border shrink-0" style="background:${col.css}; border-color:${col.border}"></span>
+                    <span>${esc(col.label.split(' ')[0])}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            ${list.length === 0 ? `
+              <div class="bg-white rounded-3xl p-10 text-center border border-stone-200/80 space-y-3">
+                <div class="w-16 h-16 rounded-3xl bg-rose-50 text-rose-500 flex items-center justify-center mx-auto text-3xl">👗</div>
+                <div>
+                  <p class="text-base font-extrabold text-stone-900">אין פריטים להצגה בסינון הזה</p>
+                  <p class="text-xs text-stone-500 mt-1">צלמי שמלות שבת, מטפחות, חצאיות וחולצות — ובחרי צבע לכל פריט כדי לראות את הארון מסודר כמו בחנות.</p>
+                </div>
+                <button type="button" onclick="openWardrobeItemModal()" class="px-5 py-2.5 rounded-2xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-extrabold transition">+ הוסף בגד לארון</button>
+              </div>
+            ` : (state.wardrobeGroupByColor ? renderWardrobeGroupedByColor(list) : `
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+                ${list.map(renderWardrobeItemCard).join('')}
+              </div>
+            `)}
+          `}
+        </div>
+      `;
+    }
+
+    function renderWardrobeGroupedByColor(list) {
+      const groups = {};
+      list.forEach(item => {
+        const k = item.colorId || 'uncolored';
+        if (!groups[k]) groups[k] = [];
+        groups[k].push(item);
+      });
+      return `
+        <div class="space-y-5">
+          ${Object.entries(groups).map(([cKey, items]) => {
+            const col = getWardrobeColor(cKey);
+            return `
+              <div class="space-y-2.5">
+                <div class="flex items-center gap-2 px-1">
+                  ${col ? `<span class="w-4 h-4 rounded-full border shrink-0" style="background:${col.css}; border-color:${col.border}"></span>` : '<span class="text-sm">🎨</span>'}
+                  <h4 class="text-sm font-black text-stone-900">${col ? esc(col.label) : 'ללא צבע מוגדר'}</h4>
+                  <span class="text-xs font-bold text-stone-400">(${items.length})</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+                  ${items.map(renderWardrobeItemCard).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderSavedLooksSection(looks, allItems) {
+      if (looks.length === 0) {
+        return `
+          <div class="bg-white rounded-3xl p-10 text-center border border-stone-200/80 space-y-3">
+            <div class="w-16 h-16 rounded-3xl bg-amber-50 text-amber-600 flex items-center justify-center mx-auto text-3xl">✨</div>
+            <div>
+              <p class="text-base font-extrabold text-stone-900">עדיין לא יצרת לוקים שמורים</p>
+              <p class="text-xs text-stone-500 mt-1">בחרי פריטים מהארון שלך (למשל שמלת שבת + מטפחת + נעליים) ושמרי אותם כלוק מוכן לבוקר או לשבת.</p>
+            </div>
+            <button type="button" onclick="openCreateLookModal()" class="px-5 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold transition">+ צור את הלוק הראשון ✨</button>
+          </div>
+        `;
+      }
+      return `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          ${looks.map(lk => {
+            const items = (lk.itemIds || []).map(id => allItems.find(x => x.id === id)).filter(Boolean);
+            return `
+              <div class="bg-white rounded-3xl p-4 border border-stone-200/80 shadow-soft space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 text-[10px] font-extrabold">${esc(lk.occasion || 'יומיום')}</span>
+                    <h4 class="text-base font-black text-stone-900 mt-1">${esc(lk.title)}</h4>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" onclick="togglePinLookToToday('${esc(lk.id)}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border transition ${state.householdMeta.pinnedLookId === lk.id ? 'bg-rose-600 text-white border-rose-600' : 'bg-stone-50 hover:bg-rose-50 text-stone-700 border-stone-200'}">
+                      ${state.householdMeta.pinnedLookId === lk.id ? '📌 מוצמד להיום' : '📌 הצמד להיום'}
+                    </button>
+                    <button type="button" onclick="confirmDeleteItem('savedLooks','${esc(lk.id)}','הלוק')" class="w-8 h-8 rounded-xl hover:bg-rose-50 text-stone-400 hover:text-rose-600 flex items-center justify-center"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                  ${items.map(it => {
+                    const cat = getWardrobeCat(it.category);
+                    const imgSrc = it.imageData || it.imageUrl || '';
+                    return `
+                      <div onclick="openWardrobeDetailModal('${esc(it.id)}')" class="cursor-pointer rounded-2xl overflow-hidden border border-stone-200/80 bg-stone-50">
+                        <div class="aspect-[3/4] bg-stone-100">
+                          ${imgSrc ? `<img src="${esc(imgSrc)}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-3xl">${cat.emoji}</div>`}
+                        </div>
+                        <p class="p-1.5 text-[10px] font-bold text-stone-800 truncate text-center">${esc(it.title)}</p>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+                ${lk.note ? `<p class="text-xs text-stone-500">${esc(lk.note)}</p>` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    window.__pendingWardrobeImage = '';
+    window.__selectedLookItemIds = new Set();
+
+    function toggleLookBuilderItem(itemId) {
+      if (window.__selectedLookItemIds.has(itemId)) window.__selectedLookItemIds.delete(itemId);
+      else window.__selectedLookItemIds.add(itemId);
+      const card = document.getElementById(`look-pick-${itemId}`);
+      if (card) {
+        const sel = window.__selectedLookItemIds.has(itemId);
+        card.className = `cursor-pointer rounded-2xl border-2 overflow-hidden transition text-right ${sel ? 'border-[#0F766E] ring-2 ring-[#0F766E]/30 bg-teal-50/40' : 'border-stone-200 bg-white'}`;
+      }
+      const cnt = document.getElementById('look-selected-count');
+      if (cnt) cnt.textContent = window.__selectedLookItemIds.size;
+    }
+
+    function openCreateLookModal() {
+      const all = getData('wardrobe');
+      if (all.length === 0) {
+        showToast('הוסיפו קודם כמה בגדים לארון כדי ליצור מהם לוק 👗', 'amber');
+        openWardrobeItemModal();
+        return;
+      }
+      window.__selectedLookItemIds = new Set();
+      openModal(`
+        <form onsubmit="saveCustomLookForm(event)" class="p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-black text-stone-900">✨ יצירת לוק חדש מהארון</h3>
+            <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-xl bg-stone-100 hover:bg-stone-200 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-stone-600 mb-1">שם הלוק</label>
+              <input type="text" required name="title" placeholder="למשל: שבת אצל ההורים, בוקר קליל..." class="w-full px-3 py-2 rounded-2xl border border-stone-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-600 mb-1">לאיזה אירוע?</label>
+              <select name="occasion" class="w-full px-3 py-2 rounded-2xl border border-stone-200 text-sm bg-white">
+                <option value="יומיום">יומיום</option>
+                <option value="עבודה">עבודה</option>
+                <option value="שבת וחג">שבת וחג ✨</option>
+                <option value="אירוע / יציאה">אירוע / יציאה</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-stone-700 mb-2">בחרי פריטים מהארון (נבחרו <span id="look-selected-count" class="text-[#0F766E] font-black">0</span>):</p>
+            <div class="grid grid-cols-3 gap-2 max-h-60 overflow-y-auto pl-1">
+              ${all.map(it => {
+                const cat = getWardrobeCat(it.category);
+                const imgSrc = it.imageData || it.imageUrl || '';
+                return `
+                  <button id="look-pick-${esc(it.id)}" type="button" onclick="toggleLookBuilderItem('${esc(it.id)}')" class="cursor-pointer rounded-2xl border-2 border-stone-200 bg-white overflow-hidden transition text-right">
+                    <div class="aspect-[3/4] bg-stone-100">
+                      ${imgSrc ? `<img src="${esc(imgSrc)}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-2xl">${cat.emoji}</div>`}
+                    </div>
+                    <p class="p-1.5 text-[10px] font-bold text-stone-800 truncate">${esc(it.title)}</p>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-600 mb-1">הערה (אופציונלי)</label>
+            <input type="text" name="note" placeholder="איזה עגילים או תיק מתאימים..." class="w-full px-3 py-2 rounded-2xl border border-stone-200 text-xs" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition">שמור לוק ✨</button>
+        </form>
+      `);
+    }
+
+    function saveCustomLookForm(e) {
+      e.preventDefault();
+      const ids = Array.from(window.__selectedLookItemIds || []);
+      if (ids.length === 0) { showToast('בחרי לפחות פריט אחד ללוק', 'amber'); return; }
+      const fd = new FormData(e.target);
+      upsertItem('savedLooks', {
+        title: (fd.get('title') || 'לוק חדש').trim(),
+        occasion: fd.get('occasion') || 'יומיום',
+        note: (fd.get('note') || '').trim(),
+        itemIds: ids
+      });
+      state.wardrobeView = 'looks';
+      closeModal();
+      renderActiveTab();
+      triggerCelebration('✨ הלוק נשמר ב"הלוקים שלי"!');
+    }
+
+    function toggleWardrobeFavorite(id) {
+      const it = getData('wardrobe').find(x => x.id === id);
+      if (!it) return;
+      upsertItem('wardrobe', { id: it.id, favorite: !it.favorite });
+    }
+
+    function openWardrobeDetailModal(id) {
+      const item = getData('wardrobe').find(x => x.id === id);
+      if (!item) return;
+      const cat = getWardrobeCat(item.category);
+      const sea = getWardrobeSeason(item.season);
+      const col = getWardrobeColor(item.colorId);
+      const imgSrc = item.imageData || item.imageUrl || '';
+      openModal(`
+        <div class="overflow-hidden">
+          <div class="relative aspect-[4/4] sm:aspect-[4/3] w-full bg-stone-100">
+            ${imgSrc ? `<img src="${esc(imgSrc)}" alt="${esc(item.title)}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-6xl">${cat.emoji}</div>`}
+            <button type="button" onclick="closeModal()" class="absolute top-3 left-3 w-9 h-9 rounded-full bg-black/50 hover:bg-black/70 text-white flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="p-5 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold text-[#0F766E]">${cat.emoji} ${esc(cat.label)} · ${esc(sea.label)}</span>
+                <h3 class="text-lg font-black text-stone-900 mt-0.5">${esc(item.title)}</h3>
+              </div>
+              <button type="button" onclick="toggleWardrobeFavorite('${esc(item.id)}'); openWardrobeDetailModal('${esc(item.id)}');" class="w-10 h-10 rounded-2xl bg-stone-100 hover:bg-rose-50 flex items-center justify-center text-lg">${item.favorite ? '❤️' : '🤍'}</button>
+            </div>
+            ${col ? `<p class="text-xs font-bold text-stone-600 flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full border inline-block" style="background:${col.css}; border-color:${col.border}"></span> צבע: ${esc(col.label)}</p>` : ''}
+            ${item.note ? `<p class="text-xs text-stone-500 leading-relaxed">${esc(item.note)}</p>` : ''}
+            <div class="flex items-center justify-between pt-3 border-t border-stone-100">
+              <button type="button" onclick="openWardrobeItemModal('${esc(item.id)}')" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold">ערוך פרטים</button>
+              <button type="button" onclick="confirmDeleteItem('wardrobe','${esc(item.id)}','הפריט מהארון')" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">מחק</button>
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    function openWardrobeItemModal(editId = null) {
+      const item = editId ? getData('wardrobe').find(x => x.id === editId) : null;
+      window.__pendingWardrobeImage = item ? (item.imageData || '') : '';
+      openModal(`
+        <form onsubmit="saveWardrobeItemForm(event, '${esc(editId || '')}')" class="p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-stone-900">${item ? 'עריכת פריט בארון' : '📸 הוספת בגד / מטפחת לארון'}</h3>
+            <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-xl bg-stone-100 hover:bg-stone-200 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="bg-stone-50 p-3.5 rounded-2xl border border-stone-200/80 space-y-2 text-center">
+            <label class="cursor-pointer inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-extrabold transition">
+              <i data-lucide="camera" class="w-4 h-4"></i> צלם או בחר תמונה מהגלריה
+              <input type="file" accept="image/*" class="hidden" onchange="handleWardrobeImageUpload(event)" />
+            </label>
+            <p id="wardrobe-img-status" class="text-[11px] font-bold text-emerald-700">${window.__pendingWardrobeImage ? 'תמונה נטענה בהצלחה ✓' : 'טיפ: צילום באור יום על רקע בהיר נראה ממש כמו חנות!'}</p>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-600 mb-1">שם הפריט</label>
+            <input type="text" required name="title" value="${esc(item ? item.title : '')}" placeholder="למשל: שמלת שבת פרחונית, מטפחת שמנת, חצאית ג׳ינס..." class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-stone-600 mb-1">קטגוריה</label>
+              <select name="category" class="w-full px-3 py-2.5 rounded-2xl border border-stone-200 text-xs sm:text-sm bg-white">
+                ${WARDROBE_CATEGORIES.map(c => `<option value="${c.id}" ${item && item.category === c.id ? 'selected' : ''}>${c.emoji} ${esc(c.label)}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-600 mb-1">עונה / סגנון</label>
+              <select name="season" class="w-full px-3 py-2.5 rounded-2xl border border-stone-200 text-xs sm:text-sm bg-white">
+                ${WARDROBE_SEASONS.map(s => `<option value="${s.id}" ${item && item.season === s.id ? 'selected' : ''}>${esc(s.label)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-600 mb-1.5">צבע הפריט</label>
+            <div class="flex flex-wrap gap-2">
+              ${WARDROBE_COLORS.map(col => {
+                const sel = item ? (item.colorId === col.id) : (col.id === 'white');
+                return `
+                  <label class="cursor-pointer" title="${esc(col.label)}">
+                    <input type="radio" name="colorId" value="${col.id}" ${sel ? 'checked' : ''} class="peer hidden" />
+                    <span class="w-7 h-7 rounded-full border-2 flex items-center justify-center ring-offset-2 peer-checked:ring-2 peer-checked:ring-stone-900 transition" style="background:${col.css}; border-color:${col.border}"></span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-600 mb-1">הערה (אופציונלי)</label>
+            <input type="text" name="note" value="${esc(item ? (item.note || '') : '')}" placeholder="מתאים עם מטפחת בז׳ / נעל לבנה..." class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-sm" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-2xl bg-[#0F766E] hover:bg-[#115E59] text-white font-bold text-sm transition">${item ? 'שמור שינויים' : 'שמור בארון 👗'}</button>
+        </form>
+      `);
+    }
+
+    function handleWardrobeImageUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 540;
+          const scale = img.width > maxW ? (maxW / img.width) : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          window.__pendingWardrobeImage = canvas.toDataURL('image/jpeg', 0.72);
+          const st = document.getElementById('wardrobe-img-status');
+          if (st) st.textContent = 'התמונה נטענה ותוצג כמו בקטלוג ✓';
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveWardrobeItemForm(e, editId) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const existing = editId ? getData('wardrobe').find(x => x.id === editId) : null;
+      upsertItem('wardrobe', {
+        id: editId || genId('wd'),
+        title: (fd.get('title') || '').trim(),
+        category: fd.get('category') || 'tops',
+        season: fd.get('season') || 'all_year',
+        colorId: fd.get('colorId') || 'white',
+        note: (fd.get('note') || '').trim(),
+        imageData: window.__pendingWardrobeImage || '',
+        favorite: existing ? !!existing.favorite : false
+      });
+      window.__pendingWardrobeImage = '';
+      closeModal();
+      showToast(editId ? 'הפריט עודכן בארון' : 'הפריט נוסף לארון! 👗', 'info');
+    }
+
+
+    function togglePinLookToToday(lookId) {
+      const isAlready = state.householdMeta.pinnedLookId === lookId;
+      updateMeta({ pinnedLookId: isAlready ? '' : lookId });
+      showToast(isAlready ? 'הלוק הוסר ממסך הבית' : '📌 הלוק הוצמד למסך הבית!', 'info');
+    }
+
+    function renderPinnedLookBanner() {
+      const pinId = state.householdMeta.pinnedLookId;
+      if (!pinId) return '';
+      const lk = getData('savedLooks').find(x => x.id === pinId);
+      if (!lk) return '';
+      const allItems = getData('wardrobe');
+      const items = (lk.itemIds || []).map(id => allItems.find(x => x.id === id)).filter(Boolean);
+      return `
+        <div class="bg-white rounded-3xl p-3.5 sm:p-4 border border-rose-200/80 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="flex -space-x-2 space-x-reverse shrink-0">
+              ${items.slice(0, 4).map(it => {
+                const imgSrc = it.imageData || it.imageUrl || '';
+                const cat = getWardrobeCat(it.category);
+                return imgSrc
+                  ? `<img src="${esc(imgSrc)}" alt="${esc(it.title)}" class="w-11 h-14 rounded-xl object-cover border-2 border-white shadow-sm" />`
+                  : `<div class="w-11 h-14 rounded-xl bg-rose-50 border-2 border-white flex items-center justify-center text-lg shadow-sm">${cat.emoji}</div>`;
+              }).join('')}
+            </div>
+            <div class="min-w-0">
+              <span class="text-[10px] font-extrabold text-rose-600">✨ הלוק שבחרתי · ${esc(lk.occasion || 'להיום')}</span>
+              <p class="text-sm font-black text-stone-900 truncate">${esc(lk.title)}</p>
+              <p class="text-[11px] text-stone-500 truncate">${items.map(i => esc(i.title)).join(' · ')}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="state.wardrobeView='looks'; switchTab('home','wardrobe');" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">לכל הלוקים</button>
+            <button type="button" onclick="togglePinLookToToday('${esc(lk.id)}')" title="הסר הצמדה" class="w-8 h-8 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-500 flex items-center justify-center"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+          </div>
+        </div>
+      `;
+    }
+
+    function openBatchWardrobeModal() {
+      openModal(`
+        <form onsubmit="saveBatchWardrobeForm(event)" class="p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-stone-900">📸 העלאה מרובה לארון</h3>
+            <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-xl bg-stone-100 hover:bg-stone-200 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <p class="text-xs text-stone-500">בחרו קטגוריה אחת והעלו 5–15 תמונות מהגלריה בבת אחת — כל תמונה תתווסף אוטומטית כפריט בקטלוג (התמונות נשמרות מקומית בטלפון לשמירה על סנכרון מהיר).</p>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-stone-600 mb-1">קטגוריה לכולן</label>
+              <select name="category" class="w-full px-3 py-2.5 rounded-2xl border border-stone-200 text-xs sm:text-sm bg-white">
+                ${WARDROBE_CATEGORIES.map(c => `<option value="${c.id}">${c.emoji} ${esc(c.label)}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-600 mb-1">עונה / סגנון</label>
+              <select name="season" class="w-full px-3 py-2.5 rounded-2xl border border-stone-200 text-xs sm:text-sm bg-white">
+                ${WARDROBE_SEASONS.map(s => `<option value="${s.id}">${esc(s.label)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-600 mb-1.5">צבע ברירת מחדל (ניתן לשנות לכל פריט אחר כך)</label>
+            <div class="flex flex-wrap gap-2">
+              ${WARDROBE_COLORS.map((col, i) => `
+                <label class="cursor-pointer" title="${esc(col.label)}">
+                  <input type="radio" name="colorId" value="${col.id}" ${i === 0 ? 'checked' : ''} class="peer hidden" />
+                  <span class="w-7 h-7 rounded-full border-2 flex items-center justify-center ring-offset-2 peer-checked:ring-2 peer-checked:ring-stone-900 transition" style="background:${col.css}; border-color:${col.border}"></span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+          <div class="bg-stone-50 p-4 rounded-2xl border border-dashed border-stone-300 text-center space-y-2">
+            <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-extrabold transition">
+              <i data-lucide="images" class="w-4 h-4"></i> בחר כמה תמונות מהגלריה
+              <input id="batch-wardrobe-files" type="file" accept="image/*" multiple required class="hidden" onchange="document.getElementById('batch-files-count').textContent = this.files.length ? ('נבחרו ' + this.files.length + ' תמונות ✓') : ''" />
+            </label>
+            <p id="batch-files-count" class="text-xs font-bold text-emerald-700"></p>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-2xl bg-[#0F766E] hover:bg-[#115E59] text-white font-bold text-sm transition">העלה את כל התמונות לארון 👗</button>
+        </form>
+      `);
+    }
+
+    function compressImageFileToDataUrl(file, maxW = 460) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = img.width > maxW ? (maxW / img.width) : 1;
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.7));
+          };
+          img.onerror = () => resolve('');
+          img.src = reader.result;
+        };
+        reader.onerror = () => resolve('');
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function saveBatchWardrobeForm(e) {
+      e.preventDefault();
+      const input = document.getElementById('batch-wardrobe-files');
+      const files = input && input.files ? Array.from(input.files) : [];
+      if (files.length === 0) { showToast('בחרו לפחות תמונה אחת', 'amber'); return; }
+      const fd = new FormData(e.target);
+      const category = fd.get('category') || 'tops';
+      const season = fd.get('season') || 'all_year';
+      const colorId = fd.get('colorId') || 'white';
+      const catLabel = getWardrobeCat(category).label;
+      const existingCount = getData('wardrobe').filter(i => i.category === category).length;
+
+      showToast(`מעבד ${files.length} תמונות...`, 'info');
+      let added = 0;
+      for (let i = 0; i < files.length; i++) {
+        const dataUrl = await compressImageFileToDataUrl(files[i], 460);
+        if (!dataUrl) continue;
+        upsertItem('wardrobe', {
+          title: `${catLabel} ${existingCount + added + 1}`,
+          category,
+          season,
+          colorId,
+          note: '',
+          imageData: dataUrl,
+          favorite: false
+        }, true);
+        added++;
+      }
+      closeModal();
+      updateHeaderAndNav();
+      renderActiveTab();
+      triggerCelebration(`👗 נוספו ${added} פריטים חדשים לארון!`);
+    }
+
+    function openRandomOutfitModal() {
+      const all = getData('wardrobe');
+      const pick = (cat) => {
+        const pool = all.filter(i => i.category === cat);
+        return pool.length > 0 ? pool[Math.floor(Math.random() * pool.length)] : null;
+      };
+      const shabDress = pick('shabbat_dresses');
+      const dress = pick('dresses') || shabDress;
+      const top = pick('tops');
+      const bottom = pick('bottoms');
+      const outer = pick('outerwear');
+      const shoes = pick('shoes');
+      const head = pick('headwear');
+
+      const chosen = [];
+      if (dress && (!top || !bottom || Math.random() < 0.4)) chosen.push(dress);
+      else {
+        if (top) chosen.push(top);
+        if (bottom) chosen.push(bottom);
+      }
+      if (head) chosen.push(head);
+      if (outer) chosen.push(outer);
+      if (shoes) chosen.push(shoes);
+      if (chosen.length === 0) chosen.push(...all.slice(0, 3));
+
+      openModal(`
+        <div class="p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-black text-stone-900">✨ הצעת לוק מהארון שלך</h3>
+            <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-xl bg-stone-100 hover:bg-stone-200 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            ${chosen.map(it => {
+              const cat = getWardrobeCat(it.category);
+              const imgSrc = it.imageData || it.imageUrl || '';
+              return `
+                <div class="rounded-2xl border border-stone-200 overflow-hidden bg-stone-50">
+                  <div class="aspect-[3/4] bg-stone-100">
+                    ${imgSrc ? `<img src="${esc(imgSrc)}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-4xl">${cat.emoji}</div>`}
+                  </div>
+                  <p class="p-2 text-xs font-extrabold text-stone-900 truncate text-center">${esc(it.title)}</p>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="openRandomOutfitModal()" class="flex-1 py-2.5 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-900 font-bold text-xs transition">🔄 הגרל לוק אחר</button>
+            <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-2xl bg-[#0F766E] text-white font-bold text-xs transition">אהבתי! ✨</button>
+          </div>
+        </div>
+      `);
+    }
+
     // =========================================================================
     // 12. TAB 4: PLANNING & DUAL HEBREW/GREGORIAN GOOGLE CALENDAR
     // =========================================================================
     function setPlanningSubTab(sub) { state.planningSubTab = sub; persistLastNav(); renderActiveTab(); }
     function selectRecipeBook(id) { state.selectedBookId = id; renderActiveTab(); }
     function setRecipeSearch(val) { state.recipeSearch = val; renderActiveTab(); }
-    function setIdeaFilter(val) { state.ideaFilter = val; renderActiveTab(); }
 
     function renderPlanningTab() {
       return `
-        <div class="inline-flex bg-stone-200/70 p-1 rounded-2xl w-full sm:w-auto overflow-x-auto no-scrollbar">
-          <button type="button" onclick="setPlanningSubTab('calendar')" class="shrink-0 flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs font-bold transition ${state.planningSubTab === 'calendar' ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-600'}">יומן עברי/לועזי</button>
-          <button type="button" onclick="setPlanningSubTab('recipes')" class="shrink-0 flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs font-bold transition ${state.planningSubTab === 'recipes' ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-600'}">ספרי מתכונים</button>
-          <button type="button" onclick="setPlanningSubTab('weekly')" class="shrink-0 flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs font-bold transition ${state.planningSubTab === 'weekly' ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-600'}">תפריט שבועי</button>
-          <button type="button" onclick="setPlanningSubTab('ideas')" class="shrink-0 flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs font-bold transition ${state.planningSubTab === 'ideas' ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-600'}">רעיונות ובילויים</button>
+        <div class="inline-flex bg-stone-200/70 p-1 rounded-2xl w-full sm:w-auto">
+          <button type="button" onclick="setPlanningSubTab('calendar')" class="flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-bold transition ${state.planningSubTab === 'calendar' ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-600'}">יומן עברי/לועזי</button>
+          <button type="button" onclick="setPlanningSubTab('recipes')" class="flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-bold transition ${state.planningSubTab === 'recipes' ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-600'}">ספרי מתכונים</button>
         </div>
 
-        ${state.planningSubTab === 'calendar' ? renderCalendarSection()
-          : (state.planningSubTab === 'recipes' ? renderRecipesSection()
-          : (state.planningSubTab === 'weekly' ? renderWeeklyPlanSection() : renderIdeasSection()))}
+        ${state.planningSubTab === 'calendar' ? renderCalendarSection() : renderRecipesSection()}
       `;
     }
 
@@ -5656,190 +7559,6 @@
       showToast(editId ? 'המתכון עודכן' : 'המתכון נשמר בספר!');
     }
 
-    function renderWeeklyPlanSection() {
-      const plans = getData('mealPlans');
-      const byDay = {};
-      plans.forEach(p => { byDay[p.dayId] = p; });
-
-      return `
-        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/80 shadow-soft space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h3 class="text-base font-extrabold text-stone-900">תפריט שבועי</h3>
-              <p class="text-xs text-stone-500">לחצו על כל משבצת כדי לבחור מתכון או להזין ארוחה</p>
-            </div>
-            <button type="button" onclick="addWeeklyRecipesToShopping()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold transition">
-              <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i> הוסף מצרכי השבוע לקניות
-            </button>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-            ${WEEK_DAYS.map(d => {
-              const p = byDay[d.id] || {};
-              return `
-                <div class="rounded-2xl border border-stone-200/80 bg-stone-50/50 p-3 space-y-2">
-                  <h4 class="text-xs font-extrabold text-stone-900 pb-1 border-b border-stone-200/70">יום ${d.label}</h4>
-                  <button type="button" onclick="openMealSlotModal('${d.id}','lunch')" class="w-full text-right p-2 rounded-xl bg-white hover:bg-teal-50/60 border border-stone-200/70 transition">
-                    <span class="block text-[10px] font-bold text-amber-700">☀️ צהריים</span>
-                    <span class="block text-xs font-bold ${p.lunch ? 'text-stone-900' : 'text-stone-400'} mt-0.5 truncate">${esc(p.lunch || '+ בחר ארוחה')}</span>
-                  </button>
-                  <button type="button" onclick="openMealSlotModal('${d.id}','dinner')" class="w-full text-right p-2 rounded-xl bg-white hover:bg-teal-50/60 border border-stone-200/70 transition">
-                    <span class="block text-[10px] font-bold text-indigo-700">🌙 ערב</span>
-                    <span class="block text-xs font-bold ${p.dinner ? 'text-stone-900' : 'text-stone-400'} mt-0.5 truncate">${esc(p.dinner || '+ בחר ארוחה')}</span>
-                  </button>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    function openMealSlotModal(dayId, slot) {
-      const dayLabel = (WEEK_DAYS.find(d => d.id === dayId) || {}).label || '';
-      const existing = getData('mealPlans').find(p => p.dayId === dayId) || {};
-      const currentText = slot === 'lunch' ? (existing.lunch || '') : (existing.dinner || '');
-      const currentRecipeId = slot === 'lunch' ? (existing.lunchRecipeId || '') : (existing.dinnerRecipeId || '');
-      const recipes = getData('recipes');
-
-      openModal(`
-        <form onsubmit="saveMealSlot(event, '${dayId}', '${slot}')" class="p-6 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg font-extrabold text-stone-900">יום ${dayLabel} — ${slot === 'lunch' ? 'צהריים' : 'ערב'}</h3>
-            <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-xl bg-stone-100 hover:bg-stone-200 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-stone-600 mb-1">בחירה מהמתכונים השמורים</label>
-            <select name="recipeId" onchange="if(this.value){document.getElementById('meal-custom-text').value=this.options[this.selectedIndex].text}" class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-sm bg-white">
-              <option value="">-- ארוחה חופשית --</option>
-              ${recipes.map(r => `<option value="${esc(r.id)}" ${currentRecipeId === r.id ? 'selected' : ''}>${esc(r.title)}</option>`).join('')}
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-stone-600 mb-1">או הקלדה חופשית</label>
-            <input id="meal-custom-text" type="text" name="mealText" value="${esc(currentText)}" placeholder="למשל: שניצל ופתיתים, אוכלים בחוץ..." class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-sm" />
-          </div>
-          <div class="flex gap-2">
-            <button type="submit" class="flex-1 py-3 rounded-2xl bg-[#0F766E] hover:bg-[#115E59] text-white font-bold text-sm transition">שמור</button>
-            <button type="button" onclick="clearMealSlot('${dayId}','${slot}')" class="px-4 py-3 rounded-2xl bg-stone-100 hover:bg-rose-50 text-stone-600 hover:text-rose-700 font-bold text-sm transition">נקה</button>
-          </div>
-        </form>
-      `);
-    }
-
-    function saveMealSlot(e, dayId, slot) {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const existing = getData('mealPlans').find(p => p.dayId === dayId) || { id: `mp_${state.householdId}_${dayId}`, dayId };
-      const patch = Object.assign({}, existing);
-      if (slot === 'lunch') { patch.lunch = (fd.get('mealText') || '').trim(); patch.lunchRecipeId = fd.get('recipeId') || ''; }
-      else { patch.dinner = (fd.get('mealText') || '').trim(); patch.dinnerRecipeId = fd.get('recipeId') || ''; }
-      upsertItem('mealPlans', patch);
-      closeModal();
-      showToast('התפריט השבועי עודכן');
-    }
-
-    function clearMealSlot(dayId, slot) {
-      const existing = getData('mealPlans').find(p => p.dayId === dayId);
-      if (existing) {
-        const patch = Object.assign({}, existing);
-        if (slot === 'lunch') { patch.lunch = ''; patch.lunchRecipeId = ''; }
-        else { patch.dinner = ''; patch.dinnerRecipeId = ''; }
-        upsertItem('mealPlans', patch);
-      }
-      closeModal();
-    }
-
-    function addWeeklyRecipesToShopping() {
-      const plans = getData('mealPlans');
-      const recipeIds = new Set();
-      plans.forEach(p => { if (p.lunchRecipeId) recipeIds.add(p.lunchRecipeId); if (p.dinnerRecipeId) recipeIds.add(p.dinnerRecipeId); });
-      if (recipeIds.size === 0) { showToast('לא נבחרו מתכונים שמורים בתפריט השבועי', 'amber'); return; }
-      let added = 0, merged = 0;
-      recipeIds.forEach(rid => {
-        const r = getData('recipes').find(x => x.id === rid);
-        if (!r || !Array.isArray(r.ingredients)) return;
-        r.ingredients.forEach(rawIng => {
-          const clean = rawIng.split('-')[0].trim();
-          if (!clean) return;
-          const inf = inferStoreAndDept(clean);
-          const res = addOrMergeShoppingItem({ name: clean, qty: 1, unit: "יח'", store: inf.store, dept: inf.dept, estPrice: 0, urgent: false, note: `לתפריט שבועי: ${r.title}` }, true);
-          if (res.merged) merged++; else added++;
-        });
-      });
-      updateHeaderAndNav();
-      renderActiveTab();
-      showToast(merged > 0 ? `נוספו ${added} מצרכים ואוחדו ${merged} קיימים` : `${added} מצרכים מהתפריט השבועי נוספו לקניות!`, 'info');
-    }
-
-    function renderIdeasSection() {
-      const all = getData('ideas');
-      const list = all.filter(i => state.ideaFilter === 'all' || i.category === state.ideaFilter).sort((a, b) => (a.done ? 1 : 0) - (b.done ? 1 : 0));
-      return `
-        <div class="space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-              <button type="button" onclick="setIdeaFilter('all')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition ${state.ideaFilter === 'all' ? 'bg-stone-900 text-white border-stone-900' : 'bg-white text-stone-600 border-stone-200'}">הכל</button>
-              ${IDEA_CATEGORIES.map(c => `<button type="button" onclick="setIdeaFilter('${c.id}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition ${state.ideaFilter === c.id ? 'bg-[#0F766E] text-white border-[#0F766E]' : 'bg-white text-stone-600 border-stone-200'}">${esc(c.label)}</button>`).join('')}
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="pickRandomIdea()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition"><i data-lucide="dices" class="w-3.5 h-3.5"></i> הגרל רעיון!</button>
-              <button type="button" onclick="openIdeaModal()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold transition"><i data-lucide="plus" class="w-3.5 h-3.5"></i> רעיון</button>
-            </div>
-          </div>
-
-          ${list.length === 0 ? `<div class="bg-white rounded-3xl p-10 text-center text-stone-400 text-sm border border-stone-200/80">אין רעיונות בקטגוריה זו עדיין.</div>` : `
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              ${list.map(item => {
-                const cat = getIdeaCat(item.category);
-                return `
-                  <div class="bg-white rounded-3xl p-4 border border-stone-200/80 shadow-soft flex items-start justify-between gap-3">
-                    <div class="min-w-0">
-                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold ${cat.cls}"><i data-lucide="${cat.icon}" class="w-3 h-3"></i> ${esc(cat.label)}</span>
-                      <h4 class="text-sm font-extrabold mt-2 ${item.done ? 'line-through text-stone-400' : 'text-stone-900'}">${esc(item.title)}</h4>
-                      ${item.note ? `<p class="text-xs text-stone-500 mt-1">${esc(item.note)}</p>` : ''}
-                      ${item.estCost > 0 ? `<p class="text-[11px] font-bold text-stone-500 mt-1.5 tabular-nums">עלות משוערת: ${formatNIS(item.estCost)}</p>` : ''}
-                    </div>
-                    <div class="flex flex-col gap-1 shrink-0">
-                      <button type="button" onclick="toggleIdeaDone('${esc(item.id)}')" class="w-8 h-8 rounded-xl border flex items-center justify-center transition ${item.done ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-stone-50 border-stone-200 hover:border-[#0F766E] text-stone-500'}"><i data-lucide="check" class="w-4 h-4"></i></button>
-                      <button type="button" onclick="confirmDeleteItem('ideas','${esc(item.id)}','הרעיון')" class="w-8 h-8 rounded-xl hover:bg-rose-50 text-stone-400 hover:text-rose-600 flex items-center justify-center"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          `}
-        </div>
-      `;
-    }
-
-    function toggleIdeaDone(id) {
-      const it = getData('ideas').find(x => x.id === id);
-      if (!it) return;
-      upsertItem('ideas', { id: it.id, done: !it.done });
-    }
-
-    function pickRandomIdea() {
-      const pool = getData('ideas').filter(i => !i.done && (state.ideaFilter === 'all' || i.category === state.ideaFilter));
-      if (pool.length === 0) { showToast('אין רעיונות פתוחים להגרלה', 'amber'); return; }
-      const pick = pool[Math.floor(Math.random() * pool.length)];
-      const cat = getIdeaCat(pick.category);
-      openModal(`
-        <div class="p-6 text-center space-y-4">
-          <div class="w-14 h-14 rounded-3xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto"><i data-lucide="sparkles" class="w-7 h-7"></i></div>
-          <div>
-            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold ${cat.cls}">${esc(cat.label)}</span>
-            <h3 class="text-xl font-black text-stone-900 mt-2">${esc(pick.title)}</h3>
-            ${pick.note ? `<p class="text-sm text-stone-600 mt-1">${esc(pick.note)}</p>` : ''}
-          </div>
-          <div class="flex gap-2 pt-2">
-            <button type="button" onclick="pickRandomIdea()" class="flex-1 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm transition">הגרל שוב</button>
-            <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-2xl bg-[#0F766E] hover:bg-[#115E59] text-white font-bold text-sm transition">מעולה!</button>
-          </div>
-        </div>
-      `);
-    }
-
-
     function openQuickRecipeLinkModal() {
       const books = getData('recipeBooks');
       openModal(`
@@ -5882,46 +7601,6 @@
       });
       closeModal();
       showToast('קישור המתכון נשמר בספר! 🔗');
-    }
-
-    function openIdeaModal() {
-      openModal(`
-        <form onsubmit="saveIdeaForm(event)" class="p-6 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg font-extrabold text-stone-900">רעיון חדש</h3>
-            <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-xl bg-stone-100 hover:bg-stone-200 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-stone-600 mb-1">מה הרעיון?</label>
-            <input type="text" required name="title" placeholder="למשל: פיקניק בשקיעה, סדנת בישול..." class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-sm" />
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-bold text-stone-600 mb-1">קטגוריה</label>
-              <select name="category" class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-sm bg-white">
-                ${IDEA_CATEGORIES.map(c => `<option value="${c.id}">${esc(c.label)}</option>`).join('')}
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-stone-600 mb-1">עלות משוערת (₪)</label>
-              <input type="number" min="0" name="estCost" value="0" class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-sm tabular-nums" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-stone-600 mb-1">הערה</label>
-            <input type="text" name="note" class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-sm" />
-          </div>
-          <button type="submit" class="w-full py-3 rounded-2xl bg-[#0F766E] hover:bg-[#115E59] text-white font-bold text-sm transition">הוסף רעיון</button>
-        </form>
-      `);
-    }
-
-    function saveIdeaForm(e) {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      upsertItem('ideas', { title: (fd.get('title') || '').trim(), category: fd.get('category') || 'dates', estCost: parseFloat(fd.get('estCost')) || 0, note: (fd.get('note') || '').trim(), done: false });
-      closeModal();
-      showToast('הרעיון נוסף!');
     }
 
     // =========================================================================
@@ -6113,6 +7792,48 @@
             </div>
           </div>
 
+          <!-- Smart Notifications Settings -->
+          <div class="pt-3 border-t border-stone-100 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs font-bold text-stone-700 flex items-center gap-1.5"><i data-lucide="bell" class="w-3.5 h-3.5 text-amber-600"></i> התראות חכמות (מזג אוויר ושבת)</p>
+              <button type="button" onclick="enableBrowserNotificationsAndTest()" class="px-2.5 py-1 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-extrabold transition">הפעל / בדיקה 🔔</button>
+            </div>
+            <div class="bg-stone-50 rounded-2xl p-3 border border-stone-200/80 space-y-2 text-xs">
+              <label class="flex items-center justify-between gap-2 cursor-pointer">
+                <span class="font-bold text-stone-700">התראת מזג אוויר ולבוש יומית</span>
+                <div class="flex items-center gap-2">
+                  <input type="time" value="${esc(m.notifyWeatherTime || '07:30')}" onchange="updateMeta({ notifyWeatherTime: this.value }); showToast('שעת התראת מזג האוויר עודכנה');" class="px-2 py-0.5 rounded-lg border border-stone-200 text-[11px] bg-white" />
+                  <input type="checkbox" ${m.notifyDailyWeather !== false ? 'checked' : ''} onchange="updateMeta({ notifyDailyWeather: this.checked })" class="w-4 h-4 accent-[#0F766E]" />
+                </div>
+              </label>
+              <label class="flex items-center justify-between gap-2 cursor-pointer">
+                <span class="font-bold text-stone-700">תזכורת הדלקת נרות ביום שישי (הר ברכה)</span>
+                <input type="checkbox" ${m.notifyFridayShabbat !== false ? 'checked' : ''} onchange="updateMeta({ notifyFridayShabbat: this.checked })" class="w-4 h-4 accent-[#0F766E]" />
+              </label>
+              <label class="flex items-center justify-between gap-2 cursor-pointer pt-1.5 border-t border-stone-200/70">
+                <span class="font-bold text-stone-700">📦 תזכורת חבילה שמחכה לאיסוף</span>
+                <input type="checkbox" ${m.notifyReadyPackages !== false ? 'checked' : ''} onchange="updateMeta({ notifyReadyPackages: this.checked })" class="w-4 h-4 accent-[#0F766E]" />
+              </label>
+              <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-stone-200/70 flex-wrap">
+                <span class="font-bold text-stone-700">🛒 סגירת הזמנה במשנת יוסף</span>
+                <div class="flex items-center gap-1.5">
+                  <select onchange="updateMeta({ notifyMishnatDay: Number(this.value) }); showToast('יום התזכורת למשנת יוסף עודכן');" class="px-1.5 py-0.5 rounded-lg border border-stone-200 text-[11px] bg-white font-bold">
+                    ${WEEK_DAYS.slice(0, 5).map((d, idx) => `<option value="${idx}" ${(m.notifyMishnatDay !== undefined ? Number(m.notifyMishnatDay) : 2) === idx ? 'selected' : ''}>יום ${d.label}</option>`).join('')}
+                  </select>
+                  <input type="time" value="${esc(m.notifyMishnatTime || '19:00')}" onchange="updateMeta({ notifyMishnatTime: this.value })" class="px-1.5 py-0.5 rounded-lg border border-stone-200 text-[11px] bg-white" />
+                  <input type="checkbox" ${m.notifyMishnatClose !== false ? 'checked' : ''} onchange="updateMeta({ notifyMishnatClose: this.checked })" class="w-4 h-4 accent-[#0F766E]" />
+                </div>
+              </div>
+              <label class="flex items-center justify-between gap-2 cursor-pointer pt-1.5 border-t border-stone-200/70">
+                <span class="font-bold text-stone-700">🏠 תזכורת על מטלות בית פתוחות</span>
+                <div class="flex items-center gap-2">
+                  <input type="time" value="${esc(m.notifyChoresTime || '19:30')}" onchange="updateMeta({ notifyChoresTime: this.value })" class="px-2 py-0.5 rounded-lg border border-stone-200 text-[11px] bg-white" />
+                  <input type="checkbox" ${m.notifyOpenChores !== false ? 'checked' : ''} onchange="updateMeta({ notifyOpenChores: this.checked })" class="w-4 h-4 accent-[#0F766E]" />
+                </div>
+              </label>
+            </div>
+          </div>
+
           <!-- Cloud Sync & PWA Info -->
           <div class="pt-3 border-t border-stone-100 space-y-2">
             <p class="text-xs font-bold text-stone-700">סנכרון וגיבוי נתונים (JSON)</p>
@@ -6243,7 +7964,7 @@
       fetchHarBrakhaWeather(false);
       fetchHarBrakhaShabbatTimes(false);
       checkDueReminders();
-      reminderIntervalId = setInterval(checkDueReminders, 60000);
+      reminderIntervalId = setInterval(() => { checkDueReminders(); checkSmartDailyNotifications(); }, 60000);
     }
 
     window.addEventListener('DOMContentLoaded', initApp);
