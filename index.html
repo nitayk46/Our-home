@@ -660,6 +660,8 @@
       pregnancyViewWeek: null,
       pregnancyEditingDates: false,
       pregnancyTriFilter: 'all',
+      gcalEmbedMode: 'MONTH',
+      gcalEnabledIds: ['family', 'partner1', 'partner2', 'holidays'],
       calYear: now.getFullYear(),
       calMonth: now.getMonth(),
       calSelectedDate: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`,
@@ -688,6 +690,7 @@
         staples: DEFAULT_STAPLES,
         categoryBudgets: Object.assign({}, DEFAULT_BUDGETS),
         googleCalendarEmbedUrl: '',
+        googleCalendarEmail: 'family06855025174300963554@group.calendar.google.com',
         firebaseConfigText: '',
         darkMode: false,
         themeColor: 'teal',
@@ -6746,6 +6749,7 @@
                 <div class="inline-flex bg-black/25 p-1 rounded-2xl text-xs font-bold">
                   <button type="button" onclick="setCalViewMode('month')" class="px-3 py-1.5 rounded-xl transition ${state.calViewMode === 'month' ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-200 hover:text-white'}">לוח חודשי</button>
                   <button type="button" onclick="setCalViewMode('agenda')" class="px-3 py-1.5 rounded-xl transition ${state.calViewMode === 'agenda' ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-200 hover:text-white'}">ציר זמן</button>
+                  <button type="button" onclick="setCalViewMode('google')" class="px-3 py-1.5 rounded-xl transition ${state.calViewMode === 'google' ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-200 hover:text-white'}">Google משותף</button>
                 </div>
                 <button type="button" onclick="openGoogleCalendarSyncModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition">
                   <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-teal-200"></i>
@@ -7015,6 +7019,117 @@
       if (openGoogle) {
         window.open(buildCalendarEventGoogleUrl(evData), '_blank', 'noopener,noreferrer');
       }
+    }
+
+    const SHARED_GOOGLE_CALENDARS = [
+      { key: 'family', label: 'משפחה (משותף)', src: 'family06855025174300963554@group.calendar.google.com', color: '#E11D48', pillOn: 'bg-rose-100 text-rose-900 border-rose-300' },
+      { key: 'partner1', label: 'ניתאי', src: 'nitay355@gmail.com', color: '#0F766E', pillOn: 'bg-teal-100 text-teal-900 border-teal-300' },
+      { key: 'partner2', label: 'הודיה', src: 'hodayalc12@gmail.com', color: '#7C3AED', pillOn: 'bg-violet-100 text-violet-900 border-violet-300' },
+      { key: 'holidays', label: 'חגים בישראל', src: 'iw.jewish#holiday@group.v.calendar.google.com', color: '#D97706', pillOn: 'bg-amber-100 text-amber-900 border-amber-300' }
+    ];
+
+    function toggleGcalSource(key) {
+      const curr = Array.isArray(state.gcalEnabledIds) ? state.gcalEnabledIds.slice() : ['family'];
+      const idx = curr.indexOf(key);
+      if (idx !== -1) {
+        if (curr.length === 1) {
+          showToast('חובה להשאיר לפחות יומן אחד פעיל', 'amber');
+          return;
+        }
+        curr.splice(idx, 1);
+      } else {
+        curr.push(key);
+      }
+      state.gcalEnabledIds = curr;
+      renderActiveTab();
+    }
+
+    function setGcalEmbedMode(mode) {
+      state.gcalEmbedMode = mode;
+      renderActiveTab();
+    }
+
+    function buildSharedGoogleCalendarEmbedUrl() {
+      const enabled = Array.isArray(state.gcalEnabledIds) && state.gcalEnabledIds.length ? state.gcalEnabledIds : ['family'];
+      const mode = state.gcalEmbedMode || 'MONTH';
+      const params = [
+        'ctz=Asia%2FJerusalem',
+        'hl=iw',
+        'wkst=1',
+        'showTitle=0',
+        'showPrint=0',
+        'showTz=0',
+        'showCalendars=0',
+        `mode=${encodeURIComponent(mode)}`
+      ];
+      SHARED_GOOGLE_CALENDARS.forEach(c => {
+        if (enabled.includes(c.key)) {
+          params.push(`src=${encodeURIComponent(c.src)}`);
+          params.push(`color=${encodeURIComponent(c.color)}`);
+        }
+      });
+      return `https://calendar.google.com/calendar/embed?${params.join('&')}`;
+    }
+
+    function renderSharedGoogleCalendarView() {
+      const enabled = Array.isArray(state.gcalEnabledIds) && state.gcalEnabledIds.length ? state.gcalEnabledIds : ['family'];
+      const mode = state.gcalEmbedMode || 'MONTH';
+      const embedUrl = buildSharedGoogleCalendarEmbedUrl();
+      const addSharedEventUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&src=${encodeURIComponent('family06855025174300963554@group.calendar.google.com')}`;
+
+      return `
+        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/80 shadow-soft space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-black text-stone-900 flex items-center gap-2">
+                <span>📅</span>
+                <span>יומן Google המשותף שלכם</span>
+              </h3>
+              <p class="text-xs text-stone-500 font-medium mt-0.5">מחובר ליומן "משפחה" וליומנים האישיים שלכם בזמן אמת</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="${addSharedEventUrl}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-extrabold shadow-xs transition">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>אירוע חדש במשותף</span>
+              </a>
+              <a href="https://calendar.google.com/calendar/u/0/r" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 text-xs font-extrabold transition">
+                <span>פתח ב-Google</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Calendar Source Toggles + View Switcher -->
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-stone-50/90 p-2.5 rounded-2xl border border-stone-200/70">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${SHARED_GOOGLE_CALENDARS.map(c => {
+                const on = enabled.includes(c.key);
+                return `
+                  <button type="button" onclick="toggleGcalSource('${c.key}')"
+                    class="px-3 py-1 rounded-full text-xs font-extrabold border transition ${on ? c.pillOn : 'bg-white text-stone-400 border-stone-200 hover:text-stone-700'}">
+                    ${on ? '✓ ' : ''}${esc(c.label)}
+                  </button>`;
+              }).join('')}
+            </div>
+            <div class="inline-flex items-center gap-1 bg-white p-1 rounded-xl border border-stone-200 text-[11px] font-extrabold">
+              <button type="button" onclick="setGcalEmbedMode('MONTH')" class="px-2.5 py-1 rounded-lg transition ${mode === 'MONTH' ? 'bg-stone-900 text-white' : 'text-stone-600 hover:bg-stone-100'}">חודש</button>
+              <button type="button" onclick="setGcalEmbedMode('WEEK')" class="px-2.5 py-1 rounded-lg transition ${mode === 'WEEK' ? 'bg-stone-900 text-white' : 'text-stone-600 hover:bg-stone-100'}">שבוע</button>
+              <button type="button" onclick="setGcalEmbedMode('AGENDA')" class="px-2.5 py-1 rounded-lg transition ${mode === 'AGENDA' ? 'bg-stone-900 text-white' : 'text-stone-600 hover:bg-stone-100'}">סדר יום</button>
+            </div>
+          </div>
+
+          <!-- Embedded Live Google Calendar -->
+          <div class="rounded-2xl overflow-hidden border border-stone-200 bg-white">
+            <iframe src="${esc(embedUrl)}" title="יומן Google המשותף" style="border:0; width:100%; height:620px;" frameborder="0" scrolling="no"></iframe>
+          </div>
+
+          <p class="text-[11px] text-stone-500 leading-relaxed">
+            💡 היומן מוצג ישירות מחשבון Google שאליו אתם מחוברים בדפדפן. אם באייפון (Safari) היומן נראה ריק, כדאי לכבות בהגדרות Safari את "מנע מעקב חוצה אתרים" או ללחוץ על "פתח ב-Google".
+          </p>
+        </div>
+      `;
     }
 
     function openGoogleCalendarSyncModal() {
