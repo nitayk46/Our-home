@@ -131,11 +131,11 @@
 
   <!-- ==================== TOP HEADER (MOBILE & DESKTOP) ==================== -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/80">
-    <div class="max-w-5xl mx-auto px-3.5 sm:px-5 h-16 flex items-center justify-between gap-2">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 h-14 sm:h-16 flex items-center justify-between gap-2">
       <!-- Brand Logo & Subtitle -->
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-400 via-fuchsia-400 to-teal-400 text-white flex items-center justify-center shadow-sm shrink-0">
-          <i data-lucide="home" class="w-5 h-5"></i>
+      <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br from-rose-400 via-fuchsia-400 to-teal-400 text-white flex items-center justify-center shadow-sm shrink-0">
+          <i data-lucide="home" class="w-4 h-4 sm:w-5 sm:h-5"></i>
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
@@ -152,7 +152,7 @@
       </div>
 
       <!-- Desktop 5-Tab Navigation -->
-      <nav class="hidden lg:flex items-center gap-1 bg-gradient-to-l from-rose-50/90 via-purple-50/80 to-teal-50/90 p-1 rounded-2xl border border-rose-100/90">
+      <nav class="hidden lg:flex items-center gap-1 bg-gradient-to-l from-rose-50/90 via-purple-50/80 to-teal-50/90 p-1 rounded-2xl border border-rose-100/90 shrink-0">
         <button type="button" data-desktop-tab="today" onclick="switchTab('today')" class="desktop-nav-btn whitespace-nowrap flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-bold transition">
           <i data-lucide="sun" class="w-4 h-4"></i><span>היום</span>
         </button>
@@ -173,36 +173,50 @@
         </button>
       </nav>
 
-      <!-- Header Right Actions: Desktop Quick Add + Dark Mode + Settings -->
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button type="button" onclick="openQuickAddHub()"
-          class="hidden lg:flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-[#0F766E] hover:bg-[#115E59] active:scale-95 text-white font-bold text-xs shadow-sm transition whitespace-nowrap">
+      <!-- Header Right Actions -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="openQuickAddHub()" title="הוספה מהירה"
+          class="hidden lg:inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-2xl bg-[#0F766E] hover:bg-[#115E59] active:scale-95 text-white font-bold text-xs shadow-sm transition whitespace-nowrap">
           <i data-lucide="plus" class="w-4 h-4"></i>
-          <span>הוספה מהירה</span>
+          <span class="hidden xl:inline">הוספה מהירה</span>
         </button>
         <button type="button" id="header-pregnancy-btn" onclick="openPregnancyPage()" aria-label="מעקב הריון שבועי ובדיקות" title="מעקב שבועות הריון ובדיקות (מכבי)"
-          class="h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-full bg-gradient-to-l from-rose-100/90 to-pink-100/90 hover:from-rose-200/80 hover:to-pink-200/80 border border-rose-200/90 text-rose-900 shadow-xs flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold transition shrink-0 whitespace-nowrap">
+          class="hidden lg:inline-flex h-9 px-3 rounded-full bg-gradient-to-l from-rose-100/90 to-pink-100/90 hover:from-rose-200/80 hover:to-pink-200/80 border border-rose-200/90 text-rose-900 items-center gap-1.5 text-xs font-extrabold transition shrink-0 whitespace-nowrap shadow-xs">
           <span class="text-sm leading-none" aria-hidden="true">🤰</span>
           <span id="header-pregnancy-label">הריון</span>
         </button>
         <button type="button" onclick="openSpotifyPlayerModal()" aria-label="מוזיקה ופלייליסטים" title="פלייליסטים ומוזיקה ב-Spotify"
-          class="h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-full bg-gradient-to-l from-emerald-100/85 to-teal-100/85 hover:from-emerald-200/80 hover:to-teal-200/80 border border-emerald-200/90 text-emerald-900 shadow-xs flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold transition shrink-0 whitespace-nowrap">
+          class="hidden lg:inline-flex h-9 px-3 rounded-full bg-gradient-to-l from-emerald-100/85 to-teal-100/85 hover:from-emerald-200/80 hover:to-teal-200/80 border border-emerald-200/90 text-emerald-900 items-center gap-1.5 text-xs font-extrabold transition shrink-0 whitespace-nowrap shadow-xs">
           <svg viewBox="0 0 24 24" class="w-4 h-4 fill-[#1DB954] shrink-0" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.622.622 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.623.623 0 0 1-.277-1.215c3.809-.87 7.076-.496 9.712 1.115.293.179.386.563.207.857zm1.224-2.723a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 0 1-.452-1.492c3.632-1.102 8.147-.568 11.233 1.329a.78.78 0 0 1 .256 1.072zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.935.935 0 1 1-.542-1.79c3.532-1.072 9.404-.865 13.115 1.338a.936.936 0 0 1-.955 1.608z"/></svg>
           <span>מוזיקה</span>
         </button>
         <button type="button" onclick="openGlobalSearchModal()" aria-label="חיפוש מהיר" title="חיפוש מהיר בכל האפליקציה"
-          class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-violet-100/80 hover:bg-violet-200/70 text-violet-700 border border-violet-200/70 flex items-center justify-center transition">
-          <i data-lucide="search" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          class="w-9 h-9 rounded-2xl bg-violet-100/80 hover:bg-violet-200/70 text-violet-700 border border-violet-200/70 flex items-center justify-center transition">
+          <i data-lucide="search" class="w-4 h-4"></i>
         </button>
         <button type="button" id="dark-mode-btn" onclick="toggleDarkMode()" aria-label="מצב כהה" title="מצב כהה / בהיר"
-          class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-amber-100/80 hover:bg-amber-200/70 text-amber-700 border border-amber-200/70 flex items-center justify-center transition">
-          <i data-lucide="moon" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          class="w-9 h-9 rounded-2xl bg-amber-100/80 hover:bg-amber-200/70 text-amber-700 border border-amber-200/70 flex items-center justify-center transition">
+          <i data-lucide="moon" class="w-4 h-4"></i>
         </button>
         <button type="button" onclick="openSettingsModal()" aria-label="הגדרות"
-          class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-sky-100/80 hover:bg-sky-200/70 text-sky-700 border border-sky-200/70 flex items-center justify-center transition">
-          <i data-lucide="settings" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          class="w-9 h-9 rounded-2xl bg-sky-100/80 hover:bg-sky-200/70 text-sky-700 border border-sky-200/70 flex items-center justify-center transition">
+          <i data-lucide="settings" class="w-4 h-4"></i>
         </button>
       </div>
+    </div>
+
+    <!-- Mobile & Tablet Clean Quick Pills Bar (Zero Overlap!) -->
+    <div class="lg:hidden max-w-5xl mx-auto px-3 pb-2.5 pt-0.5 flex items-center gap-2">
+      <button type="button" id="header-pregnancy-btn-mobile" onclick="openPregnancyPage()" aria-label="מעקב הריון שבועי ובדיקות"
+        class="flex-1 h-9 px-3 rounded-full bg-gradient-to-l from-rose-100/95 to-pink-100/95 hover:from-rose-200/80 hover:to-pink-200/80 border border-rose-200/90 text-rose-900 flex items-center justify-center gap-1.5 text-xs font-extrabold transition shadow-xs whitespace-nowrap">
+        <span class="text-sm leading-none" aria-hidden="true">🤰</span>
+        <span id="header-pregnancy-label-mobile">מעקב הריון</span>
+      </button>
+      <button type="button" onclick="openSpotifyPlayerModal()" aria-label="מוזיקה ופלייליסטים"
+        class="flex-1 h-9 px-3 rounded-full bg-gradient-to-l from-emerald-100/90 to-teal-100/90 hover:from-emerald-200/80 hover:to-teal-200/80 border border-emerald-200/90 text-emerald-900 flex items-center justify-center gap-1.5 text-xs font-extrabold transition shadow-xs whitespace-nowrap">
+        <svg viewBox="0 0 24 24" class="w-4 h-4 fill-[#1DB954] shrink-0" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.622.622 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.623.623 0 0 1-.277-1.215c3.809-.87 7.076-.496 9.712 1.115.293.179.386.563.207.857zm1.224-2.723a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 0 1-.452-1.492c3.632-1.102 8.147-.568 11.233 1.329a.78.78 0 0 1 .256 1.072zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.935.935 0 1 1-.542-1.79c3.532-1.072 9.404-.865 13.115 1.338a.936.936 0 0 1-.955 1.608z"/></svg>
+        <span>פלייליסט ומוזיקה</span>
+      </button>
     </div>
   </header>
 
@@ -396,7 +410,7 @@
     const SHOPPING_UNITS = ["יח'", 'ק"ג', 'גרם', 'ליטר', 'חבילה'];
 
     const DEFAULT_STAPLES = [
-      // חלב וביצים (9)
+      // מוצרי חלב וביצים (18)
       { id: 'st1', name: 'חלב 3%', qty: 2, unit: 'ליטר', store: 'super', dept: 'dairy', estPrice: 14 },
       { id: 'st2', name: 'ביצים L', qty: 1, unit: 'חבילה', store: 'mishnat', dept: 'dairy', estPrice: 15 },
       { id: 'st3', name: 'קוטג׳ 5%', qty: 2, unit: "יח'", store: 'super', dept: 'dairy', estPrice: 13 },
@@ -406,7 +420,17 @@
       { id: 'st7', name: 'יוגורט טבעי', qty: 4, unit: "יח'", store: 'super', dept: 'dairy', estPrice: 18 },
       { id: 'st8', name: 'שמנת לבישול', qty: 2, unit: "יח'", store: 'super', dept: 'dairy', estPrice: 16 },
       { id: 'st9', name: 'חלב שיבולת שועל', qty: 1, unit: 'ליטר', store: 'super', dept: 'dairy', estPrice: 13 },
-      // פירות וירקות (10)
+      { id: 'st53', name: 'שמנת חמוצה', qty: 2, unit: "יח'", store: 'super', dept: 'dairy', estPrice: 8 },
+      { id: 'st54', name: 'שמנת מתוקה להקצפה', qty: 2, unit: "יח'", store: 'super', dept: 'dairy', estPrice: 16 },
+      { id: 'st55', name: 'גבינת שמנת', qty: 1, unit: "יח'", store: 'super', dept: 'dairy', estPrice: 12 },
+      { id: 'st56', name: 'גבינת מוצרלה מגורדת', qty: 1, unit: 'חבילה', store: 'super', dept: 'dairy', estPrice: 18 },
+      { id: 'st57', name: 'גבינה בולגרית / פטה', qty: 1, unit: "יח'", store: 'super', dept: 'dairy', estPrice: 16 },
+      { id: 'st58', name: 'לאבנה', qty: 1, unit: "יח'", store: 'super', dept: 'dairy', estPrice: 11 },
+      { id: 'st59', name: 'מעדנים / מילקי', qty: 4, unit: "יח'", store: 'super', dept: 'dairy', estPrice: 18 },
+      { id: 'st60', name: 'שוקו בשקית / קרטון', qty: 1, unit: 'ליטר', store: 'super', dept: 'dairy', estPrice: 12 },
+      { id: 'st61', name: 'גבינת פרמזן', qty: 1, unit: "יח'", store: 'super', dept: 'dairy', estPrice: 22 },
+
+      // פירות וירקות (28)
       { id: 'st10', name: 'עגבניות', qty: 1, unit: 'ק"ג', store: 'mishnat', dept: 'produce', estPrice: 8 },
       { id: 'st11', name: 'מלפפונים', qty: 1, unit: 'ק"ג', store: 'mishnat', dept: 'produce', estPrice: 7 },
       { id: 'st12', name: 'בצל יבש', qty: 1, unit: 'ק"ג', store: 'mishnat', dept: 'produce', estPrice: 6 },
@@ -417,43 +441,123 @@
       { id: 'st17', name: 'לימון', qty: 1, unit: 'ק"ג', store: 'greengrocer', dept: 'produce', estPrice: 9 },
       { id: 'st18', name: 'בננות', qty: 1, unit: 'ק"ג', store: 'greengrocer', dept: 'produce', estPrice: 10 },
       { id: 'st19', name: 'תפוחי עץ', qty: 1, unit: 'ק"ג', store: 'greengrocer', dept: 'produce', estPrice: 12 },
-      // לחם ומאפים (4)
+      { id: 'st62', name: 'עגבניות שרי', qty: 1, unit: 'סלסלה', store: 'mishnat', dept: 'produce', estPrice: 12 },
+      { id: 'st63', name: 'בטטה', qty: 1, unit: 'ק"ג', store: 'mishnat', dept: 'produce', estPrice: 10 },
+      { id: 'st64', name: 'קישואים', qty: 1, unit: 'ק"ג', store: 'mishnat', dept: 'produce', estPrice: 9 },
+      { id: 'st65', name: 'חצילים', qty: 2, unit: "יח'", store: 'mishnat', dept: 'produce', estPrice: 9 },
+      { id: 'st66', name: 'כרוב לבן', qty: 1, unit: "יח'", store: 'mishnat', dept: 'produce', estPrice: 7 },
+      { id: 'st67', name: 'חסה (גוש קטיף)', qty: 1, unit: "יח'", store: 'mishnat', dept: 'produce', estPrice: 9 },
+      { id: 'st68', name: 'פטרוזיליה / כוסברה', qty: 2, unit: 'צרור', store: 'mishnat', dept: 'produce', estPrice: 8 },
+      { id: 'st69', name: 'בצל סגול', qty: 1, unit: 'ק"ג', store: 'mishnat', dept: 'produce', estPrice: 7 },
+      { id: 'st70', name: 'בצל ירוק', qty: 1, unit: 'צרור', store: 'mishnat', dept: 'produce', estPrice: 5 },
+      { id: 'st71', name: 'אבוקדו', qty: 1, unit: 'ק"ג', store: 'greengrocer', dept: 'produce', estPrice: 16 },
+      { id: 'st72', name: 'פטריות טריות', qty: 1, unit: 'סלסלה', store: 'super', dept: 'produce', estPrice: 12 },
+      { id: 'st73', name: 'ברוקולי / כרובית', qty: 1, unit: "יח'", store: 'mishnat', dept: 'produce', estPrice: 12 },
+      { id: 'st74', name: 'דלורית / דלעת', qty: 1, unit: "יח'", store: 'mishnat', dept: 'produce', estPrice: 9 },
+      { id: 'st75', name: 'תפוזים / קלמנטינות', qty: 2, unit: 'ק"ג', store: 'mishnat', dept: 'produce', estPrice: 14 },
+      { id: 'st76', name: 'אגסים', qty: 1, unit: 'ק"ג', store: 'greengrocer', dept: 'produce', estPrice: 13 },
+      { id: 'st77', name: 'ענבים / תותים (בעונה)', qty: 1, unit: 'סלסלה', store: 'greengrocer', dept: 'produce', estPrice: 18 },
+      { id: 'st78', name: 'אבטיח / מלון (בעונה)', qty: 1, unit: "יח'", store: 'greengrocer', dept: 'produce', estPrice: 22 },
+      { id: 'st79', name: 'ג׳ינג׳ר טרי', qty: 1, unit: "יח'", store: 'greengrocer', dept: 'produce', estPrice: 8 },
+
+      // מאפים ולחם (10)
       { id: 'st20', name: 'לחם מחמצת', qty: 1, unit: "יח'", store: 'bakery', dept: 'bakery', estPrice: 20 },
       { id: 'st21', name: 'פיתות', qty: 1, unit: 'חבילה', store: 'bakery', dept: 'bakery', estPrice: 14 },
       { id: 'st22', name: 'חלה לשבת', qty: 2, unit: "יח'", store: 'bakery', dept: 'bakery', estPrice: 28 },
-      { id: 'st23', name: 'טורטיות', qty: 1, unit: 'חבילה', store: 'super', dept: 'bakery', estPrice: 15 },
-      // בשר ועוף (4)
-      { id: 'st24', name: 'חזה עוף טרי', qty: 1, unit: 'ק"ג', store: 'super', dept: 'meat', estPrice: 44 },
-      { id: 'st25', name: 'כרעי עוף', qty: 1, unit: 'ק"ג', store: 'super', dept: 'meat', estPrice: 34 },
+      { id: 'st23', name: 'לחם פרוס מלא', qty: 1, unit: "יח'", store: 'super', dept: 'bakery', estPrice: 15 },
+      { id: 'st80', name: 'לחמניות', qty: 1, unit: 'חבילה', store: 'bakery', dept: 'bakery', estPrice: 16 },
+      { id: 'st81', name: 'טורטיות', qty: 1, unit: 'חבילה', store: 'super', dept: 'bakery', estPrice: 14 },
+      { id: 'st82', name: 'קרקרים / פתית', qty: 1, unit: 'חבילה', store: 'super', dept: 'bakery', estPrice: 12 },
+      { id: 'st83', name: 'פירורי לחם (פנקו / רגיל)', qty: 1, unit: 'חבילה', store: 'super', dept: 'bakery', estPrice: 10 },
+      { id: 'st84', name: 'בצק עלים / פילו קפוא', qty: 1, unit: 'חבילה', store: 'super', dept: 'bakery', estPrice: 18 },
+      { id: 'st85', name: 'עוגה לשבת / עוגיות', qty: 1, unit: "יח'", store: 'bakery', dept: 'bakery', estPrice: 28 },
+
+      // בשר, עוף ודגים (13)
+      { id: 'st24', name: 'חזה עוף', qty: 1.5, unit: 'ק"ג', store: 'super', dept: 'meat', estPrice: 60 },
+      { id: 'st25', name: 'כרעיים / שוקיים', qty: 1.5, unit: 'ק"ג', store: 'super', dept: 'meat', estPrice: 45 },
       { id: 'st26', name: 'בשר טחון', qty: 1, unit: 'ק"ג', store: 'super', dept: 'meat', estPrice: 55 },
       { id: 'st27', name: 'פילה סלמון', qty: 1, unit: 'ק"ג', store: 'super', dept: 'meat', estPrice: 85 },
-      // יבשים ומזווה (9)
-      { id: 'st28', name: 'אורז בסמטי', qty: 1, unit: 'ק"ג', store: 'super', dept: 'pantry', estPrice: 14 },
-      { id: 'st29', name: 'פסטה פנה', qty: 2, unit: 'חבילה', store: 'super', dept: 'pantry', estPrice: 14 },
-      { id: 'st30', name: 'פתיתים', qty: 1, unit: 'חבילה', store: 'super', dept: 'pantry', estPrice: 8 },
-      { id: 'st31', name: 'שמן זית', qty: 1, unit: 'ליטר', store: 'super', dept: 'pantry', estPrice: 42 },
-      { id: 'st32', name: 'שמן קנולה', qty: 1, unit: 'ליטר', store: 'super', dept: 'pantry', estPrice: 12 },
-      { id: 'st33', name: 'רסק עגבניות', qty: 2, unit: "יח'", store: 'super', dept: 'pantry', estPrice: 8 },
-      { id: 'st34', name: 'טחינה גולמית', qty: 1, unit: "יח'", store: 'super', dept: 'pantry', estPrice: 18 },
-      { id: 'st35', name: 'קפה / נס קפה', qty: 1, unit: "יח'", store: 'super', dept: 'pantry', estPrice: 26 },
-      { id: 'st36', name: 'טונה בקופסה', qty: 1, unit: 'חבילה', store: 'super', dept: 'pantry', estPrice: 24 },
-      // ניקיון, פארם ובית (9)
-      { id: 'st37', name: 'נייר טואלט', qty: 1, unit: 'חבילה', store: 'pharm', dept: 'cleaning', estPrice: 36 },
-      { id: 'st38', name: 'נייר סופג למטבח', qty: 1, unit: 'חבילה', store: 'super', dept: 'cleaning', estPrice: 16 },
-      { id: 'st39', name: 'שקיות אשפה', qty: 1, unit: 'חבילה', store: 'super', dept: 'cleaning', estPrice: 14 },
-      { id: 'st40', name: 'נוזל כלים', qty: 1, unit: "יח'", store: 'super', dept: 'cleaning', estPrice: 12 },
-      { id: 'st41', name: 'טבליות למדיח', qty: 1, unit: 'חבילה', store: 'pharm', dept: 'cleaning', estPrice: 38 },
-      { id: 'st42', name: 'ג׳ל כביסה', qty: 1, unit: "יח'", store: 'pharm', dept: 'cleaning', estPrice: 34 },
-      { id: 'st43', name: 'מרכך כביסה', qty: 1, unit: "יח'", store: 'pharm', dept: 'cleaning', estPrice: 22 },
-      { id: 'st44', name: 'אקונומיקה / חומר ניקוי', qty: 1, unit: "יח'", store: 'super', dept: 'cleaning', estPrice: 14 },
-      { id: 'st45', name: 'סבון ידיים / שמפו', qty: 1, unit: "יח'", store: 'pharm', dept: 'cleaning', estPrice: 18 },
-      { id: 'st46', name: 'פדים / תחבושות', qty: 1, unit: 'חבילה', store: 'pharm', dept: 'cleaning', estPrice: 22 },
-      { id: 'st47', name: 'פילה אמנון (מושט)', qty: 1, unit: 'ק"ג', store: 'super', dept: 'meat', estPrice: 42 },
-      { id: 'st48', name: 'דג דניס / לברק', qty: 2, unit: "יח'", store: 'super', dept: 'meat', estPrice: 68 },
-      { id: 'st49', name: 'דג סול / קציצות דג', qty: 1, unit: 'חבילה', store: 'super', dept: 'meat', estPrice: 38 },
-      { id: 'st50', name: 'קטשופ', qty: 1, unit: "יח'", store: 'super', dept: 'pantry', estPrice: 14 },
-      { id: 'st51', name: 'קוסקוס', qty: 1, unit: 'חבילה', store: 'super', dept: 'pantry', estPrice: 9 },
-      { id: 'st52', name: 'שקיות אוכל / סנדוויץ׳', qty: 1, unit: 'חבילה', store: 'super', dept: 'cleaning', estPrice: 11 }
+      { id: 'st28', name: 'טונה בשימורים (רביעייה)', qty: 1, unit: 'חבילה', store: 'super', dept: 'meat', estPrice: 24 },
+      { id: 'st86', name: 'שניצל עוף דק', qty: 1, unit: 'ק"ג', store: 'super', dept: 'meat', estPrice: 46 },
+      { id: 'st87', name: 'פרגיות', qty: 1, unit: 'ק"ג', store: 'super', dept: 'meat', estPrice: 58 },
+      { id: 'st88', name: 'עוף שלם לשבת', qty: 1, unit: "יח'", store: 'super', dept: 'meat', estPrice: 42 },
+      { id: 'st89', name: 'בשר לצלי / קוביות בקר', qty: 1, unit: 'ק"ג', store: 'super', dept: 'meat', estPrice: 75 },
+      { id: 'st90', name: 'הודו טחון / שווארמה הודו', qty: 1, unit: 'ק"ג', store: 'super', dept: 'meat', estPrice: 45 },
+      { id: 'st91', name: 'דג מושט / אמנון', qty: 1, unit: 'ק"ג', store: 'super', dept: 'meat', estPrice: 38 },
+      { id: 'st92', name: 'דג דניס / בורי', qty: 1, unit: 'ק"ג', store: 'super', dept: 'meat', estPrice: 68 },
+      { id: 'st93', name: 'קציצות / שניצל תירס (מקפיא)', qty: 1, unit: 'חבילה', store: 'super', dept: 'meat', estPrice: 28 },
+
+      // יבשים ומזווה (34)
+      { id: 'st29', name: 'אורז בסמטי', qty: 1, unit: 'ק"ג', store: 'super', dept: 'pantry', estPrice: 14 },
+      { id: 'st30', name: 'פסטה / ספגטי', qty: 2, unit: 'חבילה', store: 'super', dept: 'pantry', estPrice: 14 },
+      { id: 'st31', name: 'קמח לבן / מלא', qty: 1, unit: 'ק"ג', store: 'super', dept: 'pantry', estPrice: 8 },
+      { id: 'st32', name: 'סוכר', qty: 1, unit: 'ק"ג', store: 'super', dept: 'pantry', estPrice: 6 },
+      { id: 'st33', name: 'שמן זית', qty: 1, unit: 'בקבוק', store: 'super', dept: 'pantry', estPrice: 38 },
+      { id: 'st34', name: 'שמן קנולה', qty: 1, unit: 'בקבוק', store: 'super', dept: 'pantry', estPrice: 12 },
+      { id: 'st35', name: 'רסק עגבניות', qty: 4, unit: "יח'", store: 'super', dept: 'pantry', estPrice: 12 },
+      { id: 'st36', name: 'טחינה גולמית', qty: 1, unit: "יח'", store: 'super', dept: 'pantry', estPrice: 18 },
+      { id: 'st37', name: 'קפה / נס קפה', qty: 1, unit: "יח'", store: 'super', dept: 'pantry', estPrice: 28 },
+      { id: 'st38', name: 'תה / חליטות', qty: 1, unit: 'חבילה', store: 'super', dept: 'pantry', estPrice: 15 },
+      { id: 'st39', name: 'דבש / סילאן', qty: 1, unit: "יח'", store: 'super', dept: 'pantry', estPrice: 22 },
+      { id: 'st40', name: 'שיבולת שועל', qty: 1, unit: 'חבילה', store: 'super', dept: 'pantry', estPrice: 12 },
+      { id: 'st41', name: 'מלח / פלפל / תבלינים', qty: 1, unit: "יח'", store: 'super', dept: 'pantry', estPrice: 14 },
+      { id: 'st94', name: 'פתיתים / קוסקוס', qty: 2, unit: 'חבילה', store: 'super', dept: 'pantry', estPrice: 14 },
+      { id: 'st95', name: 'בורגול / קינואה', qty: 1, unit: 'חבילה', store: 'super', dept: 'pantry', estPrice: 16 },
+      { id: 'st96', name: 'עדשים כתומות / ירוקות', qty: 1, unit: 'חבילה', store: 'super', dept: 'pantry', estPrice: 10 },
+      { id: 'st97', name: 'גרגירי חומוס / שעועית (שימורים או יבש)', qty: 2, unit: "יח'", store: 'super', dept: 'pantry', estPrice: 12 },
+      { id: 'st98', name: 'תירס מתוק בשימורים', qty: 2, unit: "יח'", store: 'super', dept: 'pantry', estPrice: 12 },
+      { id: 'st99', name: 'עגבניות מרוסקות (שימורים)', qty: 2, unit: "יח'", store: 'super', dept: 'pantry', estPrice: 14 },
+      { id: 'st100', name: 'זיתים / מלפפונים חמוצים', qty: 1, unit: "יח'", store: 'super', dept: 'pantry', estPrice: 12 },
+      { id: 'st101', name: 'רוטב סויה / טריאקי / צ׳ילי', qty: 1, unit: 'בקבוק', store: 'super', dept: 'pantry', estPrice: 15 },
+      { id: 'st102', name: 'קטשופ / חרדל / מיונז מפוסטר', qty: 1, unit: "יח'", store: 'super', dept: 'pantry', estPrice: 14 },
+      { id: 'st103', name: 'חומץ / מיץ לימון משומר', qty: 1, unit: 'בקבוק', store: 'super', dept: 'pantry', estPrice: 8 },
+      { id: 'st104', name: 'שקדים / אגוזי מלך / קשיו', qty: 1, unit: 'חבילה', store: 'super', dept: 'pantry', estPrice: 24 },
+      { id: 'st105', name: 'תמרים מג׳הול', qty: 1, unit: 'חבילה', store: 'mishnat', dept: 'pantry', estPrice: 22 },
+      { id: 'st106', name: 'חמאת בוטנים / ממרח שוקולד', qty: 1, unit: "יח'", store: 'super', dept: 'pantry', estPrice: 18 },
+      { id: 'st107', name: 'קורנפלקס / גרנולה', qty: 1, unit: 'חבילה', store: 'super', dept: 'pantry', estPrice: 20 },
+      { id: 'st108', name: 'אבקת אפייה / סוכר וניל / שמרים', qty: 1, unit: 'חבילה', store: 'super', dept: 'pantry', estPrice: 9 },
+      { id: 'st109', name: 'קקאו / שוקולד מריר לאפייה', qty: 1, unit: 'חבילה', store: 'super', dept: 'pantry', estPrice: 14 },
+      { id: 'st110', name: 'פפריקה / כמון / כורכום / אורגנו', qty: 1, unit: "יח'", store: 'super', dept: 'pantry', estPrice: 12 },
+      { id: 'st111', name: 'מיץ ענבים תירוש (לקידוש)', qty: 1, unit: 'בקבוק', store: 'super', dept: 'pantry', estPrice: 16 },
+      { id: 'st112', name: 'שישיית מים מינרליים / סודה', qty: 1, unit: 'שישייה', store: 'super', dept: 'pantry', estPrice: 16 },
+      { id: 'st113', name: 'אפונה / שעועית ירוקה קפואה', qty: 1, unit: 'שקית', store: 'super', dept: 'pantry', estPrice: 16 },
+      { id: 'st114', name: 'פופקורן / בייגלה / חטיפים', qty: 2, unit: 'חבילה', store: 'super', dept: 'pantry', estPrice: 14 },
+
+      // ניקיון ופארם (22)
+      { id: 'st42', name: 'נייר טואלט', qty: 1, unit: 'חבילה', store: 'super', dept: 'cleaning', estPrice: 36 },
+      { id: 'st43', name: 'מגבות נייר למטבח', qty: 1, unit: 'חבילה', store: 'super', dept: 'cleaning', estPrice: 18 },
+      { id: 'st44', name: 'סבון כלים', qty: 1, unit: "יח'", store: 'super', dept: 'cleaning', estPrice: 12 },
+      { id: 'st45', name: 'נוזל כביסה', qty: 1, unit: "יח'", store: 'super', dept: 'cleaning', estPrice: 34 },
+      { id: 'st46', name: 'מרכך כביסה', qty: 1, unit: "יח'", store: 'super', dept: 'cleaning', estPrice: 19 },
+      { id: 'st47', name: 'שקיות אשפה', qty: 1, unit: 'חבילה', store: 'super', dept: 'cleaning', estPrice: 15 },
+      { id: 'st48', name: 'אקונומיקה / מנקה אסלות', qty: 1, unit: "יח'", store: 'super', dept: 'cleaning', estPrice: 14 },
+      { id: 'st49', name: 'מגבונים לחים', qty: 2, unit: 'חבילה', store: 'pharma', dept: 'cleaning', estPrice: 16 },
+      { id: 'st50', name: 'שמפו ומרכך', qty: 1, unit: "יח'", store: 'pharma', dept: 'cleaning', estPrice: 24 },
+      { id: 'st51', name: 'משחת שיניים', qty: 1, unit: "יח'", store: 'pharma', dept: 'cleaning', estPrice: 14 },
+      { id: 'st52', name: 'סבון רחצה / ידיים', qty: 1, unit: "יח'", store: 'pharma', dept: 'cleaning', estPrice: 15 },
+      { id: 'st115', name: 'נוזל לשטיפת רצפות', qty: 1, unit: "יח'", store: 'super', dept: 'cleaning', estPrice: 18 },
+      { id: 'st116', name: 'ספריי חלונות / משטחים', qty: 1, unit: "יח'", store: 'super', dept: 'cleaning', estPrice: 14 },
+      { id: 'st117', name: 'טבליות למדיח', qty: 1, unit: 'חבילה', store: 'super', dept: 'cleaning', estPrice: 38 },
+      { id: 'st118', name: 'סקוץ׳ / ספוג לכלים', qty: 1, unit: 'חבילה', store: 'super', dept: 'cleaning', estPrice: 10 },
+      { id: 'st119', name: 'מטליות מיקרופייבר / סמרטוט רצפה', qty: 1, unit: 'חבילה', store: 'super', dept: 'cleaning', estPrice: 14 },
+      { id: 'st120', name: 'מסיר כתמים לכביסה', qty: 1, unit: "יח'", store: 'super', dept: 'cleaning', estPrice: 22 },
+      { id: 'st121', name: 'דאודורנט', qty: 1, unit: "יח'", store: 'pharma', dept: 'cleaning', estPrice: 18 },
+      { id: 'st122', name: 'טישו / ממחטות אף', qty: 1, unit: 'חבילה', store: 'pharma', dept: 'cleaning', estPrice: 12 },
+      { id: 'st123', name: 'מקלות אוזניים / צמר גפן', qty: 1, unit: 'חבילה', store: 'pharma', dept: 'cleaning', estPrice: 10 },
+      { id: 'st124', name: 'מברשות שיניים / חוט דנטלי', qty: 1, unit: "יח'", store: 'pharma', dept: 'cleaning', estPrice: 18 },
+      { id: 'st125', name: 'קרם גוף / קרם ידיים', qty: 1, unit: "יח'", store: 'pharma', dept: 'cleaning', estPrice: 24 },
+
+      // טמבוריה ובית / שבת ושונות (10)
+      { id: 'st126', name: 'נרות שבת / נרונים', qty: 1, unit: 'חבילה', store: 'super', dept: 'misc', estPrice: 15 },
+      { id: 'st127', name: 'נייר אפייה', qty: 1, unit: 'חבילה', store: 'super', dept: 'misc', estPrice: 12 },
+      { id: 'st128', name: 'נייר כסף / ניילון נצמד', qty: 1, unit: "יח'", store: 'super', dept: 'misc', estPrice: 14 },
+      { id: 'st129', name: 'שקיות אוכל / זיפלוק', qty: 1, unit: 'חבילה', store: 'super', dept: 'misc', estPrice: 10 },
+      { id: 'st130', name: 'תבניות אלומיניום חד־פעמי', qty: 1, unit: 'חבילה', store: 'super', dept: 'misc', estPrice: 16 },
+      { id: 'st131', name: 'מפת שולחן / מפיות לשבת', qty: 1, unit: 'חבילה', store: 'super', dept: 'misc', estPrice: 14 },
+      { id: 'st132', name: 'כוסות / צלחות חד־פעמי (לשבת/אירוח)', qty: 1, unit: 'חבילה', store: 'super', dept: 'misc', estPrice: 15 },
+      { id: 'st133', name: 'סוללות AA / AAA', qty: 1, unit: 'חבילה', store: 'hardware', dept: 'hardware_home', estPrice: 18 },
+      { id: 'st134', name: 'נורה לבית', qty: 1, unit: "יח'", store: 'hardware', dept: 'hardware_home', estPrice: 20 },
+      { id: 'st135', name: 'כפפות חד־פעמיות למטבח/ניקיון', qty: 1, unit: 'חבילה', store: 'super', dept: 'cleaning', estPrice: 16 }
     ];
 
     const CHORE_CATALOG = [
@@ -660,6 +764,9 @@
       pregnancyViewWeek: null,
       pregnancyEditingDates: false,
       pregnancyTriFilter: 'all',
+      pregnancyFoodQuery: '',
+      pregnancyFoodCat: 'all',
+      pregnancyDailyOffset: 0,
       gcalEmbedMode: 'MONTH',
       gcalEnabledIds: ['family', 'partner1', 'partner2', 'holidays'],
       googleSyncedEvents: [],
@@ -1030,7 +1137,20 @@
     function getBookColor(id) { return BOOK_COLORS.find(c => c.id === id) || BOOK_COLORS[0]; }
     function getIdeaCat(id) { return IDEA_CATEGORIES.find(c => c.id === id) || IDEA_CATEGORIES[0]; }
     function getCalCat(id) { return CALENDAR_CATEGORIES.find(c => c.id === id) || CALENDAR_CATEGORIES[0]; }
-    function getStaples() { return Array.isArray(state.householdMeta.staples) ? state.householdMeta.staples : DEFAULT_STAPLES; }
+    function getStaples() {
+      const saved = Array.isArray(state.householdMeta.staples) ? state.householdMeta.staples : [];
+      if (!saved.length) return DEFAULT_STAPLES;
+      const seen = new Set(saved.map(s => normalizeShopName(s.name)));
+      const merged = saved.slice();
+      DEFAULT_STAPLES.forEach(ds => {
+        const k = normalizeShopName(ds.name);
+        if (!seen.has(k)) {
+          seen.add(k);
+          merged.push(ds);
+        }
+      });
+      return merged;
+    }
     function getBudgets() { return Object.assign({}, DEFAULT_BUDGETS, state.householdMeta.categoryBudgets || {}); }
     function getData(col) { return (state.raw[col] || []).filter(i => i.householdId === state.householdId); }
 
@@ -1946,11 +2066,12 @@
         const p = tabPastelMap[btn.dataset.desktopTab] || tabPastelMap.today;
         btn.className = `desktop-nav-btn whitespace-nowrap flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-bold transition ${isActive ? p.desktop : 'text-stone-600 hover:text-stone-900 hover:bg-white/60'}`;
       });
-      const pregBtn = document.getElementById('header-pregnancy-btn');
-      if (pregBtn) {
-        if (state.activeTab === 'pregnancy') pregBtn.classList.add('ring-2', 'ring-rose-400', 'shadow-sm');
-        else pregBtn.classList.remove('ring-2', 'ring-rose-400', 'shadow-sm');
-      }
+      ['header-pregnancy-btn', 'header-pregnancy-btn-mobile'].forEach(id => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        if (state.activeTab === 'pregnancy') b.classList.add('ring-2', 'ring-rose-400', 'shadow-sm');
+        else b.classList.remove('ring-2', 'ring-rose-400', 'shadow-sm');
+      });
     }
 
     function setBadge(mobileId, desktopSelector, count) {
@@ -2570,7 +2691,9 @@
       weeksHub: 'https://www.maccabi4u.co.il/maccabi_circles/pregnancy-and-birth/pregnancy-weeks/',
       testsHub: 'https://www.maccabi4u.co.il/maccabi_circles/pregnancy-and-birth/pregnancy_birth/tests/',
       calculator: 'https://www.maccabi4u.co.il/maccabi_circles/pregnancy-and-birth/pregnancy_birth/pregnancy_calculator/',
-      clalitPodcastSpotify: 'https://open.spotify.com/episode/0NBwAwbD6oBwtRfNQpYJuF'
+      clalitPodcastSpotify: 'https://open.spotify.com/episode/0NBwAwbD6oBwtRfNQpYJuF',
+      mohFoodSafety: 'https://me.health.gov.il/parenting/family-planning/healthy-pregnancy/healthy-lifestyle/food-safety/',
+      mohNutrition: 'https://me.health.gov.il/parenting/family-planning/healthy-pregnancy/healthy-lifestyle/nutrition/'
     };
 
     const MACCABI_PREGNANCY_TESTS = [
@@ -2637,6 +2760,183 @@
       42: { size: 'אבטיח גדול 🍉', baby: 'הריון עודף — הצוות הרפואי עוקב מקרוב אחר שלום העובר ומוכנות הגוף ללידה.', mom: 'מעקב צמוד והתייעצות עם הרופא/ה לגבי המשך מעקב או השראת לידה. לידה קלה ובידיים מלאות!' }
     };
 
+    const PREGNANCY_DAILY_CARDS = [
+      { kind: 'fact', badge: '🧠 עובדה מרתקת', bg: 'from-sky-50 to-indigo-50/80 border-sky-200/80', text: 'במהלך ההריון נפח הדם בגוף שלך גדל בכ־40% עד 50% כדי להזין את העובר ואת השליה — הגוף שלך עובד שעות נוספות בפלא אמיתי!' },
+      { kind: 'positive', badge: '💛 מילה טובה להיום', bg: 'from-amber-50 to-rose-50/80 border-amber-200/80', text: 'את בונה אדם חדש לגמרי, תא אחרי תא. גם ימים שבהם "רק נחת" הם ימים שבהם עשית עבודה אדירה.' },
+      { kind: 'tip', badge: '💡 טיפ קטן להיום', bg: 'from-emerald-50 to-teal-50/80 border-emerald-200/80', text: 'שמרי ליד המיטה או בתיק בקבוק מים זמין — שתייה של כ־2 ליטר מים ביום עוזרת להפחית עייפות, בחילות והתכווצויות.' },
+      { kind: 'fact', badge: '🧠 עובדה מרתקת', bg: 'from-sky-50 to-indigo-50/80 border-sky-200/80', text: 'כבר סביב השליש השני העובר שומע את פעימות הלב שלך ואת הקול שלך, ולומד לזהות אותו עוד לפני הלידה.' },
+      { kind: 'positive', badge: '💛 מילה טובה להיום', bg: 'from-amber-50 to-rose-50/80 border-amber-200/80', text: 'מותר להתעייף, מותר להאט קצב ומותר לבקש עזרה — זה הזמן שלך להתפנק ולהקשיב לגוף.' },
+      { kind: 'tip', badge: '💡 טיפ קטן להיום', bg: 'from-emerald-50 to-teal-50/80 border-emerald-200/80', text: 'ארוחות קטנות ותכופות כל 2–3 שעות שומרות על רמת סוכר יציבה ומקלות משמעותית על בחילות וצרבות.' },
+      { kind: 'fact', badge: '🧠 עובדה מרתקת', bg: 'from-sky-50 to-indigo-50/80 border-sky-200/80', text: 'העובר טועם בעדינות את הטעמים של האוכל שאת אוכלת דרך מי השפיר — כך הוא נחשף לטעמי הבית כבר מהבטן!' },
+      { kind: 'positive', badge: '💛 מילה טובה להיום', bg: 'from-amber-50 to-rose-50/80 border-amber-200/80', text: 'כל שבוע שעובר מקרב אתכם בעוד צעד לרגע המרגש שבו תחזיקו את הפלא הקטן שלכם בידיים.' },
+      { kind: 'tip', badge: '💡 טיפ קטן להיום', bg: 'from-emerald-50 to-teal-50/80 border-emerald-200/80', text: 'כרית קטנה בין הברכיים בזמן שינה על הצד מקלה מאוד על לחץ בגב התחתון ובאגן.' },
+      { kind: 'fact', badge: '🧠 עובדה מרתקת', bg: 'from-sky-50 to-indigo-50/80 border-sky-200/80', text: 'השליה היא האיבר הזמני המופלא היחיד שגוף האדם יודע לייצר מאפס — והיא מעבירה חמצן, מזון ונוגדנים לעובר.' },
+      { kind: 'positive', badge: '💛 מילה טובה להיום', bg: 'from-amber-50 to-rose-50/80 border-amber-200/80', text: 'אין דרך אחת "מושלמת" להרגיש בהריון. כל רגש — שמחה, התרגשות או עייפות — הוא טבעי ומובן לגמרי.' },
+      { kind: 'tip', badge: '💡 טיפ קטן להיום', bg: 'from-emerald-50 to-teal-50/80 border-emerald-200/80', text: 'שילוב של מזון עשיר בברזל (כמו קטניות או בשר) עם ויטמין C (כמו פלפל אדום או לימון) משפר את ספיגת הברזל.' },
+      { kind: 'fact', badge: '🧠 עובדה מרתקת', bg: 'from-sky-50 to-indigo-50/80 border-sky-200/80', text: 'כבר מהשבוע ה־13 לעובר יש טביעות אצבעות ייחודיות משלו — שלא ישתנו במשך כל חייו.' },
+      { kind: 'positive', badge: '💛 מילה טובה להיום', bg: 'from-amber-50 to-rose-50/80 border-amber-200/80', text: 'אתם צוות מנצח! קחו לעצמכם היום כמה דקות של שקט ביחד, בלי משימות ובלי מסכים.' },
+      { kind: 'tip', badge: '💡 טיפ קטן להיום', bg: 'from-emerald-50 to-teal-50/80 border-emerald-200/80', text: 'הליכה קלילה של 15–20 דקות באוויר הפתוח משפרת את זרימת הדם, מצב הרוח והשינה בלילה.' },
+      { kind: 'fact', badge: '🧠 עובדה מרתקת', bg: 'from-sky-50 to-indigo-50/80 border-sky-200/80', text: 'העובר מתאמן בתוך הרחם על הבעות פנים, מציצת אגודל ואפילו פיהוקים ושיהוקים קטנים.' },
+      { kind: 'positive', badge: '💛 מילה טובה להיום', bg: 'from-amber-50 to-rose-50/80 border-amber-200/80', text: 'הגוף שלך חכם להפליא — תסמכי עליו, תתני לו מנוחה כשהוא מבקש, ותחייכי לעצמך היום.' },
+      { kind: 'tip', badge: '💡 טיפ קטן להיום', bg: 'from-emerald-50 to-teal-50/80 border-emerald-200/80', text: 'כשקמים משכיבה, כדאי קודם להסתובב על הצד ורק אז להתיישב לאט — זה שומר על הגב ומונע סחרחורת.' },
+      { kind: 'fact', badge: '🧠 עובדה מרתקת', bg: 'from-sky-50 to-indigo-50/80 border-sky-200/80', text: 'חוש הריח מתחדד מאוד בהריון בזכות העלייה בהורמונים — זו אחת הסיבות שפתאום ריחות מסוימים מורגשים חזק יותר.' },
+      { kind: 'positive', badge: '💛 מילה טובה להיום', bg: 'from-amber-50 to-rose-50/80 border-amber-200/80', text: 'בעזרת ה׳, בידיים מלאות ובבריאות — כל יום שעובר הוא עוד מתנה בדרך אל הרגע הגדול.' },
+      { kind: 'tip', badge: '💡 טיפ קטן להיום', bg: 'from-emerald-50 to-teal-50/80 border-emerald-200/80', text: 'אם יש צרבת בערב, כדאי לאכול ארוחת ערב קלה לפחות שעתיים לפני השינה ולישון עם הגבהה קלה לראש.' },
+      { kind: 'fact', badge: '🧠 עובדה מרתקת', bg: 'from-sky-50 to-indigo-50/80 border-sky-200/80', text: 'שתי מנות דג מבושל בשבוע (כמו סלמון אפוי או מושט) מספקות אומגה 3 שחשובה מאוד להתפתחות המוח והראייה של העובר.' },
+      { kind: 'positive', badge: '💛 מילה טובה להיום', bg: 'from-amber-50 to-rose-50/80 border-amber-200/80', text: 'הלב הקטן שפועם בתוכך כבר מרגיש את הרוגע, החום והאהבה שלכם.' },
+      { kind: 'tip', badge: '💡 טיפ קטן להיום', bg: 'from-emerald-50 to-teal-50/80 border-emerald-200/80', text: 'חופן קטן של שקדים טבעיים או יוגורט עם פרי יכולים להיות נשנוש מושלם ועשיר בסידן בין הארוחות.' }
+    ];
+
+    const PREGNANCY_FOOD_GUIDE = [
+      { id: 'sushi', name: 'סושי (דג נא / צמחוני ממסעדה)', cat: 'fish', status: 'avoid', keywords: 'סושי דג נא אצות רול צמחוני מסעדה', note: 'לא מומלץ במסעדות — גם סושי צמחוני מוכן על אותם משטחים של דג נא (חשש לליסטריה). סושי צמחוני ביתי ונקי — מותר.' },
+      { id: 'smoked_salmon', name: 'סלמון מעושן / לקס / הרינג / לקרדה', cat: 'fish', status: 'avoid', keywords: 'סלמון מעושן לקס הרינג לקרדה מטיאס דג כבוש', note: 'דגים מעושנים או כבושים שלא עברו בישול עלולים להכיל ליסטריה — יש להימנע. סלמון אפוי/מבושל היטב מותר ומומלץ!' },
+      { id: 'cooked_fish', name: 'דגים מבושלים (סלמון אפוי, מושט, דניס, בורי)', cat: 'fish', status: 'safe', keywords: 'סלמון אפוי מושט אמנון דניס בורי לברק דג מבושל אומגה', note: 'מותר ומומלץ מאוד! 2–3 מנות דג מבושל בשבוע מספקות אומגה 3 חשובה לעובר.' },
+      { id: 'canned_tuna', name: 'טונה בהירה מקופסת שימורים', cat: 'fish', status: 'safe', keywords: 'טונה שימורים סלט טונה קופסה', note: 'מותר לפי משרד הבריאות כחלק מגיוון הדגים השבועי. להימנע מסטייק טונה אדומה/לבנה (עתירת כספית).' },
+      { id: 'mercury_fish', name: 'דגים גדולים עתירי כספית (סטייק טונה, דג חרב, מקרל גדול)', cat: 'fish', status: 'avoid', keywords: 'סטייק טונה אדומה לבנה מקרל דג חרב כספית', note: 'עלולים להכיל רמות גבוהות של כספית המזיקה להתפתחות העובר — מומלץ להימנע.' },
+
+      { id: 'hard_egg', name: 'ביצה קשה / חביתה / שקשוקה עשויה היטב', cat: 'meat', status: 'safe', keywords: 'ביצה קשה חביתה מקושקשת שקשוקה אומלט', note: 'מותר ומומלץ, כל עוד גם החלבון וגם החלמון מבושלים ויציבים לגמרי.' },
+      { id: 'soft_egg', name: 'ביצה רכה / ביצת עין / טירמיסו / מוס ביתי', cat: 'meat', status: 'avoid', keywords: 'ביצת עין רכה עלומה בנדיקט טירמיסו מוס קציפה הולנדייז איולי קיסר', note: 'חשש לסלמונלה בביצים שלא בושלו לגמרי. כולל רטבים ביתיים עם ביצה נאה כמו איולי ורוטב קיסר.' },
+      { id: 'mayo_krembo', name: 'מיונז תעשייתי מפוסטר / קרמבו', cat: 'meat', status: 'safe', keywords: 'מיונז קרמבו רוטב שום תעשייתי סופר', note: 'מותר! מיונז תעשייתי (מהסופר) וקרמבו עשויים מביצים שעברו פסטור. ממיונז ביתי יש להימנע.' },
+      { id: 'cooked_meat', name: 'עוף, הודו ובשר בקר מבושלים היטב (Well Done)', cat: 'meat', status: 'safe', keywords: 'עוף שניצל הודו בשר קציצות המבורגר סטייק מבושל', note: 'מותר ומומלץ (מקור מצוין לחלבון וברזל) — בתנאי שאין חלקים ורודים או נאים.' },
+      { id: 'raw_meat', name: 'סטייק מדיום / רייר / קרפצ׳ו / טרטר', cat: 'meat', status: 'avoid', keywords: 'סטייק מדיום רייר קרפצו טרטר בשר נא', note: 'בשר שלא בושל עד הסוף עלול להכיל טוקסופלזמה או ליסטריה — יש לבקש תמיד Well Done.' },
+      { id: 'deli_meat', name: 'פסטרמה, סלמי ונקניקים קרים', cat: 'meat', status: 'caution', keywords: 'פסטרמה נקניק סלמי נקניקיות בשר קר', note: 'אסור לאכול קר מהמקרר (חשש ליסטריה). אם מחממים היטב על מחבת/טוסט/בישול עד שרותח — מותר.' },
+      { id: 'liver', name: 'כבד עוף / בקר / פטה כבד', cat: 'meat', status: 'avoid', keywords: 'כבד עוף בקר פטה כבד קצוץ', note: 'מכיל כמות גבוהה מאוד של ויטמין A — מומלץ להימנע או להמעיט ככל הניתן בהריון.' },
+
+      { id: 'pasteurized_dairy', name: 'חלב מפוסטר, יוגורט, קוטג׳, גבינה לבנה וצהובה', cat: 'dairy', status: 'safe', keywords: 'חלב יוגורט קוטג גבינה לבנה צהובה שמנת מוצרלה ריקוטה סידן', note: 'מותר ומומלץ מאוד! מקור מצוין לסידן — ודאי שעל האריזה כתוב "מפוסטר".' },
+      { id: 'brine_cheese', name: 'גבינות במי מלח (בולגרית, פטה, צפתית)', cat: 'dairy', status: 'caution', keywords: 'בולגרית פטה צפתית חלומי מלוחה מים', note: 'אסור קר ישר מהקופסה (מי המלח עלולים להכיל ליסטריה). מותר לאחר בישול או אפייה יסודית (כמו בפשטידה או טוסט חם).' },
+      { id: 'mold_cheese', name: 'גבינות עובש (ברי, קממבר, רוקפור) וחלב לא מפוסטר', cat: 'dairy', status: 'avoid', keywords: 'ברי קממבר רוקפור גורגונזולה עובש חלב לא מפוסטר עיזים', note: 'עלולות להכיל חיידק ליסטריה — יש להימנע לאורך כל ההריון.' },
+      { id: 'ice_cream', name: 'גלידה רגילה (מפוסטרת) לעומת גלידה אמריקאית', cat: 'dairy', status: 'caution', keywords: 'גלידה אמריקאית פרוזן יוגורט ארטיק שלגון', note: 'גלידה ארוזה/גלידרייה מביצים מפוסטרות — מותר. גלידה אמריקאית ופרוזן יוגורט ממכונה — להימנע (חשש לחיידקים במכונה).' },
+
+      { id: 'fruits_veg', name: 'פירות וירקות טריים (שטופים היטב)', cat: 'salads', status: 'safe', keywords: 'פירות ירקות תפוח אבטיח תות בננה עגבניה מלפפון אבוקדו סלט ביתי', note: 'מותר ומומלץ מאוד! לשטוף היטב במים זורמים לפני האכילה ולאכול בסמוך לחיתוך.' },
+      { id: 'hummus_salads', name: 'חומוס, טחינה וסלטים קנויים (מהסופר/מסעדה)', cat: 'salads', status: 'caution', keywords: 'חומוס טחינה חצילים מטבוחה סלטים קנויים מסעדה', note: 'סלטים קנויים מצוננים עלולים להכיל ליסטריה — עדיף להימנע. חומוס/טחינה/סלט שהכנתם בבית ונאכלים תוך יומיים — מותר ומומלץ!' },
+      { id: 'sprouts', name: 'נבטים טריים (אלפלפא, נבטים סיניים)', cat: 'salads', status: 'caution', keywords: 'נבטים אלפלפא סיניים מוקפץ', note: 'אסור לאכול טריים (קשה לשטוף חיידקים מהם). מותר רק אחרי בישול/הקפצה יסודית.' },
+      { id: 'honey', name: 'דבש מפוסטר', cat: 'salads', status: 'safe', keywords: 'דבש מתוק תה דבש', note: 'מותר לאם בהריון! (האיסור על דבש חל רק על תינוקות מתחת לגיל שנה).' },
+      { id: 'nuts_legumes', name: 'אגוזים, שקדים, קטניות ודגנים מלאים', cat: 'salads', status: 'safe', keywords: 'אגוזים שקדים עדשים שעועית קינואה שיבולת שועל לחם מלא', note: 'מותר ומומלץ מאוד — עשירים בסיבים, ברזל, סידן וחלבון צמחי.' },
+
+      { id: 'water', name: 'מים', cat: 'drinks', status: 'safe', keywords: 'מים שתיה סודה', note: 'מותר ומומלץ מאוד — כ־2 ליטר ביום (מפחית התייבשות, עייפות וסיכון לצירים מוקדמים).' },
+      { id: 'caffeine', name: 'קפה, תה רגיל, קולה ושוקולד (קפאין)', cat: 'drinks', status: 'caution', keywords: 'קפה נס הפוך אספרסו תה קולה שוקולד קפאין', note: 'מותר בהגבלה: משרד הבריאות ממליץ להגביל קפאין (עד כ־2–3 כוסות קפה/תה ביום, כ־150–200 מ״ג קפאין ליום כולל שוקולד וקולה).' },
+      { id: 'alcohol', name: 'אלכוהול (יין, בירה, קוקטיילים)', cat: 'drinks', status: 'avoid', keywords: 'אלכוהול יין בירה קידוש תירוש וויסקי', note: 'אסור לחלוטין לאורך כל ההריון (אין כמות בטוחה). בקידוש — לשתות מיץ ענבים (תירוש).' },
+      { id: 'fresh_juice', name: 'מיצים סחוטים מדוכן/מסעדה (לא מפוסטרים)', cat: 'drinks', status: 'caution', keywords: 'מיץ תפוזים רימונים סחוט דוכן שייק', note: 'מדוכן/מסעדה עדיף להימנע (חשש לחיידקים). מיץ סחוט בבית מפירות שטופים היטב או מיץ מפוסטר — מותר.' },
+      { id: 'ginger_lemon', name: 'ג׳ינג׳ר (זנגוויל) ולימון', cat: 'drinks', status: 'safe', keywords: 'גינגר זנגוויל לימון תה בחילות', note: 'מותר ויכול להקל מאוד על בחילות (למשל תה עם מעט ג׳ינג׳ר מגורד ולימון).' },
+      { id: 'herbs_mint', name: 'נענע, מרווה וחליטות צמחי מרפא', cat: 'drinks', status: 'caution', keywords: 'נענע מרווה לואיזה קמומיל צמחים חליטה קינמון', note: 'להימנע מצריכה גדולה של מרווה ונענע (נענע עלולה להחמיר צרבת/בחילה) ומצמחי מרפא ללא התייעצות. מעט תיבול באוכל תקין.' },
+      { id: 'sweeteners', name: 'ממתיקים מלאכותיים (דיאט / זירו)', cat: 'drinks', status: 'caution', keywords: 'דיאט זירו ממתיק סוכרזית סטיביה', note: 'מומלץ לצמצם ככל האפשר במהלך ההריון וההנקה לפי הנחיות משרד הבריאות.' }
+    ];
+
+    function getTodayDailyPregnancyCard() {
+      const d = new Date();
+      const startOfYear = new Date(d.getFullYear(), 0, 0);
+      const dayOfYear = Math.floor((d - startOfYear) / 86400000);
+      const idx = (dayOfYear + (state.pregnancyDailyOffset || 0)) % PREGNANCY_DAILY_CARDS.length;
+      return PREGNANCY_DAILY_CARDS[(idx + PREGNANCY_DAILY_CARDS.length) % PREGNANCY_DAILY_CARDS.length];
+    }
+
+    function nextDailyPregnancyCard() {
+      state.pregnancyDailyOffset = (state.pregnancyDailyOffset || 0) + 1;
+      const box = document.getElementById('preg-daily-card-box');
+      if (box) {
+        box.innerHTML = renderDailyPregnancyCardInner();
+        refreshIcons(box);
+      } else {
+        renderActiveTab();
+      }
+    }
+
+    function renderDailyPregnancyCardInner() {
+      const card = getTodayDailyPregnancyCard();
+      return `
+        <div class="p-4 sm:p-5 rounded-3xl bg-gradient-to-l ${card.bg} border shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1.5 min-w-0">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/90 border border-stone-200/70 text-[11px] font-extrabold text-stone-800">${card.badge}</span>
+            <p class="text-sm font-bold text-stone-800 leading-relaxed">${esc(card.text)}</p>
+          </div>
+          <button type="button" onclick="nextDailyPregnancyCard()"
+            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-2xl bg-white/90 hover:bg-white border border-stone-200/80 text-stone-700 text-xs font-extrabold transition shrink-0 whitespace-nowrap shadow-xs">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span>עוד אחד</span>
+          </button>
+        </div>`;
+    }
+
+    function setPregnancyFoodCat(cat) {
+      state.pregnancyFoodCat = cat;
+      updatePregnancyFoodResultsDom();
+      document.querySelectorAll('.preg-food-cat-btn').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = `preg-food-cat-btn px-3 py-1.5 rounded-full text-xs font-extrabold border transition ${
+          active ? 'bg-teal-600 text-white border-teal-600 shadow-xs' : 'bg-white text-stone-600 border-stone-200 hover:bg-teal-50'
+        }`;
+      });
+    }
+
+    function onPregnancyFoodSearchInput(val) {
+      state.pregnancyFoodQuery = val || '';
+      updatePregnancyFoodResultsDom();
+    }
+
+    function quickAskPregnancyFood(term) {
+      state.pregnancyFoodQuery = term;
+      state.pregnancyFoodCat = 'all';
+      const inp = document.getElementById('preg-food-search-input');
+      if (inp) inp.value = term;
+      setPregnancyFoodCat('all');
+    }
+
+    function renderPregnancyFoodResultsHtml() {
+      const q = (state.pregnancyFoodQuery || '').trim().toLowerCase();
+      const cat = state.pregnancyFoodCat || 'all';
+      const matches = PREGNANCY_FOOD_GUIDE.filter(item => {
+        if (cat !== 'all' && item.cat !== cat) return false;
+        if (!q) return true;
+        const hay = `${item.name} ${item.keywords} ${item.note}`.toLowerCase();
+        return q.split(/\s+/).every(tok => hay.includes(tok));
+      });
+
+      if (!matches.length) {
+        return `
+          <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-center space-y-2">
+            <p class="text-xs sm:text-sm font-extrabold text-stone-800">לא מצאנו בדיוק "${esc(state.pregnancyFoodQuery)}" ברשימה המקוצרת</p>
+            <p class="text-xs text-stone-600 leading-relaxed">כלל אצבע של משרד הבריאות: מזון מבושל היטב, מפוסטר ושטוף היטב הוא לרוב בטוח; להימנע ממזון נא, לא מפוסטר, סלטים קנויים ואלכוהול.</p>
+            <a href="${MACCABI_PREGNANCY_URLS.mohFoodSafety}" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 text-xs font-extrabold text-teal-700 hover:underline">
+              <span>בדיקה במדריך משרד הבריאות</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>`;
+      }
+
+      const shown = q ? matches : matches.slice(0, 8);
+      const statusMeta = {
+        safe:    { label: '✅ מותר', cls: 'bg-emerald-100 text-emerald-900 border-emerald-200', card: 'bg-emerald-50/55 border-emerald-200/80' },
+        caution: { label: '⚠️ בתנאי / בהגבלה', cls: 'bg-amber-100 text-amber-950 border-amber-200', card: 'bg-amber-50/55 border-amber-200/80' },
+        avoid:   { label: '🚫 להימנע', cls: 'bg-rose-100 text-rose-900 border-rose-200', card: 'bg-rose-50/55 border-rose-200/80' }
+      };
+
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          ${shown.map(item => {
+            const st = statusMeta[item.status] || statusMeta.caution;
+            return `
+              <div class="p-3.5 rounded-2xl border ${st.card} space-y-1.5">
+                <div class="flex items-start justify-between gap-2">
+                  <p class="text-xs sm:text-sm font-black text-stone-900">${esc(item.name)}</p>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${st.cls} shrink-0 whitespace-nowrap">${st.label}</span>
+                </div>
+                <p class="text-xs text-stone-700 leading-relaxed">${esc(item.note)}</p>
+              </div>`;
+          }).join('')}
+        </div>
+        ${!q && matches.length > 8 ? `
+          <p class="text-[11px] text-stone-500 text-center pt-1">מוצגים 8 מתוך ${matches.length} מאכלים — הקלידי שם מאכל בחיפוש למעלה כדי למצוא כל דבר מיד.</p>
+        ` : ''}`;
+    }
+
+    function updatePregnancyFoodResultsDom() {
+      const box = document.getElementById('preg-food-results');
+      if (box) {
+        box.innerHTML = renderPregnancyFoodResultsHtml();
+        refreshIcons(box);
+      }
+    }
+
     function getPregnancyStatus() {
       const lmpStr = state.householdMeta.pregnancyLmp || '';
       const eddStr = state.householdMeta.pregnancyEdd || '';
@@ -2691,12 +2991,14 @@
 
     function updatePregnancyHeaderPill() {
       const lbl = document.getElementById('header-pregnancy-label');
-      if (!lbl) return;
+      const lblMob = document.getElementById('header-pregnancy-label-mobile');
       const info = getPregnancyStatus();
       if (info && info.week >= 1 && info.week <= 42) {
-        lbl.textContent = `שבוע ${info.week}`;
+        if (lbl) lbl.textContent = `שבוע ${info.week}`;
+        if (lblMob) lblMob.textContent = `מעקב הריון · שבוע ${info.week}`;
       } else {
-        lbl.textContent = 'הריון';
+        if (lbl) lbl.textContent = 'הריון';
+        if (lblMob) lblMob.textContent = 'מעקב הריון';
       }
     }
 
@@ -3223,6 +3525,11 @@
             </div>
           </section>
 
+          <!-- Daily Pregnancy Fact / Tip / Positive Message -->
+          <div id="preg-daily-card-box">
+            ${renderDailyPregnancyCardInner()}
+          </div>
+
           <!-- Clalit Pregnancy Podcast on Spotify -->
           <section class="p-4 sm:p-4.5 rounded-3xl bg-gradient-to-l from-emerald-50/95 via-teal-50/85 to-white/95 border border-emerald-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
@@ -3306,6 +3613,68 @@
               `}
             </section>
           </div>
+
+          <!-- Food Safety Checker ("מה מותר ומה אסור לאכול בהריון?") -->
+          <section class="p-5 rounded-3xl bg-white/95 border border-teal-200/80 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base sm:text-lg font-black text-stone-900 flex items-center gap-2">
+                  <span>🥗</span>
+                  <span>מה מותר ומה אסור לאכול בהריון?</span>
+                </h3>
+                <p class="text-xs text-stone-500 font-medium mt-0.5">הקלידי כל מאכל או משקה לבדיקה מהירה לפי הנחיות משרד הבריאות</p>
+              </div>
+              <a href="${MACCABI_PREGNANCY_URLS.mohFoodSafety}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 text-xs font-extrabold text-teal-700 hover:underline shrink-0">
+                <span>מדריך משרד הבריאות</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+
+            <!-- Live Food Search Bar -->
+            <div class="relative">
+              <input type="search" id="preg-food-search-input" value="${esc(state.pregnancyFoodQuery || '')}"
+                oninput="onPregnancyFoodSearchInput(this.value)"
+                placeholder="שאלי על כל מאכל: סושי, ביצה, קפה, פסטרמה, גבינה בולגרית, חומוס, טונה, דבש..."
+                class="w-full pr-10 pl-4 py-3 rounded-2xl border border-teal-200 bg-teal-50/40 focus:bg-white focus:border-teal-400 focus:outline-none text-sm font-bold text-stone-900 transition" />
+              <i data-lucide="search" class="w-4 h-4 text-teal-600 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            </div>
+
+            <!-- Popular Quick-Tap Chips -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-bold text-stone-500 ml-1">שאלות נפוצות:</span>
+              ${['סושי', 'ביצה', 'קפה', 'פסטרמה', 'בולגרית', 'חומוס', 'טונה', 'דבש', 'גלידה', 'נענע'].map(term => `
+                <button type="button" onclick="quickAskPregnancyFood('${term}')"
+                  class="px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-200/70 text-rose-900 text-[11px] font-extrabold transition">
+                  ${term}
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Food Category Filter Pills -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${[
+                { id: 'all', label: 'הכל' },
+                { id: 'fish', label: '🐟 דגים וסושי' },
+                { id: 'meat', label: '🥚 ביצים ובשר' },
+                { id: 'dairy', label: '🧀 חלב וגבינות' },
+                { id: 'salads', label: '🥗 סלטים וממרחים' },
+                { id: 'drinks', label: '☕ שתייה וצמחים' }
+              ].map(c => `
+                <button type="button" data-cat="${c.id}" onclick="setPregnancyFoodCat('${c.id}')"
+                  class="preg-food-cat-btn px-3 py-1.5 rounded-full text-xs font-extrabold border transition ${
+                    (state.pregnancyFoodCat || 'all') === c.id ? 'bg-teal-600 text-white border-teal-600 shadow-xs' : 'bg-white text-stone-600 border-stone-200 hover:bg-teal-50'
+                  }">
+                  ${c.label}
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Live Results Container -->
+            <div id="preg-food-results" class="space-y-2.5">
+              ${renderPregnancyFoodResultsHtml()}
+            </div>
+          </section>
 
           <!-- Full Organized Trimester Checklist -->
           <section class="p-5 rounded-3xl bg-white/95 border border-rose-100 space-y-4">
@@ -5084,52 +5453,104 @@
     }
 
 
-    function openStaplesCatalogModal() {
+    function filterStaplesCatalogDom() {
+      const q = (document.getElementById('staples-catalog-search')?.value || '').trim().toLowerCase();
+      const activeDept = state.staplesCatalogDept || 'all';
+      const box = document.getElementById('staples-catalog-body');
+      if (!box) return;
+      box.innerHTML = renderStaplesCatalogBodyHtml(q, activeDept);
+      refreshIcons(box);
+    }
+
+    function setStaplesCatalogDept(deptId) {
+      state.staplesCatalogDept = deptId;
+      document.querySelectorAll('.staples-cat-dept-btn').forEach(btn => {
+        const active = btn.dataset.dept === deptId;
+        btn.className = `staples-cat-dept-btn px-3 py-1 rounded-full text-xs font-extrabold border whitespace-nowrap transition shrink-0 ${
+          active ? 'bg-[#0F766E] text-white border-[#0F766E] shadow-xs' : 'bg-white text-stone-600 border-stone-200 hover:bg-teal-50'
+        }`;
+      });
+      filterStaplesCatalogDom();
+    }
+
+    function renderStaplesCatalogBodyHtml(q, deptFilter) {
       const staples = getStaples();
       const activeSet = new Set(getData('shopping').filter(i => !i.checked).map(i => normalizeShopName(i.name)));
+      const filtered = staples.filter(st => {
+        if (deptFilter && deptFilter !== 'all' && (st.dept || 'misc') !== deptFilter) return false;
+        if (!q) return true;
+        return (st.name || '').toLowerCase().includes(q);
+      });
+      if (!filtered.length) {
+        return `<p class="text-xs text-stone-500 text-center py-8 font-bold">לא נמצאו מוצרים התואמים לחיפוש "${esc(q)}"</p>`;
+      }
       const byDept = {};
-      staples.forEach(st => {
+      filtered.forEach(st => {
         const d = st.dept || 'misc';
         if (!byDept[d]) byDept[d] = [];
         byDept[d].push(st);
       });
+      return Object.entries(byDept).map(([dKey, items]) => {
+        const dept = getDeptInfo(dKey);
+        return `
+          <div class="space-y-2">
+            <h4 class="text-xs font-extrabold text-stone-700 flex items-center gap-1.5">
+              <i data-lucide="${dept.icon}" class="w-3.5 h-3.5 text-[#0F766E]"></i>
+              ${esc(dept.label)} (${items.length})
+            </h4>
+            <div class="flex flex-wrap gap-1.5">
+              ${items.map(st => {
+                const onList = activeSet.has(normalizeShopName(st.name));
+                return `
+                  <button type="button" onclick="addStapleToList('${esc(st.id)}'); filterStaplesCatalogDom();"
+                    class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold border transition ${onList ? 'bg-teal-50 border-teal-300 text-[#0F766E]' : 'bg-stone-50 hover:bg-stone-100 border-stone-200 text-stone-700'}">
+                    <i data-lucide="${onList ? 'check' : 'plus'}" class="w-3 h-3"></i>
+                    <span>${esc(st.name)}</span>
+                  </button>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function openStaplesCatalogModal() {
+      const staples = getStaples();
+      state.staplesCatalogDept = 'all';
       openModal(`
-        <div class="p-6 space-y-4">
-          <div class="flex items-center justify-between">
+        <div class="p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
             <div>
-              <h3 class="text-lg font-extrabold text-stone-900">קטלוג מוצרי בית בסיסיים (${staples.length})</h3>
-              <p class="text-xs text-stone-500">לחצו על כל מוצר כדי להוסיף מיד לרשימת הקניות</p>
+              <h3 class="text-lg font-extrabold text-stone-900">קטלוג מוצרי יסוד לבית (${staples.length})</h3>
+              <p class="text-xs text-stone-500">חפשו או בחרו מחלקה ולחצו על כל מוצר להוספה מיידית לרשימה</p>
             </div>
             <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-xl bg-stone-100 hover:bg-stone-200 flex items-center justify-center shrink-0"><i data-lucide="x" class="w-4 h-4"></i></button>
           </div>
-          <div class="space-y-4 max-h-[65vh] overflow-y-auto pl-1">
-            ${Object.entries(byDept).map(([dKey, items]) => {
-              const dept = getDeptInfo(dKey);
-              return `
-                <div class="space-y-2">
-                  <h4 class="text-xs font-extrabold text-stone-700 flex items-center gap-1.5">
-                    <i data-lucide="${dept.icon}" class="w-3.5 h-3.5 text-[#0F766E]"></i>
-                    ${esc(dept.label)} (${items.length})
-                  </h4>
-                  <div class="flex flex-wrap gap-1.5">
-                    ${items.map(st => {
-                      const onList = activeSet.has(normalizeShopName(st.name));
-                      return `
-                        <button type="button" onclick="addStapleToList('${esc(st.id)}'); openStaplesCatalogModal();"
-                          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold border transition ${onList ? 'bg-teal-50 border-teal-300 text-[#0F766E]' : 'bg-stone-50 hover:bg-stone-100 border-stone-200 text-stone-700'}">
-                          <i data-lucide="${onList ? 'check' : 'plus'}" class="w-3 h-3"></i>
-                          <span>${esc(st.name)}</span>
-                        </button>
-                      `;
-                    }).join('')}
-                  </div>
-                </div>
-              `;
-            }).join('')}
+
+          <div class="relative">
+            <input type="search" id="staples-catalog-search" oninput="filterStaplesCatalogDom()"
+              placeholder="חפש מוצר בקטלוג (חלב, בטטה, נרות שבת, אקונומיקה, תירוש...)"
+              class="w-full pr-9 pl-3 py-2.5 rounded-2xl border border-stone-200 bg-stone-50 focus:bg-white focus:border-[#0F766E] focus:outline-none text-sm font-bold text-stone-900 transition" />
+            <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
           </div>
-          <button type="button" onclick="closeModal()" class="w-full py-2.5 rounded-2xl bg-stone-900 text-white font-bold text-sm">סגור</button>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+            <button type="button" data-dept="all" onclick="setStaplesCatalogDept('all')"
+              class="staples-cat-dept-btn px-3 py-1 rounded-full text-xs font-extrabold border whitespace-nowrap transition shrink-0 bg-[#0F766E] text-white border-[#0F766E] shadow-xs">
+              הכל (${staples.length})
+            </button>
+            ${SHOPPING_DEPARTMENTS.map(d => `
+              <button type="button" data-dept="${d.id}" onclick="setStaplesCatalogDept('${d.id}')"
+                class="staples-cat-dept-btn px-3 py-1 rounded-full text-xs font-extrabold border whitespace-nowrap transition shrink-0 bg-white text-stone-600 border-stone-200 hover:bg-teal-50">
+                ${esc(d.label)}
+              </button>
+            `).join('')}
+          </div>
+
+          <div id="staples-catalog-body" class="space-y-4 max-h-[56vh] overflow-y-auto pl-1">
+            ${renderStaplesCatalogBodyHtml('', 'all')}
+          </div>
         </div>
-      `);
+      `, 'max-w-2xl');
     }
 
     function openStaplesManagerModal() {
