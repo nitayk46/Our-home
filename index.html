@@ -73,6 +73,10 @@
       box-shadow: 0 10px 26px -18px rgba(139, 92, 246, 0.2), 0 2px 10px -6px rgba(244, 114, 182, 0.14);
     }
     body.dark-mode { background-image: none !important; }
+    /* Prevent flex/grid inputs & selects from ever overflowing cards on mobile */
+    input, select, textarea { max-width: 100%; box-sizing: border-box; }
+    .flex > input, .flex > select, .flex > textarea { min-width: 0; }
+    #tab-content { overflow-x: hidden; }
     /* Dynamic Accent Overrides */
     .bg-\[\#0F766E\] { background-color: var(--brand) !important; }
     .hover\:bg-\[\#115E59\]:hover { background-color: var(--brand-dark) !important; }
@@ -407,7 +411,7 @@
       { id: 'misc', label: 'שונות', icon: 'package', badge: 'bg-stone-100 text-stone-700 border-stone-200' }
     ];
 
-    const SHOPPING_UNITS = ["יח'", 'ק"ג', 'גרם', 'ליטר', 'חבילה'];
+    const SHOPPING_UNITS = ["יח'", 'חבילה', 'שקית', 'מארז', 'בקבוק', 'צרור', 'סלסלה', 'ליטר'];
 
     const DEFAULT_STAPLES = [
       // מוצרי חלב וביצים (18)
@@ -431,31 +435,31 @@
       { id: 'st61', name: 'גבינת פרמזן', qty: 1, unit: "יח'", store: 'super', dept: 'dairy', estPrice: 22 },
 
       // פירות וירקות (28)
-      { id: 'st10', name: 'עגבניות', qty: 1, unit: 'ק"ג', store: 'mishnat', dept: 'produce', estPrice: 8 },
-      { id: 'st11', name: 'מלפפונים', qty: 1, unit: 'ק"ג', store: 'mishnat', dept: 'produce', estPrice: 7 },
-      { id: 'st12', name: 'בצל יבש', qty: 1, unit: 'ק"ג', store: 'mishnat', dept: 'produce', estPrice: 6 },
+      { id: 'st10', name: 'עגבניות', qty: 6, unit: "יח'", store: 'mishnat', dept: 'produce', estPrice: 8 },
+      { id: 'st11', name: 'מלפפונים', qty: 6, unit: "יח'", store: 'mishnat', dept: 'produce', estPrice: 7 },
+      { id: 'st12', name: 'בצל יבש', qty: 4, unit: "יח'", store: 'mishnat', dept: 'produce', estPrice: 6 },
       { id: 'st13', name: 'שום', qty: 1, unit: 'חבילה', store: 'mishnat', dept: 'produce', estPrice: 8 },
-      { id: 'st14', name: 'תפוחי אדמה', qty: 2, unit: 'ק"ג', store: 'mishnat', dept: 'produce', estPrice: 12 },
-      { id: 'st15', name: 'גזר', qty: 1, unit: 'ק"ג', store: 'mishnat', dept: 'produce', estPrice: 6 },
-      { id: 'st16', name: 'פלפל אדום', qty: 1, unit: 'ק"ג', store: 'greengrocer', dept: 'produce', estPrice: 10 },
-      { id: 'st17', name: 'לימון', qty: 1, unit: 'ק"ג', store: 'greengrocer', dept: 'produce', estPrice: 9 },
-      { id: 'st18', name: 'בננות', qty: 1, unit: 'ק"ג', store: 'greengrocer', dept: 'produce', estPrice: 10 },
-      { id: 'st19', name: 'תפוחי עץ', qty: 1, unit: 'ק"ג', store: 'greengrocer', dept: 'produce', estPrice: 12 },
+      { id: 'st14', name: 'תפוחי אדמה', qty: 6, unit: "יח'", store: 'mishnat', dept: 'produce', estPrice: 12 },
+      { id: 'st15', name: 'גזר', qty: 5, unit: "יח'", store: 'mishnat', dept: 'produce', estPrice: 6 },
+      { id: 'st16', name: 'פלפל אדום', qty: 3, unit: "יח'", store: 'greengrocer', dept: 'produce', estPrice: 10 },
+      { id: 'st17', name: 'לימון', qty: 4, unit: "יח'", store: 'greengrocer', dept: 'produce', estPrice: 9 },
+      { id: 'st18', name: 'בננות', qty: 6, unit: "יח'", store: 'greengrocer', dept: 'produce', estPrice: 10 },
+      { id: 'st19', name: 'תפוחי עץ', qty: 5, unit: "יח'", store: 'greengrocer', dept: 'produce', estPrice: 12 },
       { id: 'st62', name: 'עגבניות שרי', qty: 1, unit: 'סלסלה', store: 'mishnat', dept: 'produce', estPrice: 12 },
-      { id: 'st63', name: 'בטטה', qty: 1, unit: 'ק"ג', store: 'mishnat', dept: 'produce', estPrice: 10 },
-      { id: 'st64', name: 'קישואים', qty: 1, unit: 'ק"ג', store: 'mishnat', dept: 'produce', estPrice: 9 },
+      { id: 'st63', name: 'בטטה', qty: 3, unit: "יח'", store: 'mishnat', dept: 'produce', estPrice: 10 },
+      { id: 'st64', name: 'קישואים', qty: 4, unit: "יח'", store: 'mishnat', dept: 'produce', estPrice: 9 },
       { id: 'st65', name: 'חצילים', qty: 2, unit: "יח'", store: 'mishnat', dept: 'produce', estPrice: 9 },
       { id: 'st66', name: 'כרוב לבן', qty: 1, unit: "יח'", store: 'mishnat', dept: 'produce', estPrice: 7 },
       { id: 'st67', name: 'חסה (גוש קטיף)', qty: 1, unit: "יח'", store: 'mishnat', dept: 'produce', estPrice: 9 },
       { id: 'st68', name: 'פטרוזיליה / כוסברה', qty: 2, unit: 'צרור', store: 'mishnat', dept: 'produce', estPrice: 8 },
-      { id: 'st69', name: 'בצל סגול', qty: 1, unit: 'ק"ג', store: 'mishnat', dept: 'produce', estPrice: 7 },
+      { id: 'st69', name: 'בצל סגול', qty: 3, unit: "יח'", store: 'mishnat', dept: 'produce', estPrice: 7 },
       { id: 'st70', name: 'בצל ירוק', qty: 1, unit: 'צרור', store: 'mishnat', dept: 'produce', estPrice: 5 },
-      { id: 'st71', name: 'אבוקדו', qty: 1, unit: 'ק"ג', store: 'greengrocer', dept: 'produce', estPrice: 16 },
+      { id: 'st71', name: 'אבוקדו', qty: 3, unit: "יח'", store: 'greengrocer', dept: 'produce', estPrice: 16 },
       { id: 'st72', name: 'פטריות טריות', qty: 1, unit: 'סלסלה', store: 'super', dept: 'produce', estPrice: 12 },
       { id: 'st73', name: 'ברוקולי / כרובית', qty: 1, unit: "יח'", store: 'mishnat', dept: 'produce', estPrice: 12 },
       { id: 'st74', name: 'דלורית / דלעת', qty: 1, unit: "יח'", store: 'mishnat', dept: 'produce', estPrice: 9 },
-      { id: 'st75', name: 'תפוזים / קלמנטינות', qty: 2, unit: 'ק"ג', store: 'mishnat', dept: 'produce', estPrice: 14 },
-      { id: 'st76', name: 'אגסים', qty: 1, unit: 'ק"ג', store: 'greengrocer', dept: 'produce', estPrice: 13 },
+      { id: 'st75', name: 'תפוזים / קלמנטינות', qty: 8, unit: "יח'", store: 'mishnat', dept: 'produce', estPrice: 14 },
+      { id: 'st76', name: 'אגסים', qty: 5, unit: "יח'", store: 'greengrocer', dept: 'produce', estPrice: 13 },
       { id: 'st77', name: 'ענבים / תותים (בעונה)', qty: 1, unit: 'סלסלה', store: 'greengrocer', dept: 'produce', estPrice: 18 },
       { id: 'st78', name: 'אבטיח / מלון (בעונה)', qty: 1, unit: "יח'", store: 'greengrocer', dept: 'produce', estPrice: 22 },
       { id: 'st79', name: 'ג׳ינג׳ר טרי', qty: 1, unit: "יח'", store: 'greengrocer', dept: 'produce', estPrice: 8 },
@@ -473,25 +477,25 @@
       { id: 'st85', name: 'עוגה לשבת / עוגיות', qty: 1, unit: "יח'", store: 'bakery', dept: 'bakery', estPrice: 28 },
 
       // בשר, עוף ודגים (13)
-      { id: 'st24', name: 'חזה עוף', qty: 1.5, unit: 'ק"ג', store: 'super', dept: 'meat', estPrice: 60 },
-      { id: 'st25', name: 'כרעיים / שוקיים', qty: 1.5, unit: 'ק"ג', store: 'super', dept: 'meat', estPrice: 45 },
-      { id: 'st26', name: 'בשר טחון', qty: 1, unit: 'ק"ג', store: 'super', dept: 'meat', estPrice: 55 },
-      { id: 'st27', name: 'פילה סלמון', qty: 1, unit: 'ק"ג', store: 'super', dept: 'meat', estPrice: 85 },
+      { id: 'st24', name: 'חזה עוף', qty: 2, unit: 'מארז', store: 'super', dept: 'meat', estPrice: 60 },
+      { id: 'st25', name: 'כרעיים / שוקיים', qty: 2, unit: 'מארז', store: 'super', dept: 'meat', estPrice: 45 },
+      { id: 'st26', name: 'בשר טחון', qty: 2, unit: 'מארז', store: 'super', dept: 'meat', estPrice: 55 },
+      { id: 'st27', name: 'פילה סלמון', qty: 4, unit: "יח'", store: 'super', dept: 'meat', estPrice: 85 },
       { id: 'st28', name: 'טונה בשימורים (רביעייה)', qty: 1, unit: 'חבילה', store: 'super', dept: 'meat', estPrice: 24 },
-      { id: 'st86', name: 'שניצל עוף דק', qty: 1, unit: 'ק"ג', store: 'super', dept: 'meat', estPrice: 46 },
-      { id: 'st87', name: 'פרגיות', qty: 1, unit: 'ק"ג', store: 'super', dept: 'meat', estPrice: 58 },
+      { id: 'st86', name: 'שניצל עוף דק', qty: 1, unit: 'מארז', store: 'super', dept: 'meat', estPrice: 46 },
+      { id: 'st87', name: 'פרגיות', qty: 1, unit: 'מארז', store: 'super', dept: 'meat', estPrice: 58 },
       { id: 'st88', name: 'עוף שלם לשבת', qty: 1, unit: "יח'", store: 'super', dept: 'meat', estPrice: 42 },
-      { id: 'st89', name: 'בשר לצלי / קוביות בקר', qty: 1, unit: 'ק"ג', store: 'super', dept: 'meat', estPrice: 75 },
-      { id: 'st90', name: 'הודו טחון / שווארמה הודו', qty: 1, unit: 'ק"ג', store: 'super', dept: 'meat', estPrice: 45 },
-      { id: 'st91', name: 'דג מושט / אמנון', qty: 1, unit: 'ק"ג', store: 'super', dept: 'meat', estPrice: 38 },
-      { id: 'st92', name: 'דג דניס / בורי', qty: 1, unit: 'ק"ג', store: 'super', dept: 'meat', estPrice: 68 },
+      { id: 'st89', name: 'בשר לצלי / קוביות בקר', qty: 1, unit: 'מארז', store: 'super', dept: 'meat', estPrice: 75 },
+      { id: 'st90', name: 'הודו טחון / שווארמה הודו', qty: 1, unit: 'מארז', store: 'super', dept: 'meat', estPrice: 45 },
+      { id: 'st91', name: 'דג מושט / אמנון', qty: 4, unit: "יח'", store: 'super', dept: 'meat', estPrice: 38 },
+      { id: 'st92', name: 'דג דניס / בורי', qty: 2, unit: "יח'", store: 'super', dept: 'meat', estPrice: 68 },
       { id: 'st93', name: 'קציצות / שניצל תירס (מקפיא)', qty: 1, unit: 'חבילה', store: 'super', dept: 'meat', estPrice: 28 },
 
       // יבשים ומזווה (34)
-      { id: 'st29', name: 'אורז בסמטי', qty: 1, unit: 'ק"ג', store: 'super', dept: 'pantry', estPrice: 14 },
+      { id: 'st29', name: 'אורז בסמטי', qty: 1, unit: 'חבילה', store: 'super', dept: 'pantry', estPrice: 14 },
       { id: 'st30', name: 'פסטה / ספגטי', qty: 2, unit: 'חבילה', store: 'super', dept: 'pantry', estPrice: 14 },
-      { id: 'st31', name: 'קמח לבן / מלא', qty: 1, unit: 'ק"ג', store: 'super', dept: 'pantry', estPrice: 8 },
-      { id: 'st32', name: 'סוכר', qty: 1, unit: 'ק"ג', store: 'super', dept: 'pantry', estPrice: 6 },
+      { id: 'st31', name: 'קמח לבן / מלא', qty: 1, unit: 'חבילה', store: 'super', dept: 'pantry', estPrice: 8 },
+      { id: 'st32', name: 'סוכר', qty: 1, unit: 'חבילה', store: 'super', dept: 'pantry', estPrice: 6 },
       { id: 'st33', name: 'שמן זית', qty: 1, unit: 'בקבוק', store: 'super', dept: 'pantry', estPrice: 38 },
       { id: 'st34', name: 'שמן קנולה', qty: 1, unit: 'בקבוק', store: 'super', dept: 'pantry', estPrice: 12 },
       { id: 'st35', name: 'רסק עגבניות', qty: 4, unit: "יח'", store: 'super', dept: 'pantry', estPrice: 12 },
@@ -767,6 +771,7 @@
       pregnancyFoodQuery: '',
       pregnancyFoodCat: 'all',
       pregnancyDailyOffset: 0,
+      pregnancySubTab: 'week',
       gcalEmbedMode: 'MONTH',
       gcalEnabledIds: ['family', 'partner1', 'partner2', 'holidays'],
       googleSyncedEvents: [],
@@ -1141,7 +1146,16 @@
       const saved = Array.isArray(state.householdMeta.staples) ? state.householdMeta.staples : [];
       if (!saved.length) return DEFAULT_STAPLES;
       const seen = new Set(saved.map(s => normalizeShopName(s.name)));
-      const merged = saved.slice();
+      const defaultByName = {};
+      DEFAULT_STAPLES.forEach(ds => { defaultByName[normalizeShopName(ds.name)] = ds; });
+      const merged = saved.map(s => {
+        if (s.unit === 'ק"ג' || s.unit === 'ק״ג' || s.unit === 'גרם') {
+          const dMatch = defaultByName[normalizeShopName(s.name)];
+          if (dMatch) return Object.assign({}, s, { qty: dMatch.qty, unit: dMatch.unit });
+          return Object.assign({}, s, { qty: Math.max(1, Math.round(Number(s.qty) || 1)), unit: (s.dept === 'produce' ? "יח'" : 'חבילה') });
+        }
+        return s;
+      });
       DEFAULT_STAPLES.forEach(ds => {
         const k = normalizeShopName(ds.name);
         if (!seen.has(k)) {
@@ -1902,7 +1916,7 @@
           { id: genId('sh'), householdId: hhId, name: 'עגבניות שרי', qty: 2, unit: 'חבילה', store: 'mishnat', dept: 'produce', estPrice: 22, urgent: false, note: 'להוסיף בהזמנה של השבוע', checked: false, createdAt: Date.now() - 12000 },
           { id: genId('sh'), householdId: hhId, name: 'ביצים L', qty: 1, unit: 'חבילה', store: 'mishnat', dept: 'dairy', estPrice: 32, urgent: true, note: 'נגמרו הביצים בבית', checked: false, createdAt: Date.now() - 11500 },
           { id: genId('sh'), householdId: hhId, name: 'חלב 3%', qty: 2, unit: 'ליטר', store: 'super', dept: 'dairy', estPrice: 14, urgent: true, note: 'תוקף ארוך', checked: false, createdAt: Date.now() - 10000 },
-          { id: genId('sh'), householdId: hhId, name: 'חזה עוף טרי', qty: 1, unit: 'ק"ג', store: 'super', dept: 'meat', estPrice: 44, urgent: false, note: 'פרוס דק לשניצלים', checked: false, createdAt: Date.now() - 9000 },
+          { id: genId('sh'), householdId: hhId, name: 'חזה עוף טרי', qty: 1, unit: 'מארז', store: 'super', dept: 'meat', estPrice: 44, urgent: false, note: 'פרוס דק לשניצלים', checked: false, createdAt: Date.now() - 9000 },
           { id: genId('sh'), householdId: hhId, name: 'חלה טרייה עם שומשום', qty: 2, unit: "יח'", store: 'bakery', dept: 'bakery', estPrice: 32, urgent: false, note: 'לשבת בבוקר', checked: false, createdAt: Date.now() - 8500 },
           { id: genId('sh'), householdId: hhId, name: 'שמפו + מרכך', qty: 1, unit: 'חבילה', store: 'pharm', dept: 'cleaning', estPrice: 38, urgent: false, note: 'מבצע זוגות', checked: false, createdAt: Date.now() - 8000 },
           { id: genId('sh'), householdId: hhId, name: 'דיבלים 6 מ"מ + ברגים', qty: 1, unit: 'חבילה', store: 'hardware', dept: 'hardware_home', estPrice: 24, urgent: false, note: 'למדף במרפסת', checked: false, createdAt: Date.now() - 7500 },
@@ -3045,6 +3059,11 @@
       renderActiveTab();
     }
 
+    function setPregnancySubTab(sub) {
+      state.pregnancySubTab = sub;
+      renderActiveTab();
+    }
+
     function togglePregnancyDateEditor(show) {
       state.pregnancyEditingDates = !!show;
       renderActiveTab();
@@ -3530,206 +3549,261 @@
             ${renderDailyPregnancyCardInner()}
           </div>
 
-          <!-- Clalit Pregnancy Podcast on Spotify -->
-          <section class="p-4 sm:p-4.5 rounded-3xl bg-gradient-to-l from-emerald-50/95 via-teal-50/85 to-white/95 border border-emerald-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-11 h-11 rounded-2xl bg-[#1DB954]/15 border border-[#1DB954]/30 flex items-center justify-center shrink-0">
-                <svg viewBox="0 0 24 24" class="w-6 h-6 fill-[#1DB954]" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.622.622 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.623.623 0 0 1-.277-1.215c3.809-.87 7.076-.496 9.712 1.115.293.179.386.563.207.857zm1.224-2.723a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 0 1-.452-1.492c3.632-1.102 8.147-.568 11.233 1.329a.78.78 0 0 1 .256 1.072zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.935.935 0 1 1-.542-1.79c3.532-1.072 9.404-.865 13.115 1.338a.936.936 0 0 1-.955 1.608z"/></svg>
+          <!-- Clean 3-Tab Switcher to Keep Pregnancy Page Compact & Organized -->
+          <div class="bg-white/90 p-1.5 rounded-2xl border border-rose-200/80 grid grid-cols-3 gap-1.5 shadow-xs">
+            <button type="button" onclick="setPregnancySubTab('week')"
+              class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 ${
+                (state.pregnancySubTab || 'week') === 'week'
+                  ? 'bg-gradient-to-l from-rose-500 to-pink-500 text-white shadow-sm'
+                  : 'text-stone-600 hover:bg-rose-50'
+              }">
+              <span>✨</span><span>השבוע שלי</span>
+            </button>
+            <button type="button" onclick="setPregnancySubTab('food')"
+              class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 ${
+                state.pregnancySubTab === 'food'
+                  ? 'bg-gradient-to-l from-teal-500 to-emerald-500 text-white shadow-sm'
+                  : 'text-stone-600 hover:bg-teal-50'
+              }">
+              <span>🥗</span><span>מותר ואסור</span>
+            </button>
+            <button type="button" onclick="setPregnancySubTab('tasks')"
+              class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 ${
+                state.pregnancySubTab === 'tasks'
+                  ? 'bg-gradient-to-l from-violet-500 to-fuchsia-500 text-white shadow-sm'
+                  : 'text-stone-600 hover:bg-violet-50'
+              }">
+              <span>📋</span><span>בדיקות (${completedCount}/${allTasks.length})</span>
+            </button>
+          </div>
+
+          ${(state.pregnancySubTab || 'week') === 'week' ? `
+            <!-- TAB 1: MY WEEK -->
+            <div class="space-y-4">
+              <!-- Week Explorer Bar -->
+              <section class="p-3.5 sm:p-4 rounded-3xl bg-white/90 border border-rose-100 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="setPregnancyViewWeek(${Math.max(4, activeWeek - 1)})" ${activeWeek <= 4 ? 'disabled' : ''}
+                      class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200/70 text-xs font-extrabold text-rose-900 disabled:opacity-40 transition">
+                      → שבוע קודם
+                    </button>
+                    <button type="button" onclick="setPregnancyViewWeek(${Math.min(42, activeWeek + 1)})" ${activeWeek >= 42 ? 'disabled' : ''}
+                      class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200/70 text-xs font-extrabold text-rose-900 disabled:opacity-40 transition">
+                      שבוע הבא ←
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    ${info && activeWeek !== info.clampedWeek ? `
+                      <button type="button" onclick="setPregnancyViewWeek(${info.clampedWeek})"
+                        class="px-3 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-extrabold shadow-xs transition">
+                        חזרה לשבוע שלי (${info.clampedWeek})
+                      </button>
+                    ` : `<span class="text-xs font-extrabold text-rose-700 bg-rose-50 px-3 py-1.5 rounded-xl border border-rose-100">מציג את שבוע ${activeWeek}</span>`}
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+                  ${weekPillsHtml}
+                </div>
+              </section>
+
+              <!-- Main 2-Column Reading + Active Tests Grid -->
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                <!-- Weekly Story Card -->
+                <section class="lg:col-span-6 p-5 rounded-3xl bg-white/95 border border-violet-100 space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-base sm:text-lg font-black text-stone-900 flex items-center gap-2">
+                      <span>✨</span>
+                      <span>מה קורה בשבוע ${activeWeek}?</span>
+                    </h3>
+                    <span class="px-3 py-1 rounded-full bg-amber-100/90 border border-amber-200 text-xs font-extrabold text-amber-900">${esc(weekData.size)}</span>
+                  </div>
+
+                  <div class="p-4 rounded-2xl bg-sky-50/80 border border-sky-200/70 space-y-1">
+                    <p class="text-xs font-black text-sky-900 flex items-center gap-1.5"><span>👶</span><span>התפתחות העובר</span></p>
+                    <p class="text-sm text-stone-700 leading-relaxed">${esc(weekData.baby)}</p>
+                  </div>
+
+                  <div class="p-4 rounded-2xl bg-rose-50/75 border border-rose-200/70 space-y-1">
+                    <p class="text-xs font-black text-rose-900 flex items-center gap-1.5"><span>💛</span><span>אצלך השבוע</span></p>
+                    <p class="text-sm text-stone-700 leading-relaxed">${esc(weekData.mom)}</p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2 pt-1">
+                    <a href="${MACCABI_PREGNANCY_URLS.weeksHub}" target="_blank" rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-gradient-to-l from-teal-100 to-emerald-100 hover:from-teal-200/80 hover:to-emerald-200/80 border border-teal-200 text-teal-950 text-xs font-extrabold transition">
+                      <span>מדריך שבועות ההריון במכבי</span>
+                      <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                    <a href="${MACCABI_PREGNANCY_URLS.testsHub}" target="_blank" rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-violet-100/80 hover:bg-violet-200/70 border border-violet-200 text-violet-950 text-xs font-extrabold transition">
+                      <span>לוח הבדיקות במכבי</span>
+                      <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                  </div>
+                </section>
+
+                <!-- Active Week Tests & Tasks Card -->
+                <section class="lg:col-span-6 p-5 rounded-3xl bg-white/95 border border-emerald-100 space-y-3.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-base sm:text-lg font-black text-stone-900 flex items-center gap-2">
+                      <span>🩺</span>
+                      <span>בדיקות ומשימות לשבוע ${activeWeek}</span>
+                    </h3>
+                    <button type="button" onclick="openPregnancyTaskModal(null, ${activeWeek})"
+                      class="px-2.5 py-1 rounded-xl bg-rose-100/90 hover:bg-rose-200/80 text-rose-900 text-[11px] font-extrabold transition shrink-0">
+                      + לשבוע ${activeWeek}
+                    </button>
+                  </div>
+
+                  ${activeTests.length ? `
+                    <div class="space-y-2.5">${activeTests.map(renderTestCard).join('')}</div>
+                  ` : `
+                    <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/70 space-y-2">
+                      <p class="text-sm font-extrabold text-emerald-950">אין בדיקה ייעודית חדשה שמתחילה בדיוק בשבוע ${activeWeek} 🌿</p>
+                      <p class="text-xs text-stone-600 leading-relaxed">אפשר להוסיף כאן תור או משימה אישית לשבוע הזה בלחיצה על "+ לשבוע ${activeWeek}".</p>
+                      ${nextUpcomingTest ? `
+                        <div class="mt-2 p-3 rounded-xl bg-white/90 border border-emerald-200/80">
+                          <p class="text-[11px] font-bold text-stone-500">הבדיקה הבאה בתכנון:</p>
+                          <p class="text-xs font-extrabold text-stone-900 mt-0.5">${esc(nextUpcomingTest.title)} <span class="text-rose-700">(${esc(nextUpcomingTest.windowLabel)})</span></p>
+                        </div>
+                      ` : ''}
+                    </div>
+                  `}
+                </section>
               </div>
-              <div class="min-w-0">
-                <p class="text-sm font-black text-emerald-950 truncate">🎙️ ארבעים שבועות — פודקאסט ההריון והלידה של כללית</p>
-                <p class="text-xs text-emerald-900/75 font-medium truncate">בהנחיית ד״ר אור-לי רק · האזנה ב-Spotify (לחצי "See all episodes" לכל הפרקים)</p>
-              </div>
+
+              <!-- Clalit Pregnancy Podcast on Spotify -->
+              <section class="p-4 rounded-3xl bg-gradient-to-l from-emerald-50/95 via-teal-50/85 to-white/95 border border-emerald-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-2xl bg-[#1DB954]/15 border border-[#1DB954]/30 flex items-center justify-center shrink-0">
+                    <svg viewBox="0 0 24 24" class="w-5 h-5 fill-[#1DB954]" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.622.622 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.623.623 0 0 1-.277-1.215c3.809-.87 7.076-.496 9.712 1.115.293.179.386.563.207.857zm1.224-2.723a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 0 1-.452-1.492c3.632-1.102 8.147-.568 11.233 1.329a.78.78 0 0 1 .256 1.072zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.935.935 0 1 1-.542-1.79c3.532-1.072 9.404-.865 13.115 1.338a.936.936 0 0 1-.955 1.608z"/></svg>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-sm font-black text-emerald-950 truncate">🎙️ ארבעים שבועות — פודקאסט ההריון והלידה של כללית</p>
+                    <p class="text-xs text-emerald-900/75 font-medium truncate">בהנחיית ד״ר אור-לי רק · האזנה ב-Spotify</p>
+                  </div>
+                </div>
+                <a href="${MACCABI_PREGNANCY_URLS.clalitPodcastSpotify}" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-2xl bg-[#1DB954] hover:bg-[#1aa34a] text-white text-xs font-extrabold shadow-sm transition shrink-0 whitespace-nowrap">
+                  <span>האזנה ב-Spotify</span>
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+              </section>
             </div>
-            <a href="${MACCABI_PREGNANCY_URLS.clalitPodcastSpotify}" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[#1DB954] hover:bg-[#1aa34a] text-white text-xs font-extrabold shadow-sm transition shrink-0 whitespace-nowrap">
-              <span>האזנה ב-Spotify</span>
-              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            </a>
-          </section>
-
-          <!-- Main 2-Column Reading + Active Tests Grid -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-            <!-- Weekly Story Card -->
-            <section class="lg:col-span-6 p-5 rounded-3xl bg-white/95 border border-violet-100 space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 class="text-base sm:text-lg font-black text-stone-900 flex items-center gap-2">
-                  <span>✨</span>
-                  <span>מה קורה בשבוע ${activeWeek}?</span>
-                </h3>
-                <span class="px-3 py-1 rounded-full bg-amber-100/90 border border-amber-200 text-xs font-extrabold text-amber-900">${esc(weekData.size)}</span>
-              </div>
-
-              <div class="p-4 rounded-2xl bg-sky-50/80 border border-sky-200/70 space-y-1">
-                <p class="text-xs font-black text-sky-900 flex items-center gap-1.5"><span>👶</span><span>התפתחות העובר</span></p>
-                <p class="text-sm text-stone-700 leading-relaxed">${esc(weekData.baby)}</p>
-              </div>
-
-              <div class="p-4 rounded-2xl bg-rose-50/75 border border-rose-200/70 space-y-1">
-                <p class="text-xs font-black text-rose-900 flex items-center gap-1.5"><span>💛</span><span>אצלך השבוע</span></p>
-                <p class="text-sm text-stone-700 leading-relaxed">${esc(weekData.mom)}</p>
-              </div>
-
-              <div class="flex flex-wrap items-center gap-2 pt-1">
-                <a href="${MACCABI_PREGNANCY_URLS.weeksHub}" target="_blank" rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-gradient-to-l from-teal-100 to-emerald-100 hover:from-teal-200/80 hover:to-emerald-200/80 border border-teal-200 text-teal-950 text-xs font-extrabold transition">
-                  <span>מדריך שבועות ההריון באתר מכבי</span>
+          ` : (state.pregnancySubTab === 'food' ? `
+            <!-- TAB 2: FOOD SAFETY CHECKER -->
+            <section class="p-5 rounded-3xl bg-white/95 border border-teal-200/80 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-base sm:text-lg font-black text-stone-900 flex items-center gap-2">
+                    <span>🥗</span>
+                    <span>מה מותר ומה אסור לאכול בהריון?</span>
+                  </h3>
+                  <p class="text-xs text-stone-500 font-medium mt-0.5">הקלידי כל מאכל או משקה לבדיקה מהירה לפי הנחיות משרד הבריאות</p>
+                </div>
+                <a href="${MACCABI_PREGNANCY_URLS.mohFoodSafety}" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-xs font-extrabold text-teal-700 hover:underline shrink-0">
+                  <span>מדריך משרד הבריאות</span>
                   <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                 </a>
-                <a href="${MACCABI_PREGNANCY_URLS.testsHub}" target="_blank" rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-violet-100/80 hover:bg-violet-200/70 border border-violet-200 text-violet-950 text-xs font-extrabold transition">
-                  <span>לוח הבדיקות במכבי</span>
-                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                </a>
+              </div>
+
+              <div class="relative">
+                <input type="search" id="preg-food-search-input" value="${esc(state.pregnancyFoodQuery || '')}"
+                  oninput="onPregnancyFoodSearchInput(this.value)"
+                  placeholder="שאלי על כל מאכל: סושי, ביצה, קפה, פסטרמה, גבינה בולגרית, חומוס, טונה, דבש..."
+                  class="w-full pr-10 pl-4 py-3 rounded-2xl border border-teal-200 bg-teal-50/40 focus:bg-white focus:border-teal-400 focus:outline-none text-sm font-bold text-stone-900 transition" />
+                <i data-lucide="search" class="w-4 h-4 text-teal-600 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-bold text-stone-500 ml-1">שאלות נפוצות:</span>
+                ${['סושי', 'ביצה', 'קפה', 'פסטרמה', 'בולגרית', 'חומוס', 'טונה', 'דבש', 'גלידה', 'נענע'].map(term => `
+                  <button type="button" onclick="quickAskPregnancyFood('${term}')"
+                    class="px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-200/70 text-rose-900 text-[11px] font-extrabold transition">
+                    ${term}
+                  </button>
+                `).join('')}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${[
+                  { id: 'all', label: 'הכל' },
+                  { id: 'fish', label: '🐟 דגים וסושי' },
+                  { id: 'meat', label: '🥚 ביצים ובשר' },
+                  { id: 'dairy', label: '🧀 חלב וגבינות' },
+                  { id: 'salads', label: '🥗 סלטים וממרחים' },
+                  { id: 'drinks', label: '☕ שתייה וצמחים' }
+                ].map(c => `
+                  <button type="button" data-cat="${c.id}" onclick="setPregnancyFoodCat('${c.id}')"
+                    class="preg-food-cat-btn px-3 py-1.5 rounded-full text-xs font-extrabold border transition ${
+                      (state.pregnancyFoodCat || 'all') === c.id ? 'bg-teal-600 text-white border-teal-600 shadow-xs' : 'bg-white text-stone-600 border-stone-200 hover:bg-teal-50'
+                    }">
+                    ${c.label}
+                  </button>
+                `).join('')}
+              </div>
+
+              <div id="preg-food-results" class="space-y-2.5">
+                ${renderPregnancyFoodResultsHtml()}
               </div>
             </section>
-
-            <!-- Active Week Tests & Tasks Card -->
-            <section class="lg:col-span-6 p-5 rounded-3xl bg-white/95 border border-emerald-100 space-y-3.5">
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="text-base sm:text-lg font-black text-stone-900 flex items-center gap-2">
-                  <span>🩺</span>
-                  <span>בדיקות ומשימות לשבוע ${activeWeek}</span>
-                </h3>
-                <button type="button" onclick="openPregnancyTaskModal(null, ${activeWeek})"
-                  class="px-2.5 py-1 rounded-xl bg-rose-100/90 hover:bg-rose-200/80 text-rose-900 text-[11px] font-extrabold transition shrink-0">
-                  + לשבוע ${activeWeek}
-                </button>
+          ` : `
+            <!-- TAB 3: FULL CHECKLIST & PERSONAL TASKS -->
+            <section class="p-5 rounded-3xl bg-white/95 border border-rose-100 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h3 class="text-base sm:text-lg font-black text-stone-900 flex items-center gap-2">
+                    <span>📋</span>
+                    <span>צ׳קליסט כל הבדיקות והמשימות</span>
+                  </h3>
+                  <p class="text-xs text-stone-500 font-medium mt-0.5">סמני V, הוסיפי משימות אישיות או לחצי ✏️ להוספת תאריך תור והערה</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" onclick="openPregnancyTaskModal(null, ${activeWeek})"
+                    class="px-3.5 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-extrabold shadow-xs transition">
+                    + משימה חדשה
+                  </button>
+                  <span class="px-2.5 py-1.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">${completedCount}/${allTasks.length}</span>
+                </div>
               </div>
 
-              ${activeTests.length ? `
-                <div class="space-y-2.5">${activeTests.map(renderTestCard).join('')}</div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${[
+                  { id: 'all', label: `הכל (${allTasks.length})`, cls: 'bg-violet-500 text-white border-violet-500' },
+                  { id: 'custom', label: `משימות אישיות (${customCount})`, cls: 'bg-fuchsia-500 text-white border-fuchsia-500' },
+                  { id: '1', label: 'שליש ראשון (1–13)', cls: 'bg-rose-500 text-white border-rose-500' },
+                  { id: '2', label: 'שליש שני (14–27)', cls: 'bg-amber-500 text-white border-amber-500' },
+                  { id: '3', label: 'שליש שלישי (28–42)', cls: 'bg-teal-500 text-white border-teal-500' }
+                ].map(f => `
+                  <button type="button" onclick="setPregnancyTriFilter('${f.id}')"
+                    class="px-3.5 py-1.5 rounded-full text-xs font-extrabold border transition ${
+                      String(triFilter) === f.id ? f.cls : 'bg-stone-50 hover:bg-rose-50 text-stone-700 border-stone-200'
+                    }">
+                    ${f.label}
+                  </button>
+                `).join('')}
+              </div>
+
+              ${filteredChecklist.length ? `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  ${filteredChecklist.map(renderTestCard).join('')}
+                </div>
               ` : `
-                <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/70 space-y-2">
-                  <p class="text-sm font-extrabold text-emerald-950">אין בדיקה ייעודית חדשה שמתחילה בדיוק בשבוע ${activeWeek} 🌿</p>
-                  <p class="text-xs text-stone-600 leading-relaxed">אפשר להוסיף כאן תור או משימה אישית לשבוע הזה בלחיצה על "+ לשבוע ${activeWeek}".</p>
-                  ${nextUpcomingTest ? `
-                    <div class="mt-2 p-3 rounded-xl bg-white/90 border border-emerald-200/80">
-                      <p class="text-[11px] font-bold text-stone-500">הבדיקה הבאה בתכנון:</p>
-                      <p class="text-xs font-extrabold text-stone-900 mt-0.5">${esc(nextUpcomingTest.title)} <span class="text-rose-700">(${esc(nextUpcomingTest.windowLabel)})</span></p>
-                    </div>
-                  ` : ''}
+                <div class="p-5 rounded-2xl bg-violet-50/50 border border-violet-100 text-center space-y-2">
+                  <p class="text-xs font-bold text-stone-600">עדיין לא נוספו משימות אישיות.</p>
+                  <button type="button" onclick="openPregnancyTaskModal(null, ${activeWeek})"
+                    class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-extrabold">
+                    + הוספת משימה אישית ראשונה
+                  </button>
                 </div>
               `}
             </section>
-          </div>
-
-          <!-- Food Safety Checker ("מה מותר ומה אסור לאכול בהריון?") -->
-          <section class="p-5 rounded-3xl bg-white/95 border border-teal-200/80 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <h3 class="text-base sm:text-lg font-black text-stone-900 flex items-center gap-2">
-                  <span>🥗</span>
-                  <span>מה מותר ומה אסור לאכול בהריון?</span>
-                </h3>
-                <p class="text-xs text-stone-500 font-medium mt-0.5">הקלידי כל מאכל או משקה לבדיקה מהירה לפי הנחיות משרד הבריאות</p>
-              </div>
-              <a href="${MACCABI_PREGNANCY_URLS.mohFoodSafety}" target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center gap-1 text-xs font-extrabold text-teal-700 hover:underline shrink-0">
-                <span>מדריך משרד הבריאות</span>
-                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-              </a>
-            </div>
-
-            <!-- Live Food Search Bar -->
-            <div class="relative">
-              <input type="search" id="preg-food-search-input" value="${esc(state.pregnancyFoodQuery || '')}"
-                oninput="onPregnancyFoodSearchInput(this.value)"
-                placeholder="שאלי על כל מאכל: סושי, ביצה, קפה, פסטרמה, גבינה בולגרית, חומוס, טונה, דבש..."
-                class="w-full pr-10 pl-4 py-3 rounded-2xl border border-teal-200 bg-teal-50/40 focus:bg-white focus:border-teal-400 focus:outline-none text-sm font-bold text-stone-900 transition" />
-              <i data-lucide="search" class="w-4 h-4 text-teal-600 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            </div>
-
-            <!-- Popular Quick-Tap Chips -->
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-[11px] font-bold text-stone-500 ml-1">שאלות נפוצות:</span>
-              ${['סושי', 'ביצה', 'קפה', 'פסטרמה', 'בולגרית', 'חומוס', 'טונה', 'דבש', 'גלידה', 'נענע'].map(term => `
-                <button type="button" onclick="quickAskPregnancyFood('${term}')"
-                  class="px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-200/70 text-rose-900 text-[11px] font-extrabold transition">
-                  ${term}
-                </button>
-              `).join('')}
-            </div>
-
-            <!-- Food Category Filter Pills -->
-            <div class="flex flex-wrap items-center gap-1.5">
-              ${[
-                { id: 'all', label: 'הכל' },
-                { id: 'fish', label: '🐟 דגים וסושי' },
-                { id: 'meat', label: '🥚 ביצים ובשר' },
-                { id: 'dairy', label: '🧀 חלב וגבינות' },
-                { id: 'salads', label: '🥗 סלטים וממרחים' },
-                { id: 'drinks', label: '☕ שתייה וצמחים' }
-              ].map(c => `
-                <button type="button" data-cat="${c.id}" onclick="setPregnancyFoodCat('${c.id}')"
-                  class="preg-food-cat-btn px-3 py-1.5 rounded-full text-xs font-extrabold border transition ${
-                    (state.pregnancyFoodCat || 'all') === c.id ? 'bg-teal-600 text-white border-teal-600 shadow-xs' : 'bg-white text-stone-600 border-stone-200 hover:bg-teal-50'
-                  }">
-                  ${c.label}
-                </button>
-              `).join('')}
-            </div>
-
-            <!-- Live Results Container -->
-            <div id="preg-food-results" class="space-y-2.5">
-              ${renderPregnancyFoodResultsHtml()}
-            </div>
-          </section>
-
-          <!-- Full Organized Trimester Checklist -->
-          <section class="p-5 rounded-3xl bg-white/95 border border-rose-100 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <h3 class="text-base sm:text-lg font-black text-stone-900 flex items-center gap-2">
-                  <span>📋</span>
-                  <span>צ׳קליסט כל הבדיקות והמשימות</span>
-                </h3>
-                <p class="text-xs text-stone-500 font-medium mt-0.5">אפשר לסמן V, להוסיף משימות אישיות או ללחוץ על ✏️ כדי להוסיף תאריך תור והערה לכל בדיקה</p>
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <button type="button" onclick="openPregnancyTaskModal(null, ${activeWeek})"
-                  class="px-3 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200/80 text-rose-900 text-xs font-extrabold transition">
-                  + משימה חדשה
-                </button>
-                <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">${completedCount}/${allTasks.length}</span>
-              </div>
-            </div>
-
-            <!-- Trimester Filter Pills -->
-            <div class="flex flex-wrap items-center gap-1.5">
-              ${[
-                { id: 'all', label: `הכל (${allTasks.length})`, cls: 'bg-violet-500 text-white border-violet-500' },
-                { id: 'custom', label: `משימות אישיות (${customCount})`, cls: 'bg-fuchsia-500 text-white border-fuchsia-500' },
-                { id: '1', label: 'שליש ראשון (1–13)', cls: 'bg-rose-500 text-white border-rose-500' },
-                { id: '2', label: 'שליש שני (14–27)', cls: 'bg-amber-500 text-white border-amber-500' },
-                { id: '3', label: 'שליש שלישי (28–42)', cls: 'bg-teal-500 text-white border-teal-500' }
-              ].map(f => `
-                <button type="button" onclick="setPregnancyTriFilter('${f.id}')"
-                  class="px-3.5 py-1.5 rounded-full text-xs font-extrabold border transition ${
-                    String(triFilter) === f.id ? f.cls : 'bg-stone-50 hover:bg-rose-50 text-stone-700 border-stone-200'
-                  }">
-                  ${f.label}
-                </button>
-              `).join('')}
-            </div>
-
-            ${filteredChecklist.length ? `
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                ${filteredChecklist.map(renderTestCard).join('')}
-              </div>
-            ` : `
-              <div class="p-5 rounded-2xl bg-violet-50/50 border border-violet-100 text-center space-y-2">
-                <p class="text-xs font-bold text-stone-600">עדיין לא נוספו משימות אישיות.</p>
-                <button type="button" onclick="openPregnancyTaskModal(null, ${activeWeek})"
-                  class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-extrabold">
-                  + הוספת משימה אישית ראשונה
-                </button>
-              </div>
-            `}
-          </section>
+          `)}
 
           <p class="text-[11px] text-stone-500 text-center leading-relaxed">
-            המידע ומועדי הבדיקות מבוססים על מדריך מכבי שירותי בריאות ואינם מחליפים ייעוץ וליווי של רופא/ת נשים.
+            המידע ומועדי הבדיקות מבוססים על מדריך מכבי שירותי בריאות והנחיות משרד הבריאות ואינם מחליפים ייעוץ רפואי.
           </p>
         </div>
       `;
@@ -3896,7 +3970,7 @@
         <form onsubmit="handleQuickExpenseAdd(event)" class="bg-white rounded-3xl p-3.5 sm:p-4 border border-stone-200/80 shadow-soft space-y-2.5">
           <div class="flex items-center gap-2">
             <input id="quick-expense-input" type="text" required placeholder="הוצאה מהירה בשורה אחת: למשל 'קפה 32' או 'דלק 280'..."
-              class="flex-1 px-3.5 py-2.5 rounded-2xl bg-stone-50 border border-stone-200 focus:bg-white focus:border-[#0F766E] focus:outline-none text-sm" />
+              class="min-w-0 w-full flex-1 px-3.5 py-2.5 rounded-2xl bg-stone-50 border border-stone-200 focus:bg-white focus:border-[#0F766E] focus:outline-none text-sm" />
 
             <button type="submit" class="px-4 py-2.5 rounded-2xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs sm:text-sm font-bold shrink-0 transition">רשום</button>
           </div>
@@ -5219,7 +5293,7 @@
         <form onsubmit="handleQuickShopAdd(event)" class="bg-white rounded-3xl p-4 border border-stone-200/80 shadow-soft space-y-3">
           <div class="flex items-center gap-2">
             <input id="quick-shop-input" type="text" required placeholder="הוסיפו מוצר לרשימה (איחוד כפילויות וזיהוי חנות אוטומטי)..."
-              class="flex-1 px-4 py-2.5 rounded-2xl bg-stone-50 border border-stone-200 focus:bg-white focus:border-[#0F766E] focus:outline-none text-sm" />
+              class="min-w-0 w-full flex-1 px-4 py-2.5 rounded-2xl bg-stone-50 border border-stone-200 focus:bg-white focus:border-[#0F766E] focus:outline-none text-sm" />
             <button type="button" onclick="toggleShopExpandedAdd()" title="אפשרויות נוספות"
               class="w-10 h-10 rounded-2xl border border-stone-200 hover:bg-stone-100 text-stone-600 flex items-center justify-center shrink-0 transition ${state.shopExpandedAdd ? 'bg-teal-50 text-[#0F766E] border-teal-200' : ''}">
               <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
@@ -5561,7 +5635,7 @@
             <h3 class="text-lg font-extrabold text-stone-900">ניהול מוצרי יסוד קבועים</h3>
             <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-xl bg-stone-100 hover:bg-stone-200 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
           </div>
-          <form onsubmit="addNewStaple(event)" class="flex gap-2">
+          <form onsubmit="addNewStaple(event)" class="flex flex-wrap sm:flex-nowrap gap-2">
             <input type="text" required name="name" placeholder="שם מוצר יסוד חדש..." class="flex-1 px-3.5 py-2 rounded-xl border border-stone-200 text-sm" />
             <input type="number" min="1" name="qty" value="1" class="w-16 px-2.5 py-2 rounded-xl border border-stone-200 text-sm tabular-nums" />
             <button type="submit" class="px-3.5 py-2 rounded-xl bg-[#0F766E] text-white text-xs font-bold">הוסף</button>
@@ -5786,14 +5860,16 @@
 
           <!-- 1-Line Quick Add Chore + Templates -->
           <div class="space-y-2.5 bg-stone-50/70 p-3 rounded-2xl border border-stone-200/70">
-            <form onsubmit="handleQuickChoreAdd(event)" class="flex items-center gap-2">
-              <input type="text" required name="title" placeholder="הוסף מטלה מהירה בשורה אחת..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm focus:border-[#0F766E] focus:outline-none" />
-              <select name="assignee" class="px-2.5 py-2 rounded-xl bg-white border border-stone-200 text-xs font-bold">
-                <option value="both">שנינו</option>
-                <option value="partner1">${esc(p1)}</option>
-                <option value="partner2">${esc(p2)}</option>
-              </select>
-              <button type="submit" class="px-3.5 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold shrink-0 transition">+ הוסף</button>
+            <form onsubmit="handleQuickChoreAdd(event)" class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+              <input type="text" required name="title" placeholder="הוסף מטלה מהירה בשורה אחת..." class="min-w-0 w-full sm:w-auto flex-1 px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm focus:border-[#0F766E] focus:outline-none" />
+              <div class="flex items-center gap-2 w-full sm:w-auto shrink-0">
+                <select name="assignee" class="flex-1 sm:flex-none px-2.5 py-2 rounded-xl bg-white border border-stone-200 text-xs font-bold">
+                  <option value="both">שנינו</option>
+                  <option value="partner1">${esc(p1)}</option>
+                  <option value="partner2">${esc(p2)}</option>
+                </select>
+                <button type="submit" class="px-3.5 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold shrink-0 transition">+ הוסף</button>
+              </div>
             </form>
             <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
               <span class="text-[11px] font-bold text-stone-400 shrink-0">תבניות מוכנות:</span>
@@ -6102,9 +6178,9 @@
                   </div>
 
                   <!-- Inline Quick-Add directly into this Room Column -->
-                  <form onsubmit="handleQuickRepairAdd(event, '${room.id}')" class="p-3 bg-stone-50/70 border-b border-stone-100 flex items-center gap-2">
-                    <input type="text" name="title" required placeholder="הוסף תיקון ל${esc(room.label)}..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs focus:border-[#0F766E] focus:outline-none" />
-                    <button type="submit" class="px-3 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold shrink-0 transition">+ הוסף</button>
+                  <form onsubmit="handleQuickRepairAdd(event, '${room.id}')" class="p-3 bg-stone-50/70 border-b border-stone-100 flex items-center gap-2 min-w-0">
+                    <input type="text" name="title" required placeholder="הוסף תיקון ל${esc(room.label)}..." class="min-w-0 w-full flex-1 px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs focus:border-[#0F766E] focus:outline-none" />
+                    <button type="submit" class="px-3 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold shrink-0 whitespace-nowrap transition">+ הוסף</button>
                   </form>
 
                   <!-- Room Repairs List -->
